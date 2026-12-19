@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Lucia's Dictionary",
-  "short_name": "Lucia 词典",
-  "description": "把课堂英语句子变成能读、能懂、能复习的单词卡。",
+  "name": "地道英语口语屋",
+  "short_name": "英语口语屋",
+  "description": "单词、拼读、口语、听力，一起快乐学英语！",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/",

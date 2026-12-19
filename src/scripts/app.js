@@ -1,4 +1,4 @@
-/* ===== Lucia's Dictionary · App wiring ===== */
+/* ===== 地道英语口语屋 · App wiring (基于 Lucia's Dictionary, Apache-2.0) ===== */
 
 import {
   ONLINE_DICT_CACHE,

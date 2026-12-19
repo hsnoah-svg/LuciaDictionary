@@ -5,8 +5,8 @@ import RepositoryLink from "../components/RepositoryLink.astro";
 import { buildInfoPageStructuredData } from "../lib/seo.js";
 import { infoPageById, siteName } from "../config/site.js";
 
-const title = `关于 ${siteName}｜课堂英语句子学习词典`;
-const description = `了解 ${siteName} 如何帮助中文家庭读懂课堂英语句子、学习重点单词并在本地复习。`;
+const title = `关于 ${siteName}｜小学生英语学习好伙伴`;
+const description = `了解 ${siteName} 如何帮助中国小学生学习英语单词、音标、发音和日常口语，并在本地记录学习进度。`;
 const canonicalPath = infoPageById.about.path;
 const structuredData = buildInfoPageStructuredData({
   path: canonicalPath,
@@ -30,21 +30,21 @@ const structuredData = buildInfoPageStructuredData({
   >
     <p>
       {siteName}
-      是为中文家庭设计的课堂英语句子学习词典。它特别关注作业要求、阅读题目、数学和科学提示，以及老师在课堂上常说的话。
+      是面向中国 6–12 岁小学生的英语学习工具。它帮助孩子学习单词、音标、中文释义和发音，并通过自然拼读、日常情景口语和趣味练习快乐学英语。
     </p>
     <p>
-      学习从完整句子开始。输入、粘贴或拍下课堂内容后，词典会拆出英文单词，显示中文释义和音标，提供发音，并把不熟悉的词保存到生词本中继续复习。
+      学习从简单的英语句子开始。输入或拍下课堂内容后，小助手会拆出英文单词，显示中文释义和音标、提供发音，并把不熟悉的词保存到单词本中继续复习。
     </p>
     <section>
       <h2>适合谁使用</h2>
       <p>
-        适合正在美国小学学习、需要中文辅助理解课堂英语的孩子，也适合希望快速看懂作业要求并陪孩子练习的家长。它是一件学习辅助工具，不是完整的英语课程，也不能替代老师的指导。
+        适合正在学英语的中国小学生，也适合想陪孩子一起练习的家长。它是一件学习辅助工具，不是完整的英语课程，也不能替代老师的指导。
       </p>
     </section>
     <section>
       <h2>它能帮你做什么</h2>
       <p>
-        词典重点覆盖课堂中常见的动作词和指令，例如圈出、画线、比较、解释、选择、书写、阅读和回答。开始作业或阅读前，家长可以和孩子一起看懂原句、听单词发音，再练习其中最重要的词。
+        帮助孩子认读单词、听发音、理解中文意思，并把不熟悉的词收入单词本反复复习。家长可以和孩子一起看单词、听发音、做练习，让学习更轻松。
       </p>
     </section>
     <section>
@@ -57,8 +57,7 @@ const structuredData = buildInfoPageStructuredData({
       <div>
         <h2>开放与共建</h2>
         <p>
-          Lucia's Dictionary
-          已开放源代码。欢迎查看项目实现、反馈问题，或一起让它更适合孩子和家长使用。
+          {siteName} 基于 Lucia's Dictionary（Apache-2.0 开源项目）改造。欢迎查看项目实现、反馈问题，或一起让它更适合孩子和家长使用。
         </p>
       </div>
       <RepositoryLink label="查看 GitHub 仓库" />

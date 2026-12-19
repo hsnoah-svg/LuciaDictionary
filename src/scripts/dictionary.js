@@ -7,7 +7,8 @@ import {
 } from "./storage.js";
 import { fetchJsonWithPolicy } from "./network.js";
 import { cleanPhonetic } from "./phonetic.js";
-import { siteOwner } from "../config/site.js";
+// 注：以下项目名词条保留原项目 Lucia's Dictionary (Apache-2.0) 的数据归属，
+// 与新品牌 UI 无关，故使用固定字面量而非 siteOwner。
 
 export const STOP_WORDS = new Set([
   "a",
@@ -124,8 +125,8 @@ export const OCR_NOISE_FRAGMENTS = new Set([
 export const RESERVED_PROJECT_NAMES = {
   lucia: { cn: "Lucia，角色名", ph: "", pos: "name" },
   rayna: { cn: "Rayna，角色名", ph: "", pos: "name" },
-  luciaandrayna: { cn: `${siteOwner}，品牌名`, ph: "", pos: "name" },
-  "lucia&rayna": { cn: `${siteOwner}，品牌名`, ph: "", pos: "name" },
+  luciaandrayna: { cn: "Lucia & Rayna，品牌名", ph: "", pos: "name" },
+  "lucia&rayna": { cn: "Lucia & Rayna，品牌名", ph: "", pos: "name" },
 };
 
 export function getMeaningValue(entry) {

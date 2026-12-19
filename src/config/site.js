@@ -1,21 +1,27 @@
-export const siteOrigin = "https://dict.luciaandrayna.com";
-export const siteName = "Lucia's Dictionary";
+// ---------------------------------------------------------------------------
+// 地道英语口语屋 (Natural English Speaking House)
+// 面向中国 6–12 岁小学生的英语学习工具。
+// 基于 VeteranXYZ/LuciaDictionary (Apache-2.0) 改造，保留原项目归属信息。
+// ---------------------------------------------------------------------------
+export const siteOrigin = "https://english-house.workbuddy.cn";
+export const siteName = "地道英语口语屋";
 export const siteAlternateNames = [
-  "Lucia Dictionary",
-  "Lucia's English Dictionary",
-  "Lucia 的英语词典",
-  "Lucia 课堂英语词典",
+  "地道英语口语屋",
+  "Natural English Speaking House",
+  "英语口语屋",
+  "小学生英语学习",
 ];
 
-export const homeTitle = "Lucia's Dictionary｜课堂英语句子学习词典";
+export const homeTitle = "地道英语口语屋｜小学生英语学习好伙伴";
 export const homeDescription =
-  "输入、粘贴或拍下课堂英语句子，查看中文释义、音标和发音，并把生词保存在本地随时复习。";
-export const brandSubtitle = "Lucia 的小学英语学习伙伴";
-export const appShortName = "Lucia 词典";
-export const appDescription = "把课堂英语句子变成能读、能懂、能复习的单词卡。";
-export const siteOwner = "Lucia & Rayna";
-export const sitePublisher = "Max";
-export const contactEmail = "hello@luciaandrayna.com";
+  "面向中国小学生的英语学习工具：单词、音标、中文释义、发音、自然拼读和日常口语，让学英语变得简单又有趣。";
+export const brandSubtitle = "小学生英语学习好伙伴";
+export const appShortName = "英语口语屋";
+export const appDescription = "单词、拼读、口语、听力，一起快乐学英语！";
+export const siteOwner = "地道英语口语屋";
+export const sitePublisher = "地道英语口语屋";
+export const contactEmail = "hello@english-house.workbuddy.cn";
+// 原项目归属（Apache-2.0 要求保留来源信息）
 export const sourceRepositoryUrl =
   "https://github.com/VeteranXYZ/LuciaDictionary";
 export const copyrightYear = new Date().getUTCFullYear();

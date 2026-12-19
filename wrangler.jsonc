@@ -1,16 +1,13 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "lucia-dictionary",
+  "name": "english-house-kids",
   "main": "./worker/index.js",
   "compatibility_date": "2026-07-17",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "routes": [
-    {
-      "pattern": "dict.luciaandrayna.com",
-      "custom_domain": true,
-    },
-  ],
+  // TODO(阶段4): 确认自有域名后取消注释并填写，例如 english-house.workbuddy.cn
+  // 原项目域名 dict.luciaandrayna.com 属于上游作者，不可在本账号使用。
+  "routes": [],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",

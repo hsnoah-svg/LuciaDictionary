@@ -1,11 +1,11 @@
 /* ============================================================
-   Lucia's Dictionary Design System
-   Theme: 书桌台灯 · Bright Ink
+   地道英语口语屋 Design System
+   Theme: 书桌台灯 · Bright Ink (基于 Lucia's Dictionary, Apache-2.0)
    ============================================================ */
 
 :root {
   /* Brand */
-  --ink: #77509d; /* main brand · Lucia purple */
+  --ink: #77509d; /* main brand · friendly purple */
   --ink-deep: #603d84; /* hover / pressed */
   --ink-soft: #f0e9f6; /* tint background */
   --ink-50: #f8f4fa;

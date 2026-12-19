@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /assets/*.json
 
-Sitemap: https://dict.luciaandrayna.com/sitemap.xml
+Sitemap: https://english-house.workbuddy.cn/sitemap.xml
