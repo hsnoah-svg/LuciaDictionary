@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "小学核心英语词汇样本",
-    "version": "0.1-sample",
+    "version": "0.2-sample-revised",
     "count": 100,
     "levels": {
       "G1-2": "小学低年级",
@@ -9,7 +9,9 @@
       "G5-6": "小学高年级"
     },
     "audio": "browser-tts",
-    "note": "按中国小学教材高频词筛选；释义取小学常用义，已剔除成人化含义；例句儿童化。发音用浏览器TTS，无需付费API。"
+    "accent": "美式英语（General American），音标为美式IPA",
+    "gradingBasis": "分级依据：参考人教版PEP（三年级起点）及外研版（三年级起点）词汇表，按「首次系统学习年级」判定；五六年级高频复现、阅读与写作中常用的主题词（如动物、天气、情感、家庭）归入 G5-6。G1-2 多为一二年级启蒙阶段已接触的颜色、数字、身体、基础动作与日常名词；G3-4 为三四年级教材核心词。",
+    "note": "每词只保留最常用、最值得孩子掌握的一个义项；例句逐条按 6–12 岁儿童生活经验复核；发音用浏览器TTS（免费、无需付费API）。"
   },
   "words": [
     {
@@ -19,8 +21,8 @@
       "meaning": "红色（的）",
       "level": "G1-2",
       "category": "颜色",
-      "example": "The apple is red.",
-      "exampleZh": "苹果是红色的。"
+      "example": "My kite is red.",
+      "exampleZh": "我的风筝是红色的。"
     },
     {
       "word": "blue",
@@ -34,7 +36,7 @@
     },
     {
       "word": "yellow",
-      "phonetic": "/ˈjeləʊ/",
+      "phonetic": "/ˈjeloʊ/",
       "pos": "adj.",
       "meaning": "黄色（的）",
       "level": "G1-2",
@@ -59,8 +61,8 @@
       "meaning": "黑色（的）",
       "level": "G1-2",
       "category": "颜色",
-      "example": "The cat is black.",
-      "exampleZh": "这只猫是黑色的。"
+      "example": "I have a black cat.",
+      "exampleZh": "我有一只黑猫。"
     },
     {
       "word": "white",
@@ -74,27 +76,27 @@
     },
     {
       "word": "orange",
-      "phonetic": "/ˈɒrɪndʒ/",
-      "pos": "adj./n.",
-      "meaning": "橙色（的）；橙子",
-      "level": "G1-2",
+      "phonetic": "/ˈɔːrɪndʒ/",
+      "pos": "adj.",
+      "meaning": "橙色（的）",
+      "level": "G3-4",
       "category": "颜色",
-      "example": "I like orange juice.",
-      "exampleZh": "我喜欢橙汁。"
+      "example": "My pencil box is orange.",
+      "exampleZh": "我的文具盒是橙色的。"
     },
     {
       "word": "pink",
       "phonetic": "/pɪŋk/",
       "pos": "adj.",
       "meaning": "粉色（的）",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "颜色",
       "example": "She has a pink bag.",
       "exampleZh": "她有一个粉色的包。"
     },
     {
       "word": "purple",
-      "phonetic": "/ˈpɜːpl/",
+      "phonetic": "/ˈpɜːrpəl/",
       "pos": "adj.",
       "meaning": "紫色（的）",
       "level": "G3-4",
@@ -119,8 +121,8 @@
       "meaning": "一",
       "level": "G1-2",
       "category": "数字",
-      "example": "I have one pen.",
-      "exampleZh": "我有一支笔。"
+      "example": "I have one pencil.",
+      "exampleZh": "我有一支铅笔。"
     },
     {
       "word": "two",
@@ -144,20 +146,20 @@
     },
     {
       "word": "four",
-      "phonetic": "/fɔː(r)/",
+      "phonetic": "/fɔːr/",
       "pos": "num.",
       "meaning": "四",
       "level": "G1-2",
       "category": "数字",
-      "example": "I am four years old.",
-      "exampleZh": "我四岁了。"
+      "example": "My sister is four.",
+      "exampleZh": "我妹妹四岁。"
     },
     {
       "word": "five",
       "phonetic": "/faɪv/",
       "pos": "num.",
       "meaning": "五",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "数字",
       "example": "I have five fingers.",
       "exampleZh": "我有五根手指。"
@@ -174,7 +176,7 @@
     },
     {
       "word": "seven",
-      "phonetic": "/ˈsevn/",
+      "phonetic": "/ˈsevən/",
       "pos": "num.",
       "meaning": "七",
       "level": "G3-4",
@@ -189,8 +191,8 @@
       "meaning": "八",
       "level": "G3-4",
       "category": "数字",
-      "example": "It is eight o'clock.",
-      "exampleZh": "现在八点了。"
+      "example": "I go to bed at eight.",
+      "exampleZh": "我八点睡觉。"
     },
     {
       "word": "nine",
@@ -224,17 +226,17 @@
     },
     {
       "word": "dog",
-      "phonetic": "/dɒɡ/",
+      "phonetic": "/dɔːɡ/",
       "pos": "n.",
       "meaning": "狗",
       "level": "G1-2",
       "category": "动物",
-      "example": "The dog can run fast.",
-      "exampleZh": "狗能跑得很快。"
+      "example": "My dog can run fast.",
+      "exampleZh": "我的狗跑得很快。"
     },
     {
       "word": "bird",
-      "phonetic": "/bɜːd/",
+      "phonetic": "/bɜːrd/",
       "pos": "n.",
       "meaning": "鸟",
       "level": "G1-2",
@@ -257,7 +259,7 @@
       "phonetic": "/ˈræbɪt/",
       "pos": "n.",
       "meaning": "兔子",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动物",
       "example": "The rabbit has long ears.",
       "exampleZh": "兔子有长耳朵。"
@@ -267,7 +269,7 @@
       "phonetic": "/dʌk/",
       "pos": "n.",
       "meaning": "鸭子",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动物",
       "example": "The duck is in the water.",
       "exampleZh": "鸭子在水里。"
@@ -277,54 +279,54 @@
       "phonetic": "/ˈpændə/",
       "pos": "n.",
       "meaning": "熊猫",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "动物",
       "example": "The panda is eating bamboo.",
       "exampleZh": "熊猫在吃竹子。"
-    },
-    {
-      "word": "tiger",
-      "phonetic": "/ˈtaɪɡə(r)/",
-      "pos": "n.",
-      "meaning": "老虎",
-      "level": "G3-4",
-      "category": "动物",
-      "example": "The tiger is big and strong.",
-      "exampleZh": "老虎又大又壮。"
-    },
-    {
-      "word": "elephant",
-      "phonetic": "/ˈelɪfənt/",
-      "pos": "n.",
-      "meaning": "大象",
-      "level": "G3-4",
-      "category": "动物",
-      "example": "The elephant has a long nose.",
-      "exampleZh": "大象有长鼻子。"
     },
     {
       "word": "monkey",
       "phonetic": "/ˈmʌŋki/",
       "pos": "n.",
       "meaning": "猴子",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "动物",
       "example": "The monkey is climbing a tree.",
       "exampleZh": "猴子在爬树。"
+    },
+    {
+      "word": "tiger",
+      "phonetic": "/ˈtaɪɡər/",
+      "pos": "n.",
+      "meaning": "老虎",
+      "level": "G5-6",
+      "category": "动物",
+      "example": "The tiger is strong.",
+      "exampleZh": "老虎很强壮。"
+    },
+    {
+      "word": "elephant",
+      "phonetic": "/ˈelɪfənt/",
+      "pos": "n.",
+      "meaning": "大象",
+      "level": "G5-6",
+      "category": "动物",
+      "example": "The elephant has a long nose.",
+      "exampleZh": "大象有长鼻子。"
     },
     {
       "word": "lion",
       "phonetic": "/ˈlaɪən/",
       "pos": "n.",
       "meaning": "狮子",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "动物",
-      "example": "The lion looks very strong.",
-      "exampleZh": "狮子看起来很强壮。"
+      "example": "The lion is big.",
+      "exampleZh": "狮子很大。"
     },
     {
       "word": "horse",
-      "phonetic": "/hɔːs/",
+      "phonetic": "/hɔːrs/",
       "pos": "n.",
       "meaning": "马",
       "level": "G5-6",
@@ -334,41 +336,41 @@
     },
     {
       "word": "mother",
-      "phonetic": "/ˈmʌðə(r)/",
+      "phonetic": "/ˈmʌðər/",
       "pos": "n.",
       "meaning": "妈妈",
       "level": "G1-2",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "My mother is a teacher.",
       "exampleZh": "我妈妈是老师。"
     },
     {
       "word": "father",
-      "phonetic": "/ˈfɑːðə(r)/",
+      "phonetic": "/ˈfɑːðər/",
       "pos": "n.",
       "meaning": "爸爸",
       "level": "G1-2",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "My father is tall.",
       "exampleZh": "我爸爸很高。"
     },
     {
       "word": "sister",
-      "phonetic": "/ˈsɪstə(r)/",
+      "phonetic": "/ˈsɪstər/",
       "pos": "n.",
       "meaning": "姐姐；妹妹",
       "level": "G1-2",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "I have one sister.",
       "exampleZh": "我有一个姐姐。"
     },
     {
       "word": "brother",
-      "phonetic": "/ˈbrʌðə(r)/",
+      "phonetic": "/ˈbrʌðər/",
       "pos": "n.",
       "meaning": "哥哥；弟弟",
       "level": "G1-2",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "My brother is seven.",
       "exampleZh": "我弟弟七岁。"
     },
@@ -378,7 +380,7 @@
       "pos": "n.",
       "meaning": "奶奶；外婆",
       "level": "G3-4",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "Grandma makes good cakes.",
       "exampleZh": "奶奶做的蛋糕很好吃。"
     },
@@ -388,7 +390,7 @@
       "pos": "n.",
       "meaning": "爷爷；外公",
       "level": "G3-4",
-      "category": "家庭",
+      "category": "人物与关系",
       "example": "Grandpa likes to read.",
       "exampleZh": "爷爷喜欢读书。"
     },
@@ -396,9 +398,9 @@
       "word": "family",
       "phonetic": "/ˈfæməli/",
       "pos": "n.",
-      "meaning": "家庭；家人",
-      "level": "G3-4",
-      "category": "家庭",
+      "meaning": "家人",
+      "level": "G5-6",
+      "category": "人物与关系",
       "example": "I love my family.",
       "exampleZh": "我爱我的家人。"
     },
@@ -407,14 +409,14 @@
       "phonetic": "/frend/",
       "pos": "n.",
       "meaning": "朋友",
-      "level": "G3-4",
-      "category": "家庭",
+      "level": "G5-6",
+      "category": "人物与关系",
       "example": "She is my best friend.",
       "exampleZh": "她是我最好的朋友。"
     },
     {
       "word": "apple",
-      "phonetic": "/ˈæpl/",
+      "phonetic": "/ˈæpəl/",
       "pos": "n.",
       "meaning": "苹果",
       "level": "G1-2",
@@ -424,7 +426,7 @@
     },
     {
       "word": "banana",
-      "phonetic": "/bəˈnɑːnə/",
+      "phonetic": "/bəˈnænə/",
       "pos": "n.",
       "meaning": "香蕉",
       "level": "G1-2",
@@ -474,22 +476,22 @@
     },
     {
       "word": "water",
-      "phonetic": "/ˈwɔːtə(r)/",
+      "phonetic": "/ˈwɔːtər/",
       "pos": "n.",
       "meaning": "水",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "食物",
-      "example": "I drink a lot of water.",
-      "exampleZh": "我喝很多水。"
+      "example": "I drink water every day.",
+      "exampleZh": "我每天喝水。"
     },
     {
       "word": "cake",
       "phonetic": "/keɪk/",
       "pos": "n.",
       "meaning": "蛋糕",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "食物",
-      "example": "The cake is very nice.",
+      "example": "This cake is yummy.",
       "exampleZh": "这个蛋糕很好吃。"
     },
     {
@@ -504,7 +506,7 @@
     },
     {
       "word": "noodles",
-      "phonetic": "/ˈnuːdlz/",
+      "phonetic": "/ˈnuːdəlz/",
       "pos": "n.",
       "meaning": "面条",
       "level": "G3-4",
@@ -514,7 +516,7 @@
     },
     {
       "word": "tomato",
-      "phonetic": "/təˈmɑːtəʊ/",
+      "phonetic": "/təˈmeɪtoʊ/",
       "pos": "n.",
       "meaning": "西红柿",
       "level": "G3-4",
@@ -524,10 +526,10 @@
     },
     {
       "word": "ice cream",
-      "phonetic": "/aɪs kriːm/",
+      "phonetic": "/ˈaɪs kriːm/",
       "pos": "n.",
       "meaning": "冰淇淋",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "食物",
       "example": "I love ice cream.",
       "exampleZh": "我爱吃冰淇淋。"
@@ -554,7 +556,7 @@
     },
     {
       "word": "pencil",
-      "phonetic": "/ˈpensl/",
+      "phonetic": "/ˈpensəl/",
       "pos": "n.",
       "meaning": "铅笔",
       "level": "G1-2",
@@ -566,7 +568,7 @@
       "word": "bag",
       "phonetic": "/bæɡ/",
       "pos": "n.",
-      "meaning": "书包；包",
+      "meaning": "书包",
       "level": "G1-2",
       "category": "学校",
       "example": "My bag is heavy.",
@@ -584,20 +586,20 @@
     },
     {
       "word": "chair",
-      "phonetic": "/tʃeə(r)/",
+      "phonetic": "/tʃer/",
       "pos": "n.",
       "meaning": "椅子",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "学校",
       "example": "Sit on the chair, please.",
       "exampleZh": "请坐在椅子上。"
     },
     {
       "word": "teacher",
-      "phonetic": "/ˈtiːtʃə(r)/",
+      "phonetic": "/ˈtiːtʃər/",
       "pos": "n.",
       "meaning": "老师",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "学校",
       "example": "She is my teacher.",
       "exampleZh": "她是我的老师。"
@@ -607,14 +609,14 @@
       "phonetic": "/skuːl/",
       "pos": "n.",
       "meaning": "学校",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "学校",
       "example": "I go to school every day.",
       "exampleZh": "我每天去上学。"
     },
     {
       "word": "student",
-      "phonetic": "/ˈstjuːdnt/",
+      "phonetic": "/ˈstuːdənt/",
       "pos": "n.",
       "meaning": "学生",
       "level": "G3-4",
@@ -624,7 +626,7 @@
     },
     {
       "word": "classroom",
-      "phonetic": "/ˈklɑːsruːm/",
+      "phonetic": "/ˈklæsruːm/",
       "pos": "n.",
       "meaning": "教室",
       "level": "G3-4",
@@ -634,7 +636,7 @@
     },
     {
       "word": "ruler",
-      "phonetic": "/ˈruːlə(r)/",
+      "phonetic": "/ˈruːlər/",
       "pos": "n.",
       "meaning": "尺子",
       "level": "G3-4",
@@ -644,7 +646,7 @@
     },
     {
       "word": "eraser",
-      "phonetic": "/ɪˈreɪzə(r)/",
+      "phonetic": "/ɪˈreɪsər/",
       "pos": "n.",
       "meaning": "橡皮",
       "level": "G3-4",
@@ -674,17 +676,17 @@
     },
     {
       "word": "ear",
-      "phonetic": "/ɪə(r)/",
+      "phonetic": "/ɪr/",
       "pos": "n.",
       "meaning": "耳朵",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "身体",
       "example": "Rabbits have long ears.",
       "exampleZh": "兔子有长耳朵。"
     },
     {
       "word": "nose",
-      "phonetic": "/nəʊz/",
+      "phonetic": "/noʊz/",
       "pos": "n.",
       "meaning": "鼻子",
       "level": "G1-2",
@@ -707,7 +709,7 @@
       "phonetic": "/hænd/",
       "pos": "n.",
       "meaning": "手",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "身体",
       "example": "Wash your hands.",
       "exampleZh": "洗洗你的手。"
@@ -744,20 +746,20 @@
     },
     {
       "word": "car",
-      "phonetic": "/kɑː(r)/",
+      "phonetic": "/kɑːr/",
       "pos": "n.",
       "meaning": "小汽车",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "玩具",
       "example": "I have a toy car.",
       "exampleZh": "我有一辆玩具汽车。"
     },
     {
       "word": "doll",
-      "phonetic": "/dɒl/",
+      "phonetic": "/dɑːl/",
       "pos": "n.",
       "meaning": "洋娃娃",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "玩具",
       "example": "She likes her doll.",
       "exampleZh": "她喜欢她的洋娃娃。"
@@ -807,17 +809,17 @@
       "phonetic": "/sɪŋ/",
       "pos": "v.",
       "meaning": "唱歌",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动作",
       "example": "Let's sing a song.",
       "exampleZh": "我们唱首歌吧。"
     },
     {
       "word": "dance",
-      "phonetic": "/dɑːns/",
+      "phonetic": "/dæns/",
       "pos": "v.",
       "meaning": "跳舞",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动作",
       "example": "She can dance.",
       "exampleZh": "她会跳舞。"
@@ -826,7 +828,7 @@
       "word": "play",
       "phonetic": "/pleɪ/",
       "pos": "v.",
-      "meaning": "玩；踢；打（球）",
+      "meaning": "玩",
       "level": "G1-2",
       "category": "动作",
       "example": "I play with my friends.",
@@ -837,7 +839,7 @@
       "phonetic": "/iːt/",
       "pos": "v.",
       "meaning": "吃",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动作",
       "example": "I eat breakfast at seven.",
       "exampleZh": "我七点吃早餐。"
@@ -847,7 +849,7 @@
       "phonetic": "/sliːp/",
       "pos": "v.",
       "meaning": "睡觉",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "动作",
       "example": "I sleep at nine.",
       "exampleZh": "我九点睡觉。"
@@ -856,8 +858,8 @@
       "word": "read",
       "phonetic": "/riːd/",
       "pos": "v.",
-      "meaning": "读；阅读",
-      "level": "G3-4",
+      "meaning": "阅读",
+      "level": "G5-6",
       "category": "动作",
       "example": "I read books every day.",
       "exampleZh": "我每天读书。"
@@ -867,7 +869,7 @@
       "phonetic": "/raɪt/",
       "pos": "v.",
       "meaning": "写",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "动作",
       "example": "I can write my name.",
       "exampleZh": "我会写我的名字。"
@@ -895,9 +897,9 @@
     {
       "word": "rain",
       "phonetic": "/reɪn/",
-      "pos": "n./v.",
-      "meaning": "雨；下雨",
-      "level": "G3-4",
+      "pos": "v.",
+      "meaning": "下雨",
+      "level": "G5-6",
       "category": "自然",
       "example": "It is raining now.",
       "exampleZh": "现在正在下雨。"
@@ -907,7 +909,7 @@
       "phonetic": "/wɪnd/",
       "pos": "n.",
       "meaning": "风",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "自然",
       "example": "The wind is strong.",
       "exampleZh": "风很大。"
@@ -917,17 +919,17 @@
       "phonetic": "/klaʊd/",
       "pos": "n.",
       "meaning": "云",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "自然",
       "example": "There are white clouds.",
       "exampleZh": "天上有白云。"
     },
     {
       "word": "snow",
-      "phonetic": "/snəʊ/",
-      "pos": "n./v.",
-      "meaning": "雪；下雪",
-      "level": "G3-4",
+      "phonetic": "/snoʊ/",
+      "pos": "n.",
+      "meaning": "雪",
+      "level": "G5-6",
       "category": "自然",
       "example": "I like snow.",
       "exampleZh": "我喜欢雪。"
@@ -937,7 +939,7 @@
       "phonetic": "/bɪɡ/",
       "pos": "adj.",
       "meaning": "大的",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "形容词",
       "example": "The elephant is big.",
       "exampleZh": "大象很大。"
@@ -949,22 +951,22 @@
       "meaning": "小的",
       "level": "G1-2",
       "category": "形容词",
-      "example": "The ant is small.",
-      "exampleZh": "蚂蚁很小。"
+      "example": "My cat is small.",
+      "exampleZh": "我的猫很小。"
     },
     {
       "word": "good",
       "phonetic": "/ɡʊd/",
       "pos": "adj.",
       "meaning": "好的",
-      "level": "G1-2",
+      "level": "G3-4",
       "category": "形容词",
       "example": "You are a good student.",
       "exampleZh": "你是个好学生。"
     },
     {
       "word": "new",
-      "phonetic": "/njuː/",
+      "phonetic": "/nuː/",
       "pos": "adj.",
       "meaning": "新的",
       "level": "G1-2",
@@ -976,28 +978,28 @@
       "word": "happy",
       "phonetic": "/ˈhæpi/",
       "pos": "adj.",
-      "meaning": "快乐的",
-      "level": "G3-4",
-      "category": "形容词",
+      "meaning": "开心的",
+      "level": "G5-6",
+      "category": "情感",
       "example": "I am happy today.",
       "exampleZh": "我今天很开心。"
     },
     {
       "word": "hot",
-      "phonetic": "/hɒt/",
+      "phonetic": "/hɑːt/",
       "pos": "adj.",
       "meaning": "热的",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "形容词",
       "example": "It is hot today.",
       "exampleZh": "今天很热。"
     },
     {
       "word": "cold",
-      "phonetic": "/kəʊld/",
+      "phonetic": "/koʊld/",
       "pos": "adj.",
       "meaning": "冷的",
-      "level": "G3-4",
+      "level": "G5-6",
       "category": "形容词",
       "example": "It is cold in winter.",
       "exampleZh": "冬天很冷。"
@@ -1006,9 +1008,9 @@
       "word": "love",
       "phonetic": "/lʌv/",
       "pos": "v.",
-      "meaning": "爱；喜爱",
-      "level": "G3-4",
-      "category": "形容词",
+      "meaning": "喜爱",
+      "level": "G5-6",
+      "category": "情感",
       "example": "I love my family.",
       "exampleZh": "我爱我的家人。"
     }

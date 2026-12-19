@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""生成自包含的内容样本预览页（嵌入JSON数据，支持TTS发音）。"""
+"""生成自包含的内容样本修订预览页（嵌入JSON数据，支持TTS发音）。"""
 import json
 
 vocab = json.load(open("content/vocab/primary-100.json", encoding="utf-8"))
 phonics = json.load(open("content/phonics/phonics-curriculum.json", encoding="utf-8"))
 conv = json.load(open("content/conversation/conversation-curriculum.json", encoding="utf-8"))
+design_md = open("content/design/listening-and-games-design.md", encoding="utf-8").read()
 
 data_json = json.dumps(
     {"vocab": vocab, "phonics": phonics, "conv": conv},
@@ -16,91 +17,104 @@ html = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>地道英语口语屋 · 阶段2内容样本预览</title>
+<title>地道英语口语屋 · 阶段2内容样本修订预览</title>
 <style>
-:root{--ink:#77509d;--ink-deep:#603d84;--ink-soft:#f0e9f6;--paper:#fbfaf6;--line:#e9e3d8;--moss:#587a48;--moss-soft:#ecf1e7;--tangerine:#e8924a;--tangerine-soft:#fcefe0;--text:#2b2620;--mute:#6d6257;--card:#fff}
+:root{--ink:#77509d;--ink-deep:#603d84;--ink-soft:#f0e9f6;--paper:#fbfaf6;--line:#e9e3d8;--moss:#587a48;--moss-soft:#ecf1e7;--tangerine:#e8924a;--tangerine-soft:#fcefe0;--red:#c05a4a;--text:#2b2620;--mute:#6d6257;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
 header{background:linear-gradient(135deg,#77509d,#a274c9);color:#fff;border-radius:20px;padding:28px;margin-bottom:20px}
-header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:3px 0;opacity:.92;font-size:.92rem}
+header h1{margin:0 0 6px;font-size:1.6rem}header p{margin:3px 0;opacity:.92;font-size:.9rem}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;position:sticky;top:8px;z-index:9}
-.nav button{border:1px solid var(--ink-soft);background:#fff;color:var(--ink);border-radius:20px;padding:8px 16px;font-size:.9rem;cursor:pointer;font-weight:600}
+.nav button{border:1px solid var(--ink-soft);background:#fff;color:var(--ink);border-radius:20px;padding:8px 16px;font-size:.88rem;cursor:pointer;font-weight:600}
 .nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 section{display:none}section.active{display:block}
-h2{color:var(--ink);border-left:5px solid var(--ink);padding-left:12px;font-size:1.25rem;margin:26px 0 12px}
+h2{color:var(--ink);border-left:5px solid var(--ink);padding-left:12px;font-size:1.22rem;margin:26px 0 12px}
 h3{color:var(--ink-deep);margin:18px 0 8px;font-size:1rem}
+h4{color:var(--moss);margin:12px 0 6px;font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.card.lesson{border-left:4px solid var(--moss)}
 .sub{color:var(--mute);font-size:.86rem}
 .tag{display:inline-block;background:var(--ink-soft);color:var(--ink);border-radius:12px;padding:2px 10px;font-size:.78rem;margin-right:6px;font-weight:600}
 .tag.g2{background:#e6f0dc;color:#3f5e33}.tag.g3{background:#fcefe0;color:#9a5c1e}
+.tag.hard{background:#e6f0dc;color:#3f5e33}.tag.soft{background:#fcefe0;color:#9a5c1e}
 .speak{background:var(--moss);color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0}
 .speak:active{background:var(--moss-soft);color:var(--moss)}
+.speak.sm{width:24px;height:24px;font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .word{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:10px 12px}
 .word .w{font-size:1.1rem;font-weight:700;color:var(--ink-deep)}
-.word .ph{color:var(--phonetic,#667085);font-size:.9rem;margin:0 6px}
-.word .pos{color:var(--mute);font-size:.8rem;font-style:italic}
+.word .ph{color:#667085;font-size:.9rem;margin:0 6px}.word .pos{color:var(--mute);font-size:.8rem;font-style:italic}
 .word .mean{font-size:.95rem;margin:4px 0;color:var(--text)}
 .word .ex{font-size:.85rem;color:var(--mute);background:var(--paper);padding:4px 8px;border-radius:6px;margin-top:4px}
 .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
-.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center}
-.kpi b{display:block;font-size:1.4rem;color:var(--ink)}.kpi span{font-size:.78rem;color:var(--mute)}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:.88rem;margin:10px 0}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--ink-soft);color:var(--ink)}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;flex:1;min-width:96px;text-align:center}
+.kpi b{display:block;font-size:1.5rem;color:var(--ink)}.kpi span{font-size:.78rem;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:.86rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--ink-soft);color:var(--ink)}
 .dlg{display:flex;gap:10px;margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--paper)}
 .dlg.a{background:var(--moss-soft)}.dlg .who{font-weight:700;color:var(--ink);min-width:52px;font-size:.85rem}
 .dlg .en{font-weight:600}.dlg .cn{color:var(--mute);font-size:.86rem}
 .q{padding:6px 0;border-bottom:1px dashed var(--line)}.q:last-child{border:none}
 .note{background:#fff8ec;border-left:4px solid var(--tangerine);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.9rem}
-.ok{color:var(--moss);font-weight:700}
-ul{padding-left:20px}li{margin:4px 0}
-code{background:#f3eee4;padding:1px 5px;border-radius:4px;font-size:.85rem}
-@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:1.4rem}}
+.ok{color:var(--moss);font-weight:700}.bad{color:var(--red);font-weight:700}
+ul{padding-left:20px}li{margin:4px 0}code{background:#f3eee4;padding:1px 5px;border-radius:4px;font-size:.85rem}
+.phon{font-family:ui-monospace,Consolas,monospace;background:#eef5e8;color:#3f5e33;padding:1px 6px;border-radius:5px;font-size:.9rem}
+.step{background:var(--paper);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.9rem}
+.diff{width:100%;border-collapse:collapse;font-size:.84rem}.diff td,.diff th{padding:6px 9px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:1.35rem}.nav button{padding:7px 12px;font-size:.82rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>🎒 地道英语口语屋 · 阶段2内容样本</h1>
-  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english</p>
-  <p>本页仅供内容质量检查 · 点击 🔊 可听发音（浏览器 TTS，无需付费）· 生成时间 2026-12-19</p>
+  <h1>🎒 地道英语口语屋 · 阶段2内容样本（修订版）</h1>
+  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english　|　版本：v0.2-sample-revised</p>
+  <p>本页仅供内容质量检查 · 点击 🔊 听发音（浏览器 TTS，无需付费）· 修订时间 2026-12-19</p>
 </header>
 
 <div class="nav">
-  <button class="active" onclick="show('s1',this)">A · 小学词库100词</button>
-  <button onclick="show('s2',this)">B · 自然拼读课程</button>
-  <button onclick="show('s3',this)">C · 情景口语课程</button>
+  <button class="active" onclick="show('s0',this)">📋 修订说明</button>
+  <button onclick="show('s1',this)">A · 小学词库100词</button>
+  <button onclick="show('s2',this)">B · 自然拼读 Aa/Bb/Cc</button>
+  <button onclick="show('s3',this)">C · 口语2主题</button>
   <button onclick="show('s4',this)">D · 听力与闯关设计</button>
 </div>
 
-<section id="s1" class="active">
-  <h2>A · 小学核心词库样本（100词）</h2>
+<section id="s0" class="active">
+  <h2>本轮修订说明（按审核意见逐条落实）</h2>
+  <div id="rev-summary"></div>
+</section>
+
+<section id="s1">
+  <h2>A · 小学核心词库样本（100词 · 修订）</h2>
   <div class="kpi" id="v-kpi"></div>
-  <div class="note" id="v-note"></div>
+  <div class="note" id="v-basis"></div>
   <h3>按分类查看（点击单词旁 🔊 听发音）</h3>
   <div id="v-cats"></div>
 </section>
 
 <section id="s2">
-  <h2>B · 自然拼读系统课程</h2>
+  <h2>B · 自然拼读课程（Aa / Bb / Cc 三课完整样本）</h2>
   <div class="note" id="p-note"></div>
+  <h3>核心术语区分</h3>
+  <div id="p-term"></div>
   <h3>完整课程目录（6单元 · 24课）</h3>
   <div id="p-outline"></div>
-  <h3>第一批详细示范课（3课）</h3>
+  <h3>三课详细示范（学习目标 / 发音指导 / 例词 / 拼读过程 / 听音辨音 / 互动练习 / 课后复习）</h3>
   <div id="p-detail"></div>
 </section>
 
 <section id="s3">
-  <h2>C · 10大生活情景口语课程</h2>
+  <h2>C · 10大生活情景口语课程（2主题完整示范）</h2>
   <div class="note" id="c-note"></div>
-  <h3>主题目录</h3>
+  <h3>主题目录（均含角色扮演设计）</h3>
   <div id="c-outline"></div>
   <h3>完整示范主题（2个）</h3>
   <div id="c-detail"></div>
 </section>
 
 <section id="s4">
-  <h2>D · 听力训练与趣味闯关设计</h2>
+  <h2>D · 听力训练与趣味闯关设计（修订）</h2>
   <div id="d-content"></div>
 </section>
 
@@ -111,16 +125,40 @@ const speak = (text) => {
   if(!('speechSynthesis' in window)){alert('当前浏览器不支持语音朗读');return;}
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang='en-US'; u.rate=0.8;
+  u.lang='en-US'; u.rate=0.85;
   window.speechSynthesis.speak(u);
 };
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const q = s => esc(s).replace(/'/g,"\\'");
 function show(id,btn){
   document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+  window.scrollTo(0,0);
 }
+// 0 修订说明
+document.getElementById('rev-summary').innerHTML=`
+<div class="card"><h3>一、词库修订</h3><ul>
+<li>分级重新平衡：G1-2 / G3-4 / G5-6 三段分布，G5-6 由 1 词增至 19 词。</li>
+<li>明确分级依据：参考人教PEP（三年级起点）等教材，按首次系统学习年级判定。</li>
+<li>修正 love（v. / 情感）、friend 归入「人物与关系」；每个词只保留一个最常用的义项。</li>
+<li>逐条复核 100 词的释义、美式IPA、例句与中文翻译；例句全部落在儿童生活经验内。</li>
+</ul></div>
+<div class="card"><h3>二、自然拼读修订</h3><ul>
+<li>明确区分字母名称、字母发音、音素、字母组合；修正 apple 的「字母拆分 vs 音素拼读」混淆。</li>
+<li>Cc 课同时介绍硬音 /k/ 与软音 /s/；统一美式发音与美式IPA。</li>
+<li>每课含七大环节：学习目标 / 发音指导 / 例词 / 拼读过程 / 听音辨音 / 互动练习 / 课后复习。</li>
+</ul></div>
+<div class="card"><h3>三、口语修订</h3><ul>
+<li>保留 10 主题；自我介绍、餐厅点餐改写为地道儿童英语，加入爱好和喜欢的食物表达。</li>
+<li>每个主题新增角色扮演设计；示范主题含逐句跟读、完整对话练习、理解测试（带解析）。</li>
+</ul></div>
+<div class="card"><h3>四、听力与闯关修订</h3><ul>
+<li>先播放语音再解锁选项；答错给正确答案+简单解释；新增错题复习机制。</li>
+<li>明确关卡解锁、星星奖励、每日任务、学习记录；区分 4 类听力题型。</li>
+<li>TTS 兼容手机端与微信内置浏览器，处理设备语音差异与降级兜底。</li>
+</ul></div>`;
 // A 词库
 (function(){
   const v=DATA.vocab, words=v.words;
@@ -129,9 +167,10 @@ function show(id,btn){
   document.getElementById('v-kpi').innerHTML =
     `<div><b>${words.length}</b><span>核心词</span></div>`+
     `<div><b>${Object.keys(cnt).length}</b><span>主题分类</span></div>`+
-    `<div><b>${lv['G1-2']||0}</b><span>低年级词</span></div>`+
-    `<div><b>${lv['G3-4']||0}</b><span>中年级词</span></div>`;
-  document.getElementById('v-note').textContent = v.meta.note;
+    `<div><b>${lv['G1-2']||0}</b><span>低年级</span></div>`+
+    `<div><b>${lv['G3-4']||0}</b><span>中年级</span></div>`+
+    `<div><b>${lv['G5-6']||0}</b><span>高年级</span></div>`;
+  document.getElementById('v-basis').innerHTML=`<b>分级依据：</b>${esc(v.meta.gradingBasis)}<br><b>发音标准：</b>${esc(v.meta.accent)}`;
   const byCat={}; words.forEach(w=>{(byCat[w.category]=byCat[w.category]||[]).push(w)});
   let h='';
   for(const [cat,ws] of Object.entries(byCat)){
@@ -139,11 +178,11 @@ function show(id,btn){
     ws.forEach(w=>{
       const tagCls = w.level==='G1-2'?'':(w.level==='G3-4'?'g2':'g3');
       h+=`<div class="word"><span class="w">${esc(w.word)}</span>`+
-         `<button class="speak" onclick="speak('${esc(w.word).replace(/'/g,"\\'")}')" title="发音">🔊</button>`+
+         `<button class="speak sm" onclick="speak('${q(w.word)}')" title="发音">🔊</button>`+
          `<span class="ph">${esc(w.phonetic)}</span><span class="pos">${esc(w.pos)}</span>`+
          `<span class="tag ${tagCls}">${esc(w.level)}</span>`+
          `<div class="mean">${esc(w.meaning)}</div>`+
-         `<div class="ex">例：${esc(w.example)} <button class="speak" style="width:24px;height:24px;font-size:11px" onclick="speak('${esc(w.example).replace(/'/g,"\\'")}')">🔊</button><br>${esc(w.exampleZh)}</div></div>`;
+         `<div class="ex">例：${esc(w.example)} <button class="speak sm" onclick="speak('${q(w.example)}')">🔊</button><br>${esc(w.exampleZh)}</div></div>`;
     });
     h+='</div>';
   }
@@ -152,26 +191,46 @@ function show(id,btn){
 // B 拼读
 (function(){
   const p=DATA.phonics;
-  document.getElementById('p-note').textContent=p.meta.pedagogy+' '+p.meta.note;
+  document.getElementById('p-note').textContent=p.meta.pedagogy+' '+p.meta.note+' 发音标准：'+p.meta.accent;
+  const TERM_LABEL={letterName:'字母名称',letterSound:'字母发音',phoneme:'音素',blend:'拼读(blending)',digraph:'字母组合',syllableE:'词尾不发音的e'};
+  let t='<table><tr><th>概念</th><th>说明</th></tr>';
+  for(const [k,v] of Object.entries(p.meta.terminology)) t+=`<tr><td>${esc(TERM_LABEL[k]||k)}</td><td>${esc(v)}</td></tr>`;
+  document.getElementById('p-term').innerHTML=t+'</table>';
   let h='<table><tr><th>单元</th><th>课程</th><th>重点</th><th>状态</th></tr>';
   p.units.forEach(u=>u.lessons.forEach(l=>{
-    h+=`<tr><td>${esc(u.titleZh)}</td><td>${esc(l.title)}</td><td>${esc(l.focus)}</td><td>${l.status==='detailed'?'<span class="ok">已做示范</span>':'大纲'}</td></tr>`;
+    h+=`<tr><td>${esc(u.titleZh)}</td><td>${esc(l.title)}</td><td>${esc(l.focus)}</td><td>${l.status==='detailed'?'<span class="ok">完整示范</span>':'大纲'}</td></tr>`;
   }));
-  h+='</table>';
-  document.getElementById('p-outline').innerHTML=h;
+  document.getElementById('p-outline').innerHTML=h+'</table>';
   let d='';
   p.detailed_lessons.forEach(l=>{
-    d+=`<div class="card"><h3>${esc(l.titleZh)} · ${esc(l.sound)}</h3>`+
-       `<p class="sub">发音提示：${esc(l.soundHint)}</p>`+
-       `<p><b>学习目标：</b>${l.objectives.map(esc).join('；')}</p>`+
-       `<p><b>例词：</b></p><table><tr><th>单词</th><th>音标</th><th>中文</th><th>拼读分解</th></tr>`;
+    d+=`<div class="card lesson"><h3>${esc(l.titleZh)} · <span class="phon">${esc(l.sound||l.pronunciationGuide.letterSound)}</span></h3>`;
+    d+=`<p class="sub">${esc(l.accent)}</p>`;
+    d+=`<h4>① 学习目标</h4><ul>${l.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    d+=`<h4>② 术语区分</h4><ul>${l.terminology.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    d+=`<h4>③ 发音指导</h4><ul>`;
+    const PG_LABEL={letterName:'字母名称',letterSound:'字母发音',hardSound:'硬音',softSound:'软音',mouthTip:'口型提示',compare:'对比辨析',rule:'发音规则',accentNote:'美式说明'};
+    for(const [k,v] of Object.entries(l.pronunciationGuide)) d+=`<li><b>${esc(PG_LABEL[k]||k)}：</b>${esc(v)}</li>`;
+    d+='</ul>';
+    if(l.hardAndSoft){
+      d+=`<div class="note"><b>C 的硬音与软音：</b>${esc(l.hardAndSoft.hard.rule)} → <span class="phon">${esc(l.hardAndSoft.hard.sound)}</span>（${l.hardAndSoft.hard.examples.map(e=>esc(e.word)).join('、')}）；${esc(l.hardAndSoft.soft.rule)} → <span class="phon">${esc(l.hardAndSoft.soft.sound)}</span>（${l.hardAndSoft.soft.examples.map(e=>esc(e.word)).join('、')}）。<br>${esc(l.hardAndSoft.scope)}</div>`;
+    }
+    d+=`<h4>④ 例词（区分字母拆分与音素拼读）</h4><table><tr><th>单词</th><th>音标</th><th>中文</th><th>字母拼写</th><th>音素分解</th><th>说明</th></tr>`;
     l.examples.forEach(e=>{
-      d+=`<tr><td>${esc(e.word)} <button class="speak" style="width:24px;height:24px;font-size:11px" onclick="speak('${esc(e.word)}')">🔊</button></td><td>${esc(e.phonetic)}</td><td>${esc(e.cn)}</td><td>${esc(e.decompose)}</td></tr>`;
+      d+=`<tr><td>${esc(e.word)} <button class="speak sm" onclick="speak('${q(e.word)}')">🔊</button></td><td>${esc(e.phonetic)}</td><td>${esc(e.cn)}</td><td>${esc(e.spellingLetters.join('-'))}</td><td><span class="phon">${e.phonemes.join(' + ')}</span></td><td class="sub">${esc(e.note)}</td></tr>`;
     });
-    d+='</table><p><b>拼读练习：</b>'+l.blending.map(esc).join(' → ')+'</p>'+
-       `<p><b>听音辨音：</b>${esc(l.listening.prompt)} → 答案：<span class="ok">${esc(l.listening.answer)}</span></p>`+
-       '<p><b>趣味测试：</b></p>';
-    l.quiz.forEach(q=>{d+=`<div class="q">${esc(q.q)}　选项：${q.options.map(esc).join(' / ')} → <span class="ok">${esc(q.answer)}</span></div>`});
+    d+=`</table><h4>⑤ 拼读过程</h4><p class="sub">${esc(l.blending.concept)}</p>`;
+    l.blending.steps.forEach(s=>{d+=`<div class="step">${esc(s.letters)} → <span class="phon">${esc(s.sound)}</span>　${esc(s.action)}</div>`});
+    d+=`<h4>⑥ 听音辨音（先听后选）</h4><div class="card">${esc(l.listening.prompt)} <button class="speak sm" onclick="speak('${q(l.listening.options.find(o=>o===l.listening.answer)||l.listening.answer)}')">🔊</button>`+
+       `<div>选项：${l.listening.options.map(esc).join(' / ')} → 答案 <span class="ok">${esc(l.listening.answer)}</span></div>`+
+       `<div class="sub ok">答对：${esc(l.listening.explainRight)}</div>`+
+       `<div class="sub bad">答错：${esc(l.listening.explainWrong)}</div></div>`;
+    d+=`<h4>⑦ 互动练习</h4>`;
+    l.practice.forEach(p=>{d+=`<div class="q"><b>${esc(p.type)}：</b>${esc(p.prompt)} `+
+      `<div class="sub">选项：${Array.isArray(p.options)?p.options.map(esc).join(' / '):esc(p.options)}</div>`+
+      `<div class="ok">答案：${esc(JSON.stringify(p.answer))}</div>`+
+      (p.explain?`<div class="sub">${esc(p.explain)}</div>`:'')+
+      (p.tip?`<div class="sub">提示：${esc(p.tip)}</div>`:'')+`</div>`});
+    d+=`<h4>⑧ 课后复习</h4><ol>${l.review.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
     d+=`<p class="sub">奖励：⭐${l.reward.stars} · 徽章「${esc(l.reward.badge)}」</p></div>`;
   });
   document.getElementById('p-detail').innerHTML=d;
@@ -179,66 +238,65 @@ function show(id,btn){
 // C 口语
 (function(){
   const c=DATA.conv;
-  document.getElementById('c-note').textContent=c.meta.note;
-  let h='<table><tr><th>#</th><th>主题</th><th>视觉元素</th><th>状态</th></tr>';
+  document.getElementById('c-note').textContent=c.meta.note+' 交付标准：'+c.meta.deliveryStandard;
+  let h='<table><tr><th>#</th><th>主题</th><th>视觉</th><th>角色扮演</th><th>状态</th></tr>';
   c.topics.forEach((t,i)=>{
-    h+=`<tr><td>${i+1}</td><td>${esc(t.title)} · ${esc(t.titleZh)}</td><td>${esc(t.visual)}</td><td>${t.status==='detailed'?'<span class="ok">完整示范</span>':'大纲'}</td></tr>`;
+    h+=`<tr><td>${i+1}</td><td>${esc(t.title)} · ${esc(t.titleZh)}</td><td>${esc(t.visual)}</td><td class="sub">${esc(t.rolePlay.task)}</td><td>${t.status==='detailed'?'<span class="ok">完整对话</span>':'大纲+角色'}</td></tr>`;
   });
-  h+='</table>';
-  document.getElementById('c-outline').innerHTML=h;
+  document.getElementById('c-outline').innerHTML=h+'</table>';
   let d='';
   c.detailed_topics.forEach(t=>{
     d+=`<div class="card"><h3>${esc(t.title)} · ${esc(t.titleZh)}</h3>`+
-       `<p class="sub">${esc(t.visual)}　|　场景：${esc(t.scene)}</p>`+
-       `<p><b>学习目标：</b>${t.objectives.map(esc).join('；')}</p><h3>对话（中英对照）</h3>`;
+       `<p class="sub">场景：${esc(t.scene)}</p>`+
+       `<h4>学习目标</h4><ul>${t.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    d+=`<h4>完整对话（${t.dialogue.length}句）</h4>`;
     t.dialogue.forEach(x=>{
-      d+=`<div class="dlg ${x.speaker==='B'||x.speaker==='Kid'?'a':''}"><span class="who">${esc(x.speaker)}</span><div><div class="en">${esc(x.en)} <button class="speak" style="width:24px;height:24px;font-size:11px" onclick="speak('${esc(x.en).replace(/'/g,"\\'")}')">🔊</button></div><div class="cn">${esc(x.cn)}</div></div></div>`;
+      d+=`<div class="dlg ${x.speaker==='B'||x.speaker==='Kid'?'a':''}"><span class="who">${esc(x.speaker)}</span><div><div class="en">${esc(x.en)} <button class="speak sm" onclick="speak('${q(x.en)}')">🔊</button></div><div class="cn">${esc(x.cn)}</div></div></div>`;
     });
-    d+='<h3>重点单词</h3><table><tr><th>单词</th><th>音标</th><th>中文</th></tr>';
-    t.keyWords.forEach(w=>{d+=`<tr><td>${esc(w.word)} <button class="speak" style="width:24px;height:24px;font-size:11px" onclick="speak('${esc(w.word)}')">🔊</button></td><td>${esc(w.phonetic)}</td><td>${esc(w.cn)}</td></tr>`});
-    d+='</table><h3>重点表达</h3><ul>'+t.keyExpressions.map(x=>`<li>${esc(x.en)} — ${esc(x.cn)}</li>`).join('')+'</ul>';
-    d+='<h3>跟读练习</h3><ul>'+t.shadowing.map(x=>`<li>${esc(x.en)} — ${esc(x.cn)} <span class="sub">（${esc(x.tip)}）</span></li>`).join('')+'</ul>';
-    d+='<h3>理解测试</h3>';t.quiz.forEach(q=>{d+=`<div class="q">${esc(q.q)}　选项：${q.options.map(esc).join(' / ')} → <span class="ok">${esc(q.answer)}</span></div>`});
+    d+=`<h4>重点单词</h4><table><tr><th>单词</th><th>音标</th><th>中文</th></tr>`;
+    t.keyWords.forEach(w=>{d+=`<tr><td>${esc(w.word)} <button class="speak sm" onclick="speak('${q(w.word)}')">🔊</button></td><td>${esc(w.phonetic)}</td><td>${esc(w.cn)}</td></tr>`});
+    d+=`</table><h4>重点表达</h4><ul>${t.keyExpressions.map(x=>`<li>${esc(x.en)} — ${esc(x.cn)} <span class="sub">${esc(x.tip||'')}</span></li>`).join('')}</ul>`;
+    d+=`<h4>逐句跟读</h4><ul>${t.shadowing.map(x=>`<li>${esc(x.en)} — ${esc(x.cn)} <button class="speak sm" onclick="speak('${q(x.en)}')">🔊</button><div class="sub">${esc(x.tip)}</div></li>`).join('')}</ul>`;
+    d+=`<h4>完整对话练习</h4><ol>${['step1','step2','step3','step4'].map(k=>`<li>${esc(t.fullDialoguePractice[k])}</li>`).join('')}</ol>`;
+    d+=`<h4>角色扮演</h4><div class="card sub">角色：${t.rolePlay.roles.map(esc).join('、')}<br>道具：${t.rolePlay.props.map(esc).join('、')}<br>任务：${esc(t.rolePlay.task)}<br>句型框架：<code>${esc(t.rolePlay.frame)}</code><br>提示：${esc(t.rolePlay.tips)}</div>`;
+    d+=`<h4>理解测试（含解析）</h4>`;
+    t.quiz.forEach(z=>{d+=`<div class="q"><b>${esc(z.q)}</b><div class="sub">选项：${z.options.map(esc).join(' / ')} → 答案 <span class="ok">${esc(z.answer)}</span></div><div class="sub">解析：${esc(z.explain)}</div></div>`});
     d+=`<p class="sub">奖励：⭐${t.reward.stars} · 徽章「${esc(t.reward.badge)}」</p></div>`;
   });
   document.getElementById('c-detail').innerHTML=d;
 })();
-// D 设计文档（静态摘要）
+// D 设计（静态摘要，按修订版要点）
 document.getElementById('d-content').innerHTML=`
-<div class="note">设计原则：复用原项目 speech.js（TTS）、quiz.js（测验）、streak.js（连续学习）、app-state.js（本地存储）；零付费、不收集儿童信息、不保存录音。</div>
-<h3>一、听力训练（4类，难度递增）</h3>
-<table><tr><th>类型</th><th>说明</th><th>数据来源</th><th>复用原项目</th></tr>
-<tr><td>单词听力</td><td>播放单词发音，选正确单词/中文</td><td>100词样本</td><td>speech.js + quiz.js</td></tr>
-<tr><td>句子听力</td><td>播放例句，选出听到的句子</td><td>词库例句+口语对话</td><td>speech.js + quiz.js</td></tr>
-<tr><td>听音选词</td><td>播放一个音，从4词中选</td><td>拼读听音辨音题</td><td>speech.js + quiz.js</td></tr>
-<tr><td>听对话答题</td><td>播放对话，回答理解题</td><td>口语课程quiz</td><td>speech.js + quiz.js</td></tr></table>
-<p class="sub">交互流程：点击播放 → 可重播（限3次）→ 选择 → 即时反馈 → 记录到学习档案。</p>
-<h3>二、趣味闯关机制</h3>
+<div class="note">复用 speech.js / quiz.js / streak.js / mission.js / app-state.js；零付费；不保存儿童录音、不收集个人信息；<b>所有听力题先播放语音再解锁选项</b>。</div>
+<h3>一、听力训练 4 类（先听后选）</h3>
+<table><tr><th>类型</th><th>说明</th><th>数据来源</th></tr>
+<tr><td>单词听力</td><td>播放单词发音 → 选单词/中文</td><td>词库100词</td></tr>
+<tr><td>句子听力</td><td>播放例句 → 选听到的句子</td><td>词库例句+口语对话</td></tr>
+<tr><td>听音选词</td><td>播放一个音 → 4选1</td><td>拼读听音辨音题</td></tr>
+<tr><td>对话理解</td><td>播放对话 → 回答理解题</td><td>口语课程对话</td></tr></table>
+<div class="card"><b>统一流程：</b>显示题目（选项禁用）→ 点🔊播放 → <b>onEnd 回调后解锁选项</b> → 选择 → 即时反馈（答错给正确答案+简单解释）→ 记录。可重播≤3次，可降速0.6。无TTS时降级为文字模式。</div>
+<h3>二、错题复习机制（新增）</h3>
+<ul><li>答错即入错题本（题ID+错误次数+时间），写入 localStorage。</li>
+<li>每次进入听力页先抽2–3题热身；同一错题1天、3天后间隔重现；答对2次移出。</li>
+<li>复习答对同样给星星，不惩罚。</li></ul>
+<h3>三、趣味闯关</h3>
+<ul><li>每关5–10题，正确率≥80%解锁下一关，未解锁显示🔒。</li>
+<li>⭐答对+1星、全对+3星；🏆徽章；🔥连续学习；🎯每日任务。积分仅本地激励，无付费兑换。</li></ul>
+<h3>四、每日任务与学习记录</h3>
+<p>首页3张任务卡（学5词/读1课/过1关），按日期重置。学习记录字段：learnedWords / completedLessons / stars / badges / dailyTasks / wrongBook / progressByModule / streak，经 app-state.js 统一管理、storage.js 并发加锁。</p>
+<h3>五、TTS 手机端与微信内置浏览器兼容</h3>
 <ul>
-<li><b>关卡结构：</b>每模块分若干关，每关5–10题，答对得星，全对额外奖励，按顺序解锁。</li>
-<li><b>奖励体系：</b>⭐星星（每题1星）、🏆徽章（成就）、🔥连续学习（原项目已有）、🎯每日任务（每天3个）。</li>
-<li><b>积分规则：</b>答对+10、过关+50、连续学习+20。仅本地激励，不涉及付费或兑换。</li>
-</ul>
-<h3>三、每日学习任务</h3>
-<p>首页3张任务卡：学5个新单词 / 完成1节拼读或口语课 / 通过1个听力关卡。用 localStorage 按日期记录与重置。</p>
-<h3>四、与现有代码对接</h3>
-<ul>
-<li><code>speech.js</code>：新增 playWord()/playSentence() 参数化调用</li>
-<li><code>quiz.js</code>：新增听力题型（先播放音频再选）</li>
-<li><code>streak.js</code> / <code>app-state.js</code>：复用并扩展学习记录字段</li>
-<li>新增 PhonicsPage / ConversationPage / ListeningPage，接入 BottomNav</li>
-</ul>
-<h3>五、本轮交付范围</h3>
-<p>先交付内容样本（本页）供质量检查；确认后批量补齐词库、24课拼读、10主题口语，并接入应用、手机实测截图。</p>
-<h3>六、阶段2明确不做</h3>
-<p>不接入真实支付、不启用付费 API、不保存儿童语音、不收集个人信息、不做 AI 陪练与高级发音评分。</p>`;
+<li>设备差异：pickVoice() 优先本地/美式语音，统一 en-US；音色不同属正常，设置里可切换慢速(0.6)。</li>
+<li>微信 iOS：首次点击「开启语音」解锁；安卓 X5：语音列表空则降级本地语音/提示。</li>
+<li>兜底：不支持TTS→文字模式；onEnd不触发→超时解锁；页面隐藏→cancel()停读。</li>
+</ul>`;
 </script>
 </body>
 </html>
 '''
 
 html = html.replace("__DATA__", data_json)
-out = "../reports/阶段2_内容样本预览.html"
+out = "../reports/阶段2_内容样本修订预览.html"
 with open(out, "w", encoding="utf-8") as f:
     f.write(html)
-print("预览页已生成:", out, len(html), "字符")
+print("修订预览页已生成:", out, len(html), "字符")
