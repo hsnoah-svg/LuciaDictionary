@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""生成10大生活情景口语课程 JSON（最终修订版 v0.3）。
+"""生成10大生活情景口语课程 JSON（最终修订版 v0.4）。
+
+v0.4 定点修订：仅把重点单词 friend 的音标由 /frend/ 统一为 /frɛnd/，
+对话文本、中英对照、跟读、练习、角色扮演、测试与 10 个主题均不变。
 
 v0.3 定点修订（保留 10 主题与两课完整结构）：
 1. 餐厅对话「And what about you, little boy?」改为「And what about you?」，中文同步改为「那你呢？」。
@@ -58,7 +61,7 @@ detailed_topics = [
         ],
         "keyWords": [
             {"word": "name", "cn": "名字", "phonetic": "/neɪm/"},
-            {"word": "friend", "cn": "朋友", "phonetic": "/frend/"},
+            {"word": "friend", "cn": "朋友", "phonetic": "/frɛnd/"},
             {"word": "drawing", "cn": "画画", "phonetic": "/ˈdrɔːɪŋ/"},
             {"word": "favorite", "cn": "最喜欢的", "phonetic": "/ˈfeɪvərɪt/"},
         ],
@@ -163,7 +166,7 @@ detailed_topics = [
 out = {
     "meta": {
         "name": "10大生活情景口语课程",
-        "version": "0.3-sample-final",
+        "version": "0.4-sample-final",
         "audience": "中国6-12岁儿童",
         "accent": "美式发音（General American）",
         "audio": "browser-tts",

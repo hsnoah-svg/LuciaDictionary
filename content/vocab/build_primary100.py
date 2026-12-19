@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""生成小学核心词库样本（100词）· 最终修订版 v0.3
+"""生成小学核心词库样本（100词）· 最终修订版 v0.4
+
+v0.4 定点修订：短元音统一为 /ɛ/（red/pen/bed/desk/head/friend/leg/yellow/seven/
+elephant/ten/chair/pencil/egg/bread 等）；保持 v0.3 的 100 词与 42/39/19 分级。
 
 v0.3 定点修订（不推倒重做，保留 v0.2 的 100 词与 42/39/19 分级）：
 1. water 分类由「食物」改为「饮品」。
@@ -18,9 +21,9 @@ from collections import Counter
 # (word, phonetic, pos, meaning, level, category, example, exampleZh)
 W = [
     # ---------- 颜色 10 ----------
-    ("red", "/red/", "adj.", "红色（的）", "G1-2", "颜色", "My kite is red.", "我的风筝是红色的。"),
+    ("red", "/rɛd/", "adj.", "红色（的）", "G1-2", "颜色", "My kite is red.", "我的风筝是红色的。"),
     ("blue", "/bluː/", "adj.", "蓝色（的）", "G1-2", "颜色", "The sky is blue.", "天空是蓝色的。"),
-    ("yellow", "/ˈjeloʊ/", "adj.", "黄色（的）", "G1-2", "颜色", "The banana is yellow.", "香蕉是黄色的。"),
+    ("yellow", "/ˈjɛloʊ/", "adj.", "黄色（的）", "G1-2", "颜色", "The banana is yellow.", "香蕉是黄色的。"),
     ("green", "/ɡriːn/", "adj.", "绿色（的）", "G1-2", "颜色", "The grass is green.", "草是绿色的。"),
     ("black", "/blæk/", "adj.", "黑色（的）", "G1-2", "颜色", "I have a black cat.", "我有一只黑猫。"),
     ("white", "/waɪt/", "adj.", "白色（的）", "G1-2", "颜色", "The cloud is white.", "云是白色的。"),
@@ -35,10 +38,10 @@ W = [
     ("four", "/fɔːr/", "num.", "四", "G1-2", "数字", "My sister is four.", "我妹妹四岁。"),
     ("five", "/faɪv/", "num.", "五", "G3-4", "数字", "I have five fingers.", "我有五根手指。"),
     ("six", "/sɪks/", "num.", "六", "G3-4", "数字", "Six ducks are swimming.", "六只鸭子在游泳。"),
-    ("seven", "/ˈsevən/", "num.", "七", "G3-4", "数字", "There are seven days in a week.", "一周有七天。"),
+    ("seven", "/ˈsɛvən/", "num.", "七", "G3-4", "数字", "There are seven days in a week.", "一周有七天。"),
     ("eight", "/eɪt/", "num.", "八", "G3-4", "数字", "I go to bed at eight.", "我八点睡觉。"),
     ("nine", "/naɪn/", "num.", "九", "G3-4", "数字", "I can count to nine.", "我能数到九。"),
-    ("ten", "/ten/", "num.", "十", "G3-4", "数字", "I have ten crayons.", "我有十支蜡笔。"),
+    ("ten", "/tɛn/", "num.", "十", "G3-4", "数字", "I have ten crayons.", "我有十支蜡笔。"),
     # ---------- 动物 12 ----------
     ("cat", "/kæt/", "n.", "猫", "G1-2", "动物", "The cat is sleeping.", "猫在睡觉。"),
     ("dog", "/dɑɡ/", "n.", "狗", "G1-2", "动物", "My dog can run fast.", "我的狗跑得很快。"),
@@ -49,7 +52,7 @@ W = [
     ("panda", "/ˈpændə/", "n.", "熊猫", "G5-6", "动物", "The panda is eating bamboo.", "熊猫在吃竹子。"),
     ("monkey", "/ˈmʌŋki/", "n.", "猴子", "G5-6", "动物", "The monkey is climbing a tree.", "猴子在爬树。"),
     ("tiger", "/ˈtaɪɡər/", "n.", "老虎", "G5-6", "动物", "The tiger is strong.", "老虎很强壮。"),
-    ("elephant", "/ˈelɪfənt/", "n.", "大象", "G5-6", "动物", "The elephant has a long nose.", "大象有长鼻子。"),
+    ("elephant", "/ˈɛlɪfənt/", "n.", "大象", "G5-6", "动物", "The elephant has a long nose.", "大象有长鼻子。"),
     ("lion", "/ˈlaɪən/", "n.", "狮子", "G5-6", "动物", "The lion is big.", "狮子很大。"),
     ("horse", "/hɔːrs/", "n.", "马", "G5-6", "动物", "I can ride a horse.", "我会骑马。"),
     # ---------- 人物与关系 8 ----------
@@ -60,13 +63,13 @@ W = [
     ("grandma", "/ˈɡrænmɑː/", "n.", "奶奶；外婆", "G3-4", "人物与关系", "Grandma makes good cakes.", "奶奶做的蛋糕很好吃。"),
     ("grandpa", "/ˈɡrænpɑː/", "n.", "爷爷；外公", "G3-4", "人物与关系", "Grandpa likes to read.", "爷爷喜欢读书。"),
     ("family", "/ˈfæməli/", "n.", "家人", "G5-6", "人物与关系", "I love my family.", "我爱我的家人。"),
-    ("friend", "/frend/", "n.", "朋友", "G5-6", "人物与关系", "She is my best friend.", "她是我最好的朋友。"),
+    ("friend", "/frɛnd/", "n.", "朋友", "G5-6", "人物与关系", "She is my best friend.", "她是我最好的朋友。"),
     # ---------- 食物 12 ----------
     ("apple", "/ˈæpəl/", "n.", "苹果", "G1-2", "食物", "I eat an apple every day.", "我每天吃一个苹果。"),
     ("banana", "/bəˈnænə/", "n.", "香蕉", "G1-2", "食物", "The banana is sweet.", "香蕉很甜。"),
-    ("bread", "/bred/", "n.", "面包", "G1-2", "食物", "I have bread for breakfast.", "我早餐吃面包。"),
+    ("bread", "/brɛd/", "n.", "面包", "G1-2", "食物", "I have bread for breakfast.", "我早餐吃面包。"),
     ("milk", "/mɪlk/", "n.", "牛奶", "G1-2", "食物", "I drink milk every morning.", "我每天早上喝牛奶。"),
-    ("egg", "/eɡ/", "n.", "鸡蛋", "G1-2", "食物", "I like eggs.", "我喜欢鸡蛋。"),
+    ("egg", "/ɛɡ/", "n.", "鸡蛋", "G1-2", "食物", "I like eggs.", "我喜欢鸡蛋。"),
     ("rice", "/raɪs/", "n.", "米饭", "G1-2", "食物", "We eat rice for lunch.", "我们午饭吃米饭。"),
     ("water", "/ˈwɔːtər/", "n.", "水", "G3-4", "饮品", "I drink water every day.", "我每天喝水。"),
     ("cake", "/keɪk/", "n.", "蛋糕", "G3-4", "食物", "This cake is yummy.", "这个蛋糕很好吃。"),
@@ -76,11 +79,11 @@ W = [
     ("ice cream", "/ˈaɪs kriːm/", "n.", "冰淇淋", "G5-6", "食物", "I love ice cream.", "我爱吃冰淇淋。"),
     # ---------- 学校 12 ----------
     ("book", "/bʊk/", "n.", "书", "G1-2", "学校", "This is my book.", "这是我的书。"),
-    ("pen", "/pen/", "n.", "钢笔", "G1-2", "学校", "I write with a pen.", "我用钢笔写字。"),
-    ("pencil", "/ˈpensəl/", "n.", "铅笔", "G1-2", "学校", "My pencil is short.", "我的铅笔很短。"),
+    ("pen", "/pɛn/", "n.", "钢笔", "G1-2", "学校", "I write with a pen.", "我用钢笔写字。"),
+    ("pencil", "/ˈpɛnsəl/", "n.", "铅笔", "G1-2", "学校", "My pencil is short.", "我的铅笔很短。"),
     ("bag", "/bæɡ/", "n.", "书包", "G1-2", "学校", "My bag is heavy.", "我的书包很重。"),
-    ("desk", "/desk/", "n.", "书桌", "G1-2", "学校", "The book is on the desk.", "书在书桌上。"),
-    ("chair", "/tʃer/", "n.", "椅子", "G3-4", "学校", "Sit on the chair, please.", "请坐在椅子上。"),
+    ("desk", "/dɛsk/", "n.", "书桌", "G1-2", "学校", "The book is on the desk.", "书在书桌上。"),
+    ("chair", "/tʃɛr/", "n.", "椅子", "G3-4", "学校", "Sit on the chair, please.", "请坐在椅子上。"),
     ("teacher", "/ˈtiːtʃər/", "n.", "老师", "G3-4", "学校", "She is my teacher.", "她是我的老师。"),
     ("school", "/skuːl/", "n.", "学校", "G3-4", "学校", "I go to school every day.", "我每天去上学。"),
     ("student", "/ˈstuːdənt/", "n.", "学生", "G3-4", "学校", "I am a student.", "我是一名学生。"),
@@ -88,14 +91,14 @@ W = [
     ("ruler", "/ˈruːlər/", "n.", "尺子", "G3-4", "学校", "Can I use your ruler?", "我能用一下你的尺子吗？"),
     ("eraser", "/ɪˈreɪsər/", "n.", "橡皮", "G3-4", "学校", "I have a new eraser.", "我有一块新橡皮。"),
     # ---------- 身体 8 ----------
-    ("head", "/hed/", "n.", "头", "G1-2", "身体", "Touch your head.", "摸摸你的头。"),
+    ("head", "/hɛd/", "n.", "头", "G1-2", "身体", "Touch your head.", "摸摸你的头。"),
     ("eye", "/aɪ/", "n.", "眼睛", "G1-2", "身体", "She has big eyes.", "她有一双大眼睛。"),
     ("ear", "/ɪr/", "n.", "耳朵", "G3-4", "身体", "Rabbits have long ears.", "兔子有长耳朵。"),
     ("nose", "/noʊz/", "n.", "鼻子", "G1-2", "身体", "The elephant has a long nose.", "大象有长鼻子。"),
     ("mouth", "/maʊθ/", "n.", "嘴", "G1-2", "身体", "Open your mouth.", "张开你的嘴。"),
     ("hand", "/hænd/", "n.", "手", "G3-4", "身体", "Wash your hands.", "洗洗你的手。"),
     ("foot", "/fʊt/", "n.", "脚", "G3-4", "身体", "My foot hurts.", "我的脚疼。"),
-    ("leg", "/leɡ/", "n.", "腿", "G3-4", "身体", "The bird has two legs.", "鸟有两条腿。"),
+    ("leg", "/lɛɡ/", "n.", "腿", "G3-4", "身体", "The bird has two legs.", "鸟有两条腿。"),
     # ---------- 玩具 4 ----------
     ("ball", "/bɔːl/", "n.", "球", "G1-2", "玩具", "Let's play ball.", "我们一起玩球吧。"),
     ("car", "/kɑːr/", "n.", "小汽车", "G3-4", "玩具", "I have a toy car.", "我有一辆玩具汽车。"),
@@ -160,7 +163,7 @@ for d in data:
 out = {
     "meta": {
         "name": "小学核心英语词汇样本",
-        "version": "0.3-sample-final",
+        "version": "0.4-sample-final",
         "count": len(data),
         "levels": {"G1-2": "小学低年级", "G3-4": "小学中年级", "G5-6": "小学高年级"},
         "audio": "browser-tts",
@@ -178,7 +181,7 @@ out = {
         "note": (
             "每词只保留最常用、最值得孩子掌握的一个义项；例句逐条按 6–12 岁儿童生活经验复核；"
             "water 归入「饮品」；apple 附拼写字母与音素分解示例（5 字母 / 4 音素）；"
-            "短元音 hot/dog/doll 统一美式 IPA /ɑ/。发音用浏览器 TTS（免费、无需付费 API）。"
+            "短元音 hot/dog/doll 统一美式 IPA /ɑ/；短元音 e 统一为 /ɛ/（GA 美式 IPA）。发音用浏览器 TTS（免费、无需付费 API）。"
         ),
     },
     "words": data,

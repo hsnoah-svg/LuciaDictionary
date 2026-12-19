@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "10大生活情景口语课程",
-    "version": "0.3-sample-final",
+    "version": "0.4-sample-final",
     "audience": "中国6-12岁儿童",
     "accent": "美式发音（General American）",
     "audio": "browser-tts",
@@ -272,7 +272,7 @@
         {
           "word": "friend",
           "cn": "朋友",
-          "phonetic": "/frend/"
+          "phonetic": "/frɛnd/"
         },
         {
           "word": "drawing",

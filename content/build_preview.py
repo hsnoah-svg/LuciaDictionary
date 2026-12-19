@@ -17,7 +17,7 @@ html = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>地道英语口语屋 · 阶段2内容样本最终修订预览 v0.3</title>
+<title>地道英语口语屋 · 阶段2内容样本最终修订预览 v0.4</title>
 <style>
 :root{--ink:#77509d;--ink-deep:#603d84;--ink-soft:#f0e9f6;--paper:#fbfaf6;--line:#e9e3d8;--moss:#587a48;--moss-soft:#ecf1e7;--tangerine:#e8924a;--tangerine-soft:#fcefe0;--red:#c05a4a;--text:#2b2620;--mute:#6d6257;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -67,8 +67,8 @@ ul{padding-left:20px}li{margin:4px 0}code{background:#f3eee4;padding:1px 5px;bor
 <body>
 <div class="wrap">
 <header>
-  <h1>🎒 地道英语口语屋 · 阶段2内容样本（最终修订版 v0.3）</h1>
-  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english　|　版本：v0.3-sample-final</p>
+  <h1>🎒 地道英语口语屋 · 阶段2内容样本（最终修订版 v0.4）</h1>
+  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english　|　版本：v0.4-sample-final</p>
   <p>本页仅供内容质量检查 · 点击 🔊 听发音（浏览器 TTS，无需付费）· 修订时间 2026-12-19</p>
 </header>
 
@@ -100,7 +100,7 @@ ul{padding-left:20px}li{margin:4px 0}code{background:#f3eee4;padding:1px 5px;bor
   <div id="p-term"></div>
   <h3>完整课程目录（6单元 · 24课）</h3>
   <div id="p-outline"></div>
-  <h3>三课详细示范（学习目标 / 发音指导 / 例词 / 拼读过程 / 听音辨音 / 互动练习 / 课后复习）</h3>
+  <h3>三课详细示范（八大教学环节：① 学习目标 / ② 术语区分 / ③ 发音指导 / ④ 例词 / ⑤ 拼读过程 / ⑥ 听音辨音 / ⑦ 互动练习 / ⑧ 课后复习）</h3>
   <div id="p-detail"></div>
 </section>
 
@@ -139,25 +139,24 @@ function show(id,btn){
 }
 // 0 修订说明
 document.getElementById('rev-summary').innerHTML=`
-<div class="card"><h3>一、词库 v0.3（定点修订）</h3><ul>
-<li>water 由「食物」改为「饮品」；100 词与 42 / 39 / 19 分级保持不变。</li>
-<li>apple 新增拼写字母 a-p-p-l-e（5 个）与音素 /æ/ + /p/ + /ə/ + /l/（4 个）的对照说明。</li>
-<li>复核短元音：hot /hɑt/、dog /dɑɡ/、doll /dɑl/ 统一美式 IPA /ɑ/。</li>
-<li>分级说明改为「教学整理建议」，明确不是教材官方逐词年级认定。</li>
+<div class="card"><h3>一、短元音 /ɛ/ 统一（v0.4 核心修订）</h3><ul>
+<li>全项目短元音 e 统一为 <b>/ɛ/</b>：red /rɛd/、pen /pɛn/、bed /bɛd/、desk /dɛsk/、head /hɛd/、friend /frɛnd/、leg /lɛɡ/。</li>
+<li>同类词一并修正：yellow /ˈjɛloʊ/、seven /ˈsɛvən/、elephant /ˈɛlɪfənt/、ten /tɛn/、chair /tʃɛr/、pencil /ˈpɛnsəl/、egg /ɛɡ/、bread /brɛd/。</li>
+<li>已同步：词库 JSON、拼读 JSON、口语重点词 JSON、构建脚本、Aa 对比说明、Bb 的 bed 音素拆分与拼读过程、听力解释与互动练习、meta.ipaNotation。</li>
+<li>/eɪ/ 双元音（cake / yellow 等）与 /ɑ/、/æ/ 等其他已统一音标<b>未改动</b>。</li>
 </ul></div>
-<div class="card"><h3>二、自然拼读 v0.3（定点修订）</h3><ul>
-<li>新增 meta.ipaNotation：General American + 美式 IPA 规范；Short o 统一 /ɑ/，不用英式 /ɒ/。</li>
-<li>apple 音素分解改为 /æ/ + /p/ + /ə/ + /l/（4 音素），与 5 个拼写字母严格区分。</li>
-<li>/k/ 发音提示改为「舌后部抵软腭 → 堵住气流 → 放开冲出」的动作说明，不再用咳嗽类比。</li>
-<li>Aa / Bb / Cc 三课七大环节完整保留，24 课目录未重写。</li>
+<div class="card"><h3>二、C 软音课程安排修正</h3><ul>
+<li>C 课明确两条字母发音规律：c 在 a/o/u 前通常发 /k/，在 e/i/y 前通常发 /s/；保留硬软音初步辨音练习。</li>
+<li>软音 c 属于字母发音规律，<b>不归入 sh/ch/th/wh 辅音字母组合单元</b>（p18 已注明）。</li>
+<li>后续在第 21 课「拼读规律：开音节与闭音节」复习强化，第 24 课综合闯关检测；24 课目录未重构。</li>
 </ul></div>
-<div class="card"><h3>三、口语 v0.3（定点修订）</h3><ul>
-<li>餐厅对话「And what about you, little boy?」→「And what about you?」，中文同步为「那你呢？」。</li>
-<li>自我介绍末句补「I like noodles, too.」使回应自然；逐句跟读 / 完整对话练习 / 角色扮演 / 理解测试全部保留。</li>
+<div class="card"><h3>三、教学环节数量统一</h3><ul>
+<li>Aa / Bb / Cc 统一为<b>八大教学环节</b>，与预览编号 ①–⑧ 一致：学习目标 / 术语区分 / 发音指导 / 例词 / 拼读过程 / 听音辨音 / 互动练习 / 课后复习。</li>
+<li>差异说明与课程元数据中的旧环节数量表述已全部改为「八大」。</li>
 </ul></div>
-<div class="card"><h3>四、本轮未改动（沿用 v0.2）</h3><ul>
-<li>听力与闯关设计不变：先听后选、错答案解析、错题复习、关卡解锁、星星与每日任务、TTS 微信兼容。</li>
-<li>本轮不批量开发、不改 main 分支、不接入支付或付费 API、不保存儿童录音。</li>
+<div class="card"><h3>四、保持不变（沿用 v0.3）</h3><ul>
+<li>100 词数量、42 / 39 / 19 分级、两篇完整口语对话、听力与闯关设计均不变。</li>
+<li>不批量开发、不改 main 分支、不接入支付或付费 API、不保存儿童录音、不收集多余儿童信息。</li>
 </ul></div>`;
 // A 词库
 (function(){
@@ -298,7 +297,7 @@ document.getElementById('d-content').innerHTML=`
 '''
 
 html = html.replace("__DATA__", data_json)
-out = "../reports/阶段2_内容样本最终修订预览.html"
+out = "../reports/阶段2_内容样本最终修订预览_v0.4.html"
 with open(out, "w", encoding="utf-8") as f:
     f.write(html)
 print("修订预览页已生成:", out, len(html), "字符")

@@ -1,11 +1,18 @@
 # -*- coding: utf-8 -*-
-"""生成自然拼读课程 JSON（最终修订版 v0.3）。
+"""生成自然拼读课程 JSON（最终修订版 v0.4）。
+
+v0.4 定点修订：
+1. 短元音 e 全项目统一为 /ɛ/（meta.ipaNotation、p04、p08、Aa 对比、Bb 的 bed
+   音素拆分与拼读过程、听力解释、互动练习、复习提示、pencil 例词）。
+2. C 软音归类修正：软音 /s/ 属于字母发音规律，不归入 sh/ch/th 字母组合课程；
+   明确在 p21「拼读规律」复习强化、p24 闯关复测。
+3. 教学环节统一为「八个」（含术语区分），与预览 ①–⑧ 一致。
 
 v0.3 定点修订（保留 v0.2 的 6 单元 24 课目录与 Aa/Bb/Cc 三课完整结构）：
 1. meta.ipaNotation 明确 General American + 美式 IPA 标注规范；Short o 统一为 /ɑ/。
 2. apple 音素分解为 /æ/ + /p/ + /ə/ + /l/（4 音素），与 5 个拼写字母严格区分。
 3. /k/ 发音提示改为「舌后部抵软腭→堵气流→放开冲出」的准确动作说明。
-4. 其余复核：短元音 /æ/ /e/ /ɪ/ /ɑ/ /ʌ/、长元音 /eɪ/ /iː/ /aɪ/ /oʊ/ /uː/、
+4. 其余复核：短元音 /æ/ /ɛ/ /ɪ/ /ɑ/ /ʌ/、长元音 /eɪ/ /iː/ /aɪ/ /oʊ/ /uː/、
    r 控制元音 /ɑːr/ /ɔːr/ /ɜːr/ 均按美式 IPA 标注。
 """
 import json
@@ -26,7 +33,7 @@ units = [
             {"id": "p01", "title": "Letter A a", "focus": "字母名 /eɪ/；短音 /æ/", "status": "detailed"},
             {"id": "p02", "title": "Letter B b", "focus": "字母名 /biː/；音 /b/", "status": "detailed"},
             {"id": "p03", "title": "Letter C c", "focus": "字母名 /siː/；硬音 /k/ 与软音 /s/", "status": "detailed"},
-            {"id": "p04", "title": "Letters D d – F f", "focus": "/d/ /e/ /f/", "status": "outline"},
+            {"id": "p04", "title": "Letters D d – F f", "focus": "/d/ /ɛ/ /f/", "status": "outline"},
             {"id": "p05", "title": "Letters G g – L l", "focus": "/g/ /h/ /ɪ/ /dʒ/ /k/ /l/", "status": "outline"},
             {"id": "p06", "title": "Letters M m – Z z", "focus": "其余字母常见发音", "status": "outline"},
         ],
@@ -35,7 +42,7 @@ units = [
         "id": "u2", "title": "辅音与短元音", "titleZh": "第2单元 · 辅音 + 短元音（CVC 拼读）",
         "lessons": [
             {"id": "p07", "title": "Short a: cat, hat, map", "focus": "CVC 词中的 /æ/", "status": "outline"},
-            {"id": "p08", "title": "Short e: pen, bed, red", "focus": "CVC 词中的 /e/", "status": "outline"},
+            {"id": "p08", "title": "Short e: pen, bed, red", "focus": "CVC 词中的 /ɛ/", "status": "outline"},
             {"id": "p09", "title": "Short i: pig, big, sit", "focus": "CVC 词中的 /ɪ/", "status": "outline"},
             {"id": "p10", "title": "Short o: dog, box, hot", "focus": "CVC 词中的 /ɑ/（美式IPA，非英式 /ɒ/、非 /ɑː/）", "status": "outline"},
             {"id": "p11", "title": "Short u: sun, cup, bus", "focus": "CVC 词中的 /ʌ/", "status": "outline"},
@@ -55,7 +62,7 @@ units = [
         "id": "u4", "title": "常见字母组合", "titleZh": "第4单元 · 字母组合一起发音",
         "lessons": [
             {"id": "p17", "title": "Consonant blends: bl, cl, fl, st", "focus": "辅音连缀（两个音都读）", "status": "outline"},
-            {"id": "p18", "title": "Digraphs: sh, ch, th, wh", "focus": "辅音字母组合（一个音）", "status": "outline"},
+            {"id": "p18", "title": "Digraphs: sh, ch, th, wh", "focus": "辅音字母组合（一个音）；软音 c 属于字母发音规律，不归本课，见 p21", "status": "outline"},
             {"id": "p19", "title": "Vowel teams: ee, ea, oo", "focus": "元音字母组合", "status": "outline"},
             {"id": "p20", "title": "R-controlled: ar, or, er", "focus": "r 控制的元音", "status": "outline"},
         ],
@@ -63,7 +70,7 @@ units = [
     {
         "id": "u5", "title": "拼读规律与听音辨音", "titleZh": "第5单元 · 拼读规律与听音辨音",
         "lessons": [
-            {"id": "p21", "title": "拼读规律：开音节与闭音节", "focus": "音节与元音长短", "status": "outline"},
+            {"id": "p21", "title": "拼读规律：开音节与闭音节", "focus": "音节与元音长短；复习强化软音 c（c+e/i/y → /s/），与硬音 /k/ 对比", "reviewOf": ["p03 软音 c"], "status": "outline"},
             {"id": "p22", "title": "听音辨音：分辨短元音", "focus": "最小对立对", "status": "outline"},
             {"id": "p23", "title": "听音辨音：分辨字母组合", "focus": "sh/ch, th/s", "status": "outline"},
         ],
@@ -71,7 +78,7 @@ units = [
     {
         "id": "u6", "title": "趣味测试与闯关", "titleZh": "第6单元 · 闯关复习",
         "lessons": [
-            {"id": "p24", "title": "拼读大闯关（综合）", "focus": "综合复习", "status": "outline"},
+            {"id": "p24", "title": "拼读大闯关（综合）", "focus": "综合复习（含软音 c 硬/软辨音检测）", "reviewOf": ["p03 软音 c", "p21"], "status": "outline"},
         ],
     },
 ]
@@ -93,10 +100,10 @@ detailed_lessons = [
             "音素：/æ/ 是一个音素，拼读时要读的是 /æ/，不是字母名称 /eɪ/。",
         ],
         "pronunciationGuide": {
-            "letterName": "字母名称 /eɪ/：由 /e/ 滑向 /ɪ/，像说字母表里的「A」。",
+            "letterName": "字母名称 /eɪ/：先发一个靠前的元音，再滑向 /ɪ/，像说字母表里的「A」。",
             "letterSound": "字母音 /æ/：短元音，嘴巴张大、上下拉开，舌头放平放低，下巴放松，短促发出「æ」。",
             "mouthTip": "像小老虎张嘴「啊」，但嘴角向两边拉开一点；不要用中文「啊」代替——中文「啊」舌位更靠后、嘴巴更圆，英语 /æ/ 舌位靠前、嘴角向两边拉。",
-            "compare": "对比练：/æ/（cat）嘴巴张得更大、舌位靠前；/e/（pen）嘴型小一些。本阶段先练准 /æ/。",
+            "compare": "对比练：/æ/（cat）嘴巴张得更大、舌位靠前；/ɛ/（pen）嘴型小一些。本阶段先练准 /æ/。",
             "accentNote": "美式 /æ/ 比英式更靠前、更夸张；统一用美式发音。",
         },
         "examples": [
@@ -138,7 +145,7 @@ detailed_lessons = [
             "options": ["cat", "pen", "dog"],
             "answer": "cat",
             "explainRight": "cat 里的 a 发 /æ/，所以 cat 有这个音。",
-            "explainWrong": "pen 里的 e 发 /e/，dog 里的 o 发 /ɑ/，都没有 /æ/。再听一遍，注意嘴巴张大、舌位靠前的「æ」音。",
+            "explainWrong": "pen 里的 e 发 /ɛ/，dog 里的 o 发 /ɑ/，都没有 /æ/。再听一遍，注意嘴巴张大、舌位靠前的「æ」音。",
         },
         "practice": [
             {"type": "听音选词", "prompt": "播放 /æ/ /æ/，选出你听到的音对应的字母", "options": ["A a", "E e", "O o"], "answer": "A a"},
@@ -148,7 +155,7 @@ detailed_lessons = [
         "review": [
             "跟读 4 个例词各 3 遍，重点听 apple 开头的 /æ/。",
             "找一找家里有 /æ/ 音的东西（如 apple、bag），说给家长听。",
-            "下次课前听音辨音小测：分得清 /æ/ 和 /e/。",
+            "下次课前听音辨音小测：分得清 /æ/ 和 /ɛ/。",
         ],
         "reward": {"stars": 3, "badge": "字母小达人"},
     },
@@ -182,10 +189,10 @@ detailed_lessons = [
                 "note": "拼写有 4 个字母，读音 3 个音素：两个 l 只发一个 /l/。本课抓开头 /b/。",
             },
             {
-                "word": "bed", "phonetic": "/bed/", "cn": "床",
+                "word": "bed", "phonetic": "/bɛd/", "cn": "床",
                 "spellingLetters": ["b", "e", "d"],
-                "phonemes": ["/b/", "/e/", "/d/"],
-                "note": "字母与音素一一对应，可完整拼读：/b/ + /e/ + /d/ → bed。",
+                "phonemes": ["/b/", "/ɛ/", "/d/"],
+                "note": "字母与音素一一对应，可完整拼读：/b/ + /ɛ/ + /d/ → bed。",
             },
             {
                 "word": "bus", "phonetic": "/bʌs/", "cn": "公共汽车",
@@ -204,8 +211,8 @@ detailed_lessons = [
             "concept": "先读 /b/，再连上后面的音，越读越快就成词了。",
             "steps": [
                 {"letters": "b", "sound": "/b/", "action": "双唇闭紧再打开，读 /b/，不读字母名 /biː/"},
-                {"letters": "ed", "sound": "/ed/", "action": "/e/ 和 /d/ 连读成 /ed/"},
-                {"letters": "bed", "sound": "/bed/", "action": "/b/ + /ed/ → bed"},
+                {"letters": "ed", "sound": "/ɛd/", "action": "/ɛ/ 和 /d/ 连读成 /ɛd/"},
+                {"letters": "bed", "sound": "/bɛd/", "action": "/b/ + /ɛd/ → bed"},
             ],
         },
         "listening": {
@@ -218,7 +225,7 @@ detailed_lessons = [
         "practice": [
             {"type": "听音选词", "prompt": "播放 /b/，选出以这个音开头的单词", "options": ["bus", "dog", "egg"], "answer": "bus"},
             {"type": "对比辨音", "prompt": "听 /b/ 和 /p/，把手放喉咙上，哪一个是振动的？", "answer": "/b/", "explain": "/b/ 声带振动，/p/ 不振动。"},
-            {"type": "跟读", "prompt": "跟着读：/b/ → /ed/ → bed，每个读 3 遍", "tip": "双唇先闭紧，再「啵」地打开"},
+            {"type": "跟读", "prompt": "跟着读：/b/ → /ɛd/ → bed，每个读 3 遍", "tip": "双唇先闭紧，再「啵」地打开"},
         ],
         "review": [
             "跟读 4 个例词各 3 遍，摸着喉咙感受 /b/ 的振动。",
@@ -267,10 +274,10 @@ detailed_lessons = [
                 "examples": [
                     {"word": "city", "phonetic": "/ˈsɪti/", "cn": "城市"},
                     {"word": "ice", "phonetic": "/aɪs/", "cn": "冰"},
-                    {"word": "pencil", "phonetic": "/ˈpensəl/", "cn": "铅笔"},
+                    {"word": "pencil", "phonetic": "/ˈpɛnsəl/", "cn": "铅笔"},
                 ],
             },
-            "scope": "本课重点是硬音 /k/；软音 /s/ 先认识、能听出来即可，正式拼读放在后续「字母组合」单元。",
+            "scope": "本课同时介绍两条字母发音规律：c 在 a、o、u 前通常发硬音 /k/，在 e、i、y 前通常发软音 /s/。硬音要求会拼读，软音先做初步辨音。软音 c 是字母发音规律，不属于 sh / ch / th 等辅音字母组合；后续在第21课「拼读规律：开音节与闭音节」复习强化，并在第24课综合闯关中检测。",
         },
         "examples": [
             {
@@ -315,7 +322,7 @@ detailed_lessons = [
         },
         "practice": [
             {"type": "听音选词", "prompt": "播放 /k/，选出以这个音开头的单词", "options": ["car", "ice", "milk"], "answer": "car"},
-            {"type": "软硬分类", "prompt": "把单词按 c 的读音分类", "options": ["cat", "city", "cup", "ice"], "answer": {"硬音 /k/": ["cat", "cup"], "软音 /s/": ["city", "ice"]}, "explain": "看 c 后面跟的字母：a/u 多半硬，e/i 多半软。"},
+            {"type": "软硬分类", "prompt": "把单词按 c 的读音分类", "options": ["cat", "city", "cup", "ice"], "answer": {"硬音 /k/": ["cat", "cup"], "软音 /s/": ["city", "ice"]}, "explain": "看 c 后面跟的字母：a/o/u 通常硬 /k/，e/i/y 通常软 /s/。这是字母发音规律，不是辅音字母组合。"},
             {"type": "跟读", "prompt": "跟着读：/k/ → /æt/ → cat，每个读 3 遍", "tip": "舌后部顶住软腭憋住气，再突然放开送出 /k/，接着连读 /æt/。"},
         ],
         "review": [
@@ -330,20 +337,22 @@ detailed_lessons = [
 out = {
     "meta": {
         "name": "自然拼读系统课程",
-        "version": "0.3-sample-final",
+        "version": "0.4-sample-final",
         "audience": "中国6-12岁儿童",
         "accent": "美式发音（General American），音标为美式IPA",
         "ipaNotation": (
             "音标规范：统一 General American（GA，美式发音，r 化音）与美式 IPA。"
-            "短元音不带长音符：/æ/ /e/ /ɪ/ /ɑ/ /ʌ/ /ʊ/ /ə/；"
+            "短元音不带长音符：/æ/ /ɛ/ /ɪ/ /ɑ/ /ʌ/ /ʊ/ /ə/；"
             "长元音与双元音：/iː/ /eɪ/ /aɪ/ /oʊ/ /uː/ /aʊ/ /ɔː/；"
             "r 控制元音：/ɑːr/（ar）、/ɔːr/（or）、/ɜːr/（er/ir/ur）。"
             "Short o（LOT 元音）写作 /ɑ/：hot /hɑt/、box /bɑks/、dog /dɑɡ/，"
             "不用英式 /ɒ/，也不标成 /ɑː/；father 的 PALM 元音用 /ɑː/。"
+            "Short e（DRESS 元音）写作 /ɛ/：red /rɛd/、pen /pɛn/、bed /bɛd/、"
+            "desk /dɛsk/、head /hɛd/，不用字母 e 的音标表示短元音；字母 e 只作为 /eɪ/ 双元音的起点出现。"
         ),
         "audio": "browser-tts",
-        "note": "目录为完整设计（6单元24课）；前3课为详细示范（含七大教学环节），其余为大纲，供确认后批量补齐。",
-        "pedagogy": "由易到难：字母音→短元音→长元音(Magic E)→字母组合→拼读规律与听音辨音→趣味闯关。每课含学习目标、发音指导、例词、拼读过程、听音辨音、互动练习、课后复习。",
+        "note": "目录为完整设计（6单元24课）；前3课为详细示范（含八大教学环节），其余为大纲，供确认后批量补齐。",
+        "pedagogy": "由易到难：字母音→短元音→长元音(Magic E)→字母组合→拼读规律与听音辨音→趣味闯关。每课含八个教学环节：学习目标、术语区分、发音指导、例词、拼读过程、听音辨音、互动练习、课后复习。",
         "terminology": terminology,
     },
     "units": units,
@@ -357,4 +366,4 @@ print("拼读课程生成成功:", len(units), "单元 /", sum(len(u["lessons"])
 print("详细示范课:", len(detailed_lessons), "课")
 for lesson in detailed_lessons:
     print("  -", lesson["titleZh"], "| 环节:",
-          "、".join(["学习目标", "发音指导", "例词", "拼读过程", "听音辨音", "互动练习", "课后复习"]))
+          "、".join(["学习目标", "术语区分", "发音指导", "例词", "拼读过程", "听音辨音", "互动练习", "课后复习"]))

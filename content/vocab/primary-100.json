@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "小学核心英语词汇样本",
-    "version": "0.3-sample-final",
+    "version": "0.4-sample-final",
     "count": 100,
     "levels": {
       "G1-2": "小学低年级",
@@ -11,12 +11,12 @@
     "audio": "browser-tts",
     "accent": "美式英语（General American），音标为美式IPA",
     "gradingBasis": "本分级是教学整理建议，不是任何教材或考试机构的官方逐词年级认定。整理规则：参考人教版PEP（三年级起点）和外研版（三年级起点）常用词汇表的出现顺序与主题分布，结合中国小学生一般学习进度，按「首次系统接触该词的年级段」归入 G1-2 / G3-4 / G5-6；同一词即使在高年级阅读与写作中高频复现，仍保留在首次学习段，不重复计词。G1-2 多为启蒙阶段已接触的颜色、数字、身体、基础动作与日常名词；G3-4 为三四年级教材核心词；G5-6 为高年级阅读写作常用的动物、天气、情感、家庭等主题词。不同版本教材、地区与学校进度存在差异，实际教学可按班级情况调整。",
-    "note": "每词只保留最常用、最值得孩子掌握的一个义项；例句逐条按 6–12 岁儿童生活经验复核；water 归入「饮品」；apple 附拼写字母与音素分解示例（5 字母 / 4 音素）；短元音 hot/dog/doll 统一美式 IPA /ɑ/。发音用浏览器 TTS（免费、无需付费 API）。"
+    "note": "每词只保留最常用、最值得孩子掌握的一个义项；例句逐条按 6–12 岁儿童生活经验复核；water 归入「饮品」；apple 附拼写字母与音素分解示例（5 字母 / 4 音素）；短元音 hot/dog/doll 统一美式 IPA /ɑ/；短元音 e 统一为 /ɛ/（GA 美式 IPA）。发音用浏览器 TTS（免费、无需付费 API）。"
   },
   "words": [
     {
       "word": "red",
-      "phonetic": "/red/",
+      "phonetic": "/rɛd/",
       "pos": "adj.",
       "meaning": "红色（的）",
       "level": "G1-2",
@@ -36,7 +36,7 @@
     },
     {
       "word": "yellow",
-      "phonetic": "/ˈjeloʊ/",
+      "phonetic": "/ˈjɛloʊ/",
       "pos": "adj.",
       "meaning": "黄色（的）",
       "level": "G1-2",
@@ -176,7 +176,7 @@
     },
     {
       "word": "seven",
-      "phonetic": "/ˈsevən/",
+      "phonetic": "/ˈsɛvən/",
       "pos": "num.",
       "meaning": "七",
       "level": "G3-4",
@@ -206,7 +206,7 @@
     },
     {
       "word": "ten",
-      "phonetic": "/ten/",
+      "phonetic": "/tɛn/",
       "pos": "num.",
       "meaning": "十",
       "level": "G3-4",
@@ -306,7 +306,7 @@
     },
     {
       "word": "elephant",
-      "phonetic": "/ˈelɪfənt/",
+      "phonetic": "/ˈɛlɪfənt/",
       "pos": "n.",
       "meaning": "大象",
       "level": "G5-6",
@@ -406,7 +406,7 @@
     },
     {
       "word": "friend",
-      "phonetic": "/frend/",
+      "phonetic": "/frɛnd/",
       "pos": "n.",
       "meaning": "朋友",
       "level": "G5-6",
@@ -450,7 +450,7 @@
     },
     {
       "word": "bread",
-      "phonetic": "/bred/",
+      "phonetic": "/brɛd/",
       "pos": "n.",
       "meaning": "面包",
       "level": "G1-2",
@@ -470,7 +470,7 @@
     },
     {
       "word": "egg",
-      "phonetic": "/eɡ/",
+      "phonetic": "/ɛɡ/",
       "pos": "n.",
       "meaning": "鸡蛋",
       "level": "G1-2",
@@ -560,7 +560,7 @@
     },
     {
       "word": "pen",
-      "phonetic": "/pen/",
+      "phonetic": "/pɛn/",
       "pos": "n.",
       "meaning": "钢笔",
       "level": "G1-2",
@@ -570,7 +570,7 @@
     },
     {
       "word": "pencil",
-      "phonetic": "/ˈpensəl/",
+      "phonetic": "/ˈpɛnsəl/",
       "pos": "n.",
       "meaning": "铅笔",
       "level": "G1-2",
@@ -590,7 +590,7 @@
     },
     {
       "word": "desk",
-      "phonetic": "/desk/",
+      "phonetic": "/dɛsk/",
       "pos": "n.",
       "meaning": "书桌",
       "level": "G1-2",
@@ -600,7 +600,7 @@
     },
     {
       "word": "chair",
-      "phonetic": "/tʃer/",
+      "phonetic": "/tʃɛr/",
       "pos": "n.",
       "meaning": "椅子",
       "level": "G3-4",
@@ -670,7 +670,7 @@
     },
     {
       "word": "head",
-      "phonetic": "/hed/",
+      "phonetic": "/hɛd/",
       "pos": "n.",
       "meaning": "头",
       "level": "G1-2",
@@ -740,7 +740,7 @@
     },
     {
       "word": "leg",
-      "phonetic": "/leɡ/",
+      "phonetic": "/lɛɡ/",
       "pos": "n.",
       "meaning": "腿",
       "level": "G3-4",
