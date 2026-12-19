@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "name": "10大生活情景口语课程",
+    "version": "0.1-sample",
+    "audience": "中国6-12岁儿童",
+    "audio": "browser-tts",
+    "note": "按用户指定的10个主题设计。每个主题含：儿童视觉元素、真实自然对话、中英对照、重点单词与表达、标准发音、跟读练习、理解测试。为避免成人化，全部采用儿童生活场景与简单日常表达。目录为完整设计；前2个主题为详细示范，其余为大纲，确认后批量补齐。"
+  },
+  "topics": [
+    {"id": "t01", "title": "Introducing Myself", "titleZh": "自我介绍", "visual": "👋 小朋友挥手打招呼", "status": "detailed", "dialogueLines": 6},
+    {"id": "t02", "title": "My Family", "titleZh": "我的家庭", "visual": "👨‍👩‍👧 全家福照片", "status": "outline"},
+    {"id": "t03", "title": "At School", "titleZh": "在学校", "visual": "🏫 教室和课桌", "status": "outline"},
+    {"id": "t04", "title": "Shopping", "titleZh": "购物", "visual": "🛒 购物车和玩具", "status": "outline"},
+    {"id": "t05", "title": "At the Restaurant", "titleZh": "在餐厅", "visual": "🍔 汉堡和饮料", "status": "detailed", "dialogueLines": 8},
+    {"id": "t06", "title": "Asking for Directions", "titleZh": "问路", "visual": "🗺️ 地图和路牌", "status": "outline"},
+    {"id": "t07", "title": "Weather and Seasons", "titleZh": "天气与季节", "visual": "☀️🌧️ 太阳和雨滴", "status": "outline"},
+    {"id": "t08", "title": "Hobbies and Sports", "titleZh": "爱好与运动", "visual": "⚽ 足球和画笔", "status": "outline"},
+    {"id": "t09", "title": "At the Doctor's", "titleZh": "看医生", "visual": "🩺 听诊器和医生", "status": "outline"},
+    {"id": "t10", "title": "Traveling", "titleZh": "旅行", "visual": "✈️ 飞机和行李箱", "status": "outline"}
+  ],
+  "detailed_topics": [
+    {
+      "id": "t01",
+      "title": "Introducing Myself",
+      "titleZh": "自我介绍",
+      "visual": "👋 小朋友挥手打招呼的卡通插画",
+      "scene": "第一天上新学校，向同学介绍自己",
+      "objectives": ["会用 Hello / Hi 打招呼", "能说出自己的名字和年龄", "能简单介绍自己"],
+      "dialogue": [
+        {"speaker": "A", "en": "Hello! My name is Lily.", "cn": "你好！我叫莉莉。"},
+        {"speaker": "B", "en": "Hi, Lily! I am Tom.", "cn": "你好，莉莉！我是汤姆。"},
+        {"speaker": "A", "en": "Nice to meet you, Tom.", "cn": "很高兴认识你，汤姆。"},
+        {"speaker": "B", "en": "Nice to meet you, too. How old are you?", "cn": "我也很高兴认识你。你几岁了？"},
+        {"speaker": "A", "en": "I am nine years old. What about you?", "cn": "我九岁了。你呢？"},
+        {"speaker": "B", "en": "I am ten. Let's be friends!", "cn": "我十岁。我们做朋友吧！"}
+      ],
+      "keyWords": [
+        {"word": "name", "cn": "名字", "phonetic": "/neɪm/"},
+        {"word": "friend", "cn": "朋友", "phonetic": "/frend/"},
+        {"word": "old", "cn": "……岁；老的", "phonetic": "/əʊld/"}
+      ],
+      "keyExpressions": [
+        {"en": "My name is ...", "cn": "我叫……"},
+        {"en": "Nice to meet you.", "cn": "很高兴认识你。"},
+        {"en": "How old are you?", "cn": "你几岁了？"}
+      ],
+      "shadowing": [
+        {"en": "My name is Lily.", "cn": "我叫莉莉。", "tip": "跟着读一遍，注意 name 的发音"},
+        {"en": "Nice to meet you.", "cn": "很高兴认识你。", "tip": "整句跟读，语速放慢"}
+      ],
+      "quiz": [
+        {"q": "Lily 几岁了？", "options": ["8岁", "9岁", "10岁"], "answer": "9岁"},
+        {"q": "Tom 几岁了？", "options": ["8岁", "9岁", "10岁"], "answer": "10岁"},
+        {"q": "“很高兴认识你”用英语怎么说？", "options": ["Nice to meet you.", "See you later.", "Thank you."], "answer": "Nice to meet you."}
+      ],
+      "reward": {"stars": 5, "badge": "社交小达人"}
+    },
+    {
+      "id": "t05",
+      "title": "At the Restaurant",
+      "titleZh": "在餐厅",
+      "visual": "🍔 卡通汉堡和饮料，小朋友坐在餐桌前",
+      "scene": "和妈妈在餐厅点餐，点的都是孩子爱吃的食物",
+      "objectives": ["会点简单的食物和饮料", "会用 I'd like ... 表达想要", "会礼貌地说谢谢"],
+      "dialogue": [
+        {"speaker": "Waiter", "en": "Hello! What would you like to eat?", "cn": "你好！你们想吃点什么？"},
+        {"speaker": "Mom", "en": "I'd like some rice, please.", "cn": "我想要一些米饭，谢谢。"},
+        {"speaker": "Waiter", "en": "And what would you like, little boy?", "cn": "那你想要什么，小男孩？"},
+        {"speaker": "Kid", "en": "I'd like a hamburger and some milk, please.", "cn": "我想要一个汉堡和一些牛奶，谢谢。"},
+        {"speaker": "Waiter", "en": "Would you like some fries, too?", "cn": "你还想要一些薯条吗？"},
+        {"speaker": "Kid", "en": "Yes, please. I love fries!", "cn": "好的，谢谢。我喜欢薯条！"},
+        {"speaker": "Waiter", "en": "Here is your food. Enjoy your meal!", "cn": "这是你们的食物。祝你们用餐愉快！"},
+        {"speaker": "Kid", "en": "Thank you! It looks yummy.", "cn": "谢谢！看起来很好吃。"}
+      ],
+      "keyWords": [
+        {"word": "hamburger", "cn": "汉堡", "phonetic": "/ˈhæmbɜːɡə(r)/"},
+        {"word": "milk", "cn": "牛奶", "phonetic": "/mɪlk/"},
+        {"word": "rice", "cn": "米饭", "phonetic": "/raɪs/"},
+        {"word": "fries", "cn": "薯条", "phonetic": "/fraɪz/"}
+      ],
+      "keyExpressions": [
+        {"en": "I'd like ..., please.", "cn": "我想要……，谢谢。"},
+        {"en": "What would you like?", "cn": "你想要什么？"},
+        {"en": "Enjoy your meal!", "cn": "祝你用餐愉快！"}
+      ],
+      "shadowing": [
+        {"en": "I'd like a hamburger and some milk, please.", "cn": "我想要一个汉堡和一些牛奶，谢谢。", "tip": "整句跟读，注意 I'd like 的连读"},
+        {"en": "Thank you! It looks yummy.", "cn": "谢谢！看起来很好吃。", "tip": "语调轻快，读出开心的感觉"}
+      ],
+      "quiz": [
+        {"q": "小朋友点了什么喝的？", "options": ["果汁", "牛奶", "水"], "answer": "牛奶"},
+        {"q": "“我想要一个汉堡”用英语怎么说？", "options": ["I'd like a hamburger.", "I have a hamburger.", "I see a hamburger."], "answer": "I'd like a hamburger."},
+        {"q": "服务员说 Enjoy your meal 是什么意思？", "options": ["祝你用餐愉快", "请买单", "这里是菜单"], "answer": "祝你用餐愉快"}
+      ],
+      "reward": {"stars": 5, "badge": "点餐小能手"}
+    }
+  ]
+}
