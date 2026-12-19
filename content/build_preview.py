@@ -17,7 +17,7 @@ html = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>地道英语口语屋 · 阶段2内容样本修订预览</title>
+<title>地道英语口语屋 · 阶段2内容样本最终修订预览 v0.3</title>
 <style>
 :root{--ink:#77509d;--ink-deep:#603d84;--ink-soft:#f0e9f6;--paper:#fbfaf6;--line:#e9e3d8;--moss:#587a48;--moss-soft:#ecf1e7;--tangerine:#e8924a;--tangerine-soft:#fcefe0;--red:#c05a4a;--text:#2b2620;--mute:#6d6257;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -67,8 +67,8 @@ ul{padding-left:20px}li{margin:4px 0}code{background:#f3eee4;padding:1px 5px;bor
 <body>
 <div class="wrap">
 <header>
-  <h1>🎒 地道英语口语屋 · 阶段2内容样本（修订版）</h1>
-  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english　|　版本：v0.2-sample-revised</p>
+  <h1>🎒 地道英语口语屋 · 阶段2内容样本（最终修订版 v0.3）</h1>
+  <p>开发基础：VeteranXYZ/LuciaDictionary（Apache-2.0）　|　分支：dev/kids-english　|　版本：v0.3-sample-final</p>
   <p>本页仅供内容质量检查 · 点击 🔊 听发音（浏览器 TTS，无需付费）· 修订时间 2026-12-19</p>
 </header>
 
@@ -139,25 +139,25 @@ function show(id,btn){
 }
 // 0 修订说明
 document.getElementById('rev-summary').innerHTML=`
-<div class="card"><h3>一、词库修订</h3><ul>
-<li>分级重新平衡：G1-2 / G3-4 / G5-6 三段分布，G5-6 由 1 词增至 19 词。</li>
-<li>明确分级依据：参考人教PEP（三年级起点）等教材，按首次系统学习年级判定。</li>
-<li>修正 love（v. / 情感）、friend 归入「人物与关系」；每个词只保留一个最常用的义项。</li>
-<li>逐条复核 100 词的释义、美式IPA、例句与中文翻译；例句全部落在儿童生活经验内。</li>
+<div class="card"><h3>一、词库 v0.3（定点修订）</h3><ul>
+<li>water 由「食物」改为「饮品」；100 词与 42 / 39 / 19 分级保持不变。</li>
+<li>apple 新增拼写字母 a-p-p-l-e（5 个）与音素 /æ/ + /p/ + /ə/ + /l/（4 个）的对照说明。</li>
+<li>复核短元音：hot /hɑt/、dog /dɑɡ/、doll /dɑl/ 统一美式 IPA /ɑ/。</li>
+<li>分级说明改为「教学整理建议」，明确不是教材官方逐词年级认定。</li>
 </ul></div>
-<div class="card"><h3>二、自然拼读修订</h3><ul>
-<li>明确区分字母名称、字母发音、音素、字母组合；修正 apple 的「字母拆分 vs 音素拼读」混淆。</li>
-<li>Cc 课同时介绍硬音 /k/ 与软音 /s/；统一美式发音与美式IPA。</li>
-<li>每课含七大环节：学习目标 / 发音指导 / 例词 / 拼读过程 / 听音辨音 / 互动练习 / 课后复习。</li>
+<div class="card"><h3>二、自然拼读 v0.3（定点修订）</h3><ul>
+<li>新增 meta.ipaNotation：General American + 美式 IPA 规范；Short o 统一 /ɑ/，不用英式 /ɒ/。</li>
+<li>apple 音素分解改为 /æ/ + /p/ + /ə/ + /l/（4 音素），与 5 个拼写字母严格区分。</li>
+<li>/k/ 发音提示改为「舌后部抵软腭 → 堵住气流 → 放开冲出」的动作说明，不再用咳嗽类比。</li>
+<li>Aa / Bb / Cc 三课七大环节完整保留，24 课目录未重写。</li>
 </ul></div>
-<div class="card"><h3>三、口语修订</h3><ul>
-<li>保留 10 主题；自我介绍、餐厅点餐改写为地道儿童英语，加入爱好和喜欢的食物表达。</li>
-<li>每个主题新增角色扮演设计；示范主题含逐句跟读、完整对话练习、理解测试（带解析）。</li>
+<div class="card"><h3>三、口语 v0.3（定点修订）</h3><ul>
+<li>餐厅对话「And what about you, little boy?」→「And what about you?」，中文同步为「那你呢？」。</li>
+<li>自我介绍末句补「I like noodles, too.」使回应自然；逐句跟读 / 完整对话练习 / 角色扮演 / 理解测试全部保留。</li>
 </ul></div>
-<div class="card"><h3>四、听力与闯关修订</h3><ul>
-<li>先播放语音再解锁选项；答错给正确答案+简单解释；新增错题复习机制。</li>
-<li>明确关卡解锁、星星奖励、每日任务、学习记录；区分 4 类听力题型。</li>
-<li>TTS 兼容手机端与微信内置浏览器，处理设备语音差异与降级兜底。</li>
+<div class="card"><h3>四、本轮未改动（沿用 v0.2）</h3><ul>
+<li>听力与闯关设计不变：先听后选、错答案解析、错题复习、关卡解锁、星星与每日任务、TTS 微信兼容。</li>
+<li>本轮不批量开发、不改 main 分支、不接入支付或付费 API、不保存儿童录音。</li>
 </ul></div>`;
 // A 词库
 (function(){
@@ -182,7 +182,9 @@ document.getElementById('rev-summary').innerHTML=`
          `<span class="ph">${esc(w.phonetic)}</span><span class="pos">${esc(w.pos)}</span>`+
          `<span class="tag ${tagCls}">${esc(w.level)}</span>`+
          `<div class="mean">${esc(w.meaning)}</div>`+
-         `<div class="ex">例：${esc(w.example)} <button class="speak sm" onclick="speak('${q(w.example)}')">🔊</button><br>${esc(w.exampleZh)}</div></div>`;
+         `<div class="ex">例：${esc(w.example)} <button class="speak sm" onclick="speak('${q(w.example)}')">🔊</button><br>${esc(w.exampleZh)}</div>`+
+         (w.phonemes?`<div class="ex">拼写字母：${esc(w.spellingLetters.join('-'))}（${w.spellingLetters.length} 个）→ 音素：<span class="phon">${w.phonemes.join(' + ')}</span>（${w.phonemes.length} 个）<br>${esc(w.phonicsNote)}</div>`:'')+
+         `</div>`;
     });
     h+='</div>';
   }
@@ -191,7 +193,7 @@ document.getElementById('rev-summary').innerHTML=`
 // B 拼读
 (function(){
   const p=DATA.phonics;
-  document.getElementById('p-note').textContent=p.meta.pedagogy+' '+p.meta.note+' 发音标准：'+p.meta.accent;
+  document.getElementById('p-note').innerHTML=`<b>发音与音标规范：</b>${esc(p.meta.accent)}<br>${esc(p.meta.ipaNotation)}<br>${esc(p.meta.pedagogy)} ${esc(p.meta.note)}`;
   const TERM_LABEL={letterName:'字母名称',letterSound:'字母发音',phoneme:'音素',blend:'拼读(blending)',digraph:'字母组合',syllableE:'词尾不发音的e'};
   let t='<table><tr><th>概念</th><th>说明</th></tr>';
   for(const [k,v] of Object.entries(p.meta.terminology)) t+=`<tr><td>${esc(TERM_LABEL[k]||k)}</td><td>${esc(v)}</td></tr>`;
@@ -296,7 +298,7 @@ document.getElementById('d-content').innerHTML=`
 '''
 
 html = html.replace("__DATA__", data_json)
-out = "../reports/阶段2_内容样本修订预览.html"
+out = "../reports/阶段2_内容样本最终修订预览.html"
 with open(out, "w", encoding="utf-8") as f:
     f.write(html)
 print("修订预览页已生成:", out, len(html), "字符")

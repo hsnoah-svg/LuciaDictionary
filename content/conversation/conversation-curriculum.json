@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "10大生活情景口语课程",
-    "version": "0.2-sample-revised",
+    "version": "0.3-sample-final",
     "audience": "中国6-12岁儿童",
     "accent": "美式发音（General American）",
     "audio": "browser-tts",
@@ -254,8 +254,8 @@
         },
         {
           "speaker": "A",
-          "en": "Yummy! Let's be friends!",
-          "cn": "真好吃！我们做朋友吧！"
+          "en": "Yummy! I like noodles, too. Let's be friends!",
+          "cn": "真好吃！我也喜欢面条。我们做朋友吧！"
         },
         {
           "speaker": "B",
@@ -418,8 +418,8 @@
         },
         {
           "speaker": "Waiter",
-          "en": "Sure. And what about you, little boy?",
-          "cn": "好的。那你呢，小朋友？"
+          "en": "Sure. And what about you?",
+          "cn": "好的。那你呢？"
         },
         {
           "speaker": "Kid",

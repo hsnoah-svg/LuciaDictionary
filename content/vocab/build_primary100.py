@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
-"""生成小学核心词库样本（100词）· 修订版 v0.2
+"""生成小学核心词库样本（100词）· 最终修订版 v0.3
 
-修订要点（相对 v0.1-sample）：
-1. 分级重新平衡：G1-2=40 / G3-4=41 / G5-6=19，并写明分级依据（参考 PEP 三年级起点教材，
-   按"首次系统学习年级 + 五六年级高频复现"综合判定）。
-2. 音标统一改为美式IPA（General American），如 /ˈjeloʊ/、/dɔːɡ/、/kɑːr/。
-3. 修正 love：pos=v.，category=情感（原为"形容词"）；friend 归入"人物与关系"（原为"家庭"）。
-4. 每个词只保留最常用、最值得掌握的一个义项（orange/pay/play/rain/snow 等不再堆砌多义词）。
-5. 例句逐条复核，全部落在 6–12 岁儿童生活经验内。
+v0.3 定点修订（不推倒重做，保留 v0.2 的 100 词与 42/39/19 分级）：
+1. water 分类由「食物」改为「饮品」。
+2. apple 增加 spellingLetters / phonemes / phonicsNote：拼写 5 字母 a-p-p-l-e，
+   读音 4 音素 /æ/ + /p/ + /ə/ + /l/，明确区分拼写字母与音素。
+3. 复核短元音音标：hot /hɑt/、dog /dɑɡ/、doll /dɑl/ 统一为美式 IPA 的 /ɑ/
+   （不用英式 /ɒ/，也不写成 /ɑː/）；其余词逐条复核。
+4. gradingBasis 明确写为「教学整理建议」，不是教材官方逐词年级认定。
 字段: word, phonetic, pos, meaning, level(G1-2/G3-4/G5-6), category,
-      example, exampleZh。发音统一用浏览器 TTS（免费、无需 API）。
+      example, exampleZh；apple 另附 spellingLetters / phonemes / phonicsNote。
+发音统一用浏览器 TTS（免费、无需 API）。
 """
 import json
 from collections import Counter
@@ -40,7 +41,7 @@ W = [
     ("ten", "/ten/", "num.", "十", "G3-4", "数字", "I have ten crayons.", "我有十支蜡笔。"),
     # ---------- 动物 12 ----------
     ("cat", "/kæt/", "n.", "猫", "G1-2", "动物", "The cat is sleeping.", "猫在睡觉。"),
-    ("dog", "/dɔːɡ/", "n.", "狗", "G1-2", "动物", "My dog can run fast.", "我的狗跑得很快。"),
+    ("dog", "/dɑɡ/", "n.", "狗", "G1-2", "动物", "My dog can run fast.", "我的狗跑得很快。"),
     ("bird", "/bɜːrd/", "n.", "鸟", "G1-2", "动物", "A bird is singing.", "一只鸟在唱歌。"),
     ("fish", "/fɪʃ/", "n.", "鱼", "G1-2", "动物", "The fish can swim.", "鱼会游泳。"),
     ("rabbit", "/ˈræbɪt/", "n.", "兔子", "G3-4", "动物", "The rabbit has long ears.", "兔子有长耳朵。"),
@@ -67,7 +68,7 @@ W = [
     ("milk", "/mɪlk/", "n.", "牛奶", "G1-2", "食物", "I drink milk every morning.", "我每天早上喝牛奶。"),
     ("egg", "/eɡ/", "n.", "鸡蛋", "G1-2", "食物", "I like eggs.", "我喜欢鸡蛋。"),
     ("rice", "/raɪs/", "n.", "米饭", "G1-2", "食物", "We eat rice for lunch.", "我们午饭吃米饭。"),
-    ("water", "/ˈwɔːtər/", "n.", "水", "G3-4", "食物", "I drink water every day.", "我每天喝水。"),
+    ("water", "/ˈwɔːtər/", "n.", "水", "G3-4", "饮品", "I drink water every day.", "我每天喝水。"),
     ("cake", "/keɪk/", "n.", "蛋糕", "G3-4", "食物", "This cake is yummy.", "这个蛋糕很好吃。"),
     ("chicken", "/ˈtʃɪkɪn/", "n.", "鸡肉", "G3-4", "食物", "I like chicken.", "我喜欢鸡肉。"),
     ("noodles", "/ˈnuːdəlz/", "n.", "面条", "G3-4", "食物", "I like noodles for lunch.", "我午饭喜欢吃面条。"),
@@ -98,7 +99,7 @@ W = [
     # ---------- 玩具 4 ----------
     ("ball", "/bɔːl/", "n.", "球", "G1-2", "玩具", "Let's play ball.", "我们一起玩球吧。"),
     ("car", "/kɑːr/", "n.", "小汽车", "G3-4", "玩具", "I have a toy car.", "我有一辆玩具汽车。"),
-    ("doll", "/dɑːl/", "n.", "洋娃娃", "G3-4", "玩具", "She likes her doll.", "她喜欢她的洋娃娃。"),
+    ("doll", "/dɑl/", "n.", "洋娃娃", "G3-4", "玩具", "She likes her doll.", "她喜欢她的洋娃娃。"),
     ("kite", "/kaɪt/", "n.", "风筝", "G3-4", "玩具", "We fly a kite in the park.", "我们在公园放风筝。"),
     # ---------- 动作 10 ----------
     ("run", "/rʌn/", "v.", "跑", "G1-2", "动作", "I can run fast.", "我能跑得很快。"),
@@ -124,13 +125,24 @@ W = [
     ("good", "/ɡʊd/", "adj.", "好的", "G3-4", "形容词", "You are a good student.", "你是个好学生。"),
     ("new", "/nuː/", "adj.", "新的", "G1-2", "形容词", "I have a new pen.", "我有一支新笔。"),
     ("happy", "/ˈhæpi/", "adj.", "开心的", "G5-6", "情感", "I am happy today.", "我今天很开心。"),
-    ("hot", "/hɑːt/", "adj.", "热的", "G5-6", "形容词", "It is hot today.", "今天很热。"),
+    ("hot", "/hɑt/", "adj.", "热的", "G5-6", "形容词", "It is hot today.", "今天很热。"),
     ("cold", "/koʊld/", "adj.", "冷的", "G5-6", "形容词", "It is cold in winter.", "冬天很冷。"),
     ("love", "/lʌv/", "v.", "喜爱", "G5-6", "情感", "I love my family.", "我爱我的家人。"),
 ]
 
 keys = ["word", "phonetic", "pos", "meaning", "level", "category", "example", "exampleZh"]
 data = [dict(zip(keys, row)) for row in W]
+
+# apple 专项：区分「拼写字母（5个）」与「音素（4个）」，作为全词库的拼读示范
+for d in data:
+    if d["word"] == "apple":
+        d["spellingLetters"] = ["a", "p", "p", "l", "e"]
+        d["phonemes"] = ["/æ/", "/p/", "/ə/", "/l/"]
+        d["phonicsNote"] = (
+            "拼写 5 个字母 a-p-p-l-e，读音 4 个音素 /æ/ + /p/ + /ə/ + /l/："
+            "两个 p 只发一个 /p/；词尾 -le 整体读 /əl/（/ə/ 是轻读元音，/l/ 由舌尖抵上齿龈发出）。"
+            "字母数量、字母组合数量与音素数量是三回事，不能混为一谈。"
+        )
 
 # 质量检查
 assert len(data) == 100, f"词数应为100，实际{len(data)}"
@@ -148,20 +160,25 @@ for d in data:
 out = {
     "meta": {
         "name": "小学核心英语词汇样本",
-        "version": "0.2-sample-revised",
+        "version": "0.3-sample-final",
         "count": len(data),
         "levels": {"G1-2": "小学低年级", "G3-4": "小学中年级", "G5-6": "小学高年级"},
         "audio": "browser-tts",
         "accent": "美式英语（General American），音标为美式IPA",
         "gradingBasis": (
-            "分级依据：参考人教版PEP（三年级起点）及外研版（三年级起点）词汇表，"
-            "按「首次系统学习年级」判定；五六年级高频复现、阅读与写作中常用的主题词"
-            "（如动物、天气、情感、家庭）归入 G5-6。G1-2 多为一二年级启蒙阶段已接触的"
-            "颜色、数字、身体、基础动作与日常名词；G3-4 为三四年级教材核心词。"
+            "本分级是教学整理建议，不是任何教材或考试机构的官方逐词年级认定。"
+            "整理规则：参考人教版PEP（三年级起点）和外研版（三年级起点）常用词汇表的"
+            "出现顺序与主题分布，结合中国小学生一般学习进度，按「首次系统接触该词的年级段」"
+            "归入 G1-2 / G3-4 / G5-6；同一词即使在高年级阅读与写作中高频复现，"
+            "仍保留在首次学习段，不重复计词。G1-2 多为启蒙阶段已接触的颜色、数字、身体、"
+            "基础动作与日常名词；G3-4 为三四年级教材核心词；G5-6 为高年级阅读写作常用的"
+            "动物、天气、情感、家庭等主题词。不同版本教材、地区与学校进度存在差异，"
+            "实际教学可按班级情况调整。"
         ),
         "note": (
             "每词只保留最常用、最值得孩子掌握的一个义项；例句逐条按 6–12 岁儿童生活经验复核；"
-            "发音用浏览器TTS（免费、无需付费API）。"
+            "water 归入「饮品」；apple 附拼写字母与音素分解示例（5 字母 / 4 音素）；"
+            "短元音 hot/dog/doll 统一美式 IPA /ɑ/。发音用浏览器 TTS（免费、无需付费 API）。"
         ),
     },
     "words": data,

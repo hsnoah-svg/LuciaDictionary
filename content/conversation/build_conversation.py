@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""生成10大生活情景口语课程 JSON（修订版 v0.2）。
+"""生成10大生活情景口语课程 JSON（最终修订版 v0.3）。
 
-修订要点：
-1. 保留 10 个主题，每个主题都补充「角色扮演设计」（角色/道具/任务/台词框架）。
-2. 优化 t01 自我介绍、t05 餐厅点餐为完整对话：地道儿童英语，加入兴趣爱好与喜欢的食物表达。
-3. 两个示范主题都含：逐句跟读（shadowing）、完整对话练习（rolePlay + 整段复述）、理解测试（含解析）。
-4. 明确「后续每个主题都应包含完整对话，而不只是大纲」——remaining 主题均给出 rolePlay 设计，确认后批量补齐完整对话。
+v0.3 定点修订（保留 10 主题与两课完整结构）：
+1. 餐厅对话「And what about you, little boy?」改为「And what about you?」，中文同步改为「那你呢？」。
+2. 复核两篇对话的自然度、年龄适配性与中英对应；t01 末句补足「I like noodles, too.」使回应更自然。
+3. 逐句跟读、完整对话练习、角色扮演、理解测试全部保留，未改动结构。
 """
 import json
 
@@ -54,7 +53,7 @@ detailed_topics = [
             {"speaker": "B", "en": "No, I don't. I like playing soccer.", "cn": "不，我不喜欢。我喜欢踢足球。"},
             {"speaker": "A", "en": "Cool! My favorite food is pizza. What's yours?", "cn": "太酷了！我最喜欢的食物是披萨。你呢？"},
             {"speaker": "B", "en": "I love noodles! My mom makes them at home.", "cn": "我爱吃面条！我妈妈在家做面条。"},
-            {"speaker": "A", "en": "Yummy! Let's be friends!", "cn": "真好吃！我们做朋友吧！"},
+            {"speaker": "A", "en": "Yummy! I like noodles, too. Let's be friends!", "cn": "真好吃！我也喜欢面条。我们做朋友吧！"},
             {"speaker": "B", "en": "Sure! See you at school.", "cn": "好呀！学校见。"},
         ],
         "keyWords": [
@@ -111,7 +110,7 @@ detailed_topics = [
         "dialogue": [
             {"speaker": "Waiter", "en": "Hello! What would you like to eat?", "cn": "你好！你们想吃点什么？"},
             {"speaker": "Mom", "en": "I'd like some rice and chicken, please.", "cn": "我想要一些米饭和鸡肉，谢谢。"},
-            {"speaker": "Waiter", "en": "Sure. And what about you, little boy?", "cn": "好的。那你呢，小朋友？"},
+            {"speaker": "Waiter", "en": "Sure. And what about you?", "cn": "好的。那你呢？"},
             {"speaker": "Kid", "en": "I'd like a hamburger and some milk, please.", "cn": "我想要一个汉堡和一些牛奶，谢谢。"},
             {"speaker": "Waiter", "en": "Would you like some fries, too?", "cn": "你还想要一些薯条吗？"},
             {"speaker": "Kid", "en": "Yes, please! I love fries. They're my favorite.", "cn": "好的，谢谢！我爱吃薯条，它们是我的最爱。"},
@@ -164,7 +163,7 @@ detailed_topics = [
 out = {
     "meta": {
         "name": "10大生活情景口语课程",
-        "version": "0.2-sample-revised",
+        "version": "0.3-sample-final",
         "audience": "中国6-12岁儿童",
         "accent": "美式发音（General American）",
         "audio": "browser-tts",
