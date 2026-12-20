@@ -3,6 +3,7 @@ import packageJson from "../../package.json";
 import AppHeader from "../components/app/AppHeader.astro";
 import BottomNav from "../components/app/BottomNav.astro";
 import HomePage from "../components/app/HomePage.astro";
+import KidsVocabPage from "../components/app/KidsVocabPage.astro";
 import QuizPage from "../components/app/QuizPage.astro";
 import SettingsPage from "../components/app/SettingsPage.astro";
 import TemplatesPage from "../components/app/TemplatesPage.astro";
@@ -69,6 +70,7 @@ const structuredData = [
     <AppHeader />
     <HomePage />
     <WordbookPage />
+    <KidsVocabPage />
     <QuizPage />
     <TemplatesPage />
     <SettingsPage version={packageJson.version} />

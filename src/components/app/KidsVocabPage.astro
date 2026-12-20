@@ -1,0 +1,35 @@
+---
+import AppPanel from "./AppPanel.astro";
+---
+
+<AppPanel
+  id="pg-vocab"
+  navId="nav-vocab"
+  title="小学词库"
+  subtitle="100 个小学高频词，<br />听发音、看例句、收藏进生词本"
+>
+  <div class="kv-search-wrap">
+    <label class="sr-only" for="kv-search">搜索单词或中文</label>
+    <input
+      id="kv-search"
+      class="kv-search"
+      type="search"
+      placeholder="🔍 搜单词 / 中文意思"
+      autocomplete="off"
+    />
+  </div>
+
+  <div class="kv-summary" id="kv-summary"></div>
+
+  <div class="kv-filter">
+    <div class="kv-filter-title">按年级</div>
+    <div class="kv-chips" id="kv-levels"></div>
+  </div>
+  <div class="kv-filter">
+    <div class="kv-filter-title">按分类</div>
+    <div class="kv-chips" id="kv-categories"></div>
+  </div>
+
+  <div class="kv-count" id="kv-count"></div>
+  <div class="word-list" id="kv-list"></div>
+</AppPanel>

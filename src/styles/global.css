@@ -3615,3 +3615,301 @@ textarea#sentence-input::placeholder {
 .hero-title[tabindex="-1"]:focus {
   outline: none;
 }
+
+/* ============================================================
+   KIDS VOCAB · 小学词库（阶段3 第一批）
+   ============================================================ */
+
+.kv-search-wrap {
+  margin: 4px 0 14px;
+}
+.kv-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--cream);
+  color: var(--ink-text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  outline: none;
+}
+.kv-search:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--ink-soft);
+}
+
+.kv-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.kv-stat {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+}
+.kv-stat-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.kv-stat-label {
+  font-size: 0.72rem;
+  color: var(--mute);
+  margin-top: 4px;
+  font-weight: 650;
+}
+
+.kv-filter {
+  margin-bottom: 12px;
+}
+.kv-filter-title {
+  font-size: 0.78rem;
+  color: var(--mute);
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+.kv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.kv-filter-icon {
+  display: inline-flex;
+  color: var(--mute);
+  margin-right: 2px;
+}
+.kv-filter-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.kv-chip {
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+  color: var(--mute);
+  border-radius: var(--r-pill);
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    color 0.18s,
+    transform 0.18s var(--bounce);
+}
+.kv-chip:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.kv-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 3px 8px var(--purple-28);
+}
+
+.kv-count {
+  font-size: 0.78rem;
+  color: var(--whisper);
+  margin: 16px 2px 8px;
+  font-weight: 650;
+}
+
+.kv-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--card-shadow);
+  animation: kvIn 0.32s ease both;
+}
+@keyframes kvIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.kv-card.speaking {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px var(--moss-soft);
+}
+.kv-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.kv-num {
+  font-size: 0.72rem;
+  color: var(--whisper);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.kv-word-en {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink-text);
+  letter-spacing: 0.2px;
+}
+.kv-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.kv-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.kv-tag-level {
+  background: var(--ink-soft);
+  color: var(--ink-deep);
+}
+.kv-tag-cat {
+  background: var(--moss-soft);
+  color: var(--moss-text);
+}
+.kv-tag-pos {
+  background: var(--tangerine-soft);
+  color: var(--brick-text);
+}
+.kv-phonetic {
+  font-size: 1rem;
+  color: var(--phonetic);
+  margin-top: 6px;
+  font-family: "Times New Roman", serif;
+  letter-spacing: 0.4px;
+}
+.kv-meaning {
+  font-size: 1.05rem;
+  color: var(--ink-text);
+  font-weight: 700;
+  margin-top: 8px;
+}
+.kv-example {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--paper-deep);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--sakura);
+}
+.kv-example-en {
+  font-size: 0.95rem;
+  color: var(--ink-text);
+  font-weight: 650;
+}
+.kv-example-zh {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 3px;
+}
+.kv-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.btn-action svg {
+  width: 16px;
+  height: 16px;
+}
+.btn-action:active {
+  transform: translateY(1px);
+}
+.btn-action.moss {
+  background: var(--moss-soft);
+  color: var(--moss-text-strong);
+}
+.btn-action.moss:hover {
+  filter: brightness(0.96);
+}
+.kv-speak-ex {
+  background: var(--ink-soft);
+  color: var(--ink-deep);
+}
+.kv-speak-ex:hover {
+  filter: brightness(0.96);
+}
+.kv-star {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--whisper);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s var(--bounce),
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  padding: 0;
+}
+.kv-star svg {
+  width: 20px;
+  height: 20px;
+}
+.kv-star:hover {
+  transform: scale(1.1);
+  border-color: var(--honey);
+}
+.kv-star.active {
+  background: var(--honey);
+  border-color: var(--honey);
+  color: var(--cream);
+  animation: starPop 0.5s var(--bounce);
+}
+
+@media (max-width: 380px) {
+  .kv-word-en {
+    font-size: 1.32rem;
+  }
+  .kv-tags {
+    margin-left: 0;
+    width: 100%;
+  }
+  .kv-card-actions {
+    gap: 7px;
+  }
+  .btn-action {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+}

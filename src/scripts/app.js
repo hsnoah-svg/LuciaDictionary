@@ -35,6 +35,7 @@ import {
 } from "./ui.js";
 import { getAppState, subscribeAppState } from "./app-state.js";
 import { createMissionController } from "./controllers/mission-controller.js";
+import { createKidsVocabController } from "./controllers/kids-vocab-controller.js";
 import { createNavigationController } from "./controllers/navigation-controller.js";
 import { createSettingsController } from "./controllers/settings-controller.js";
 import { createWordbookController } from "./controllers/wordbook-controller.js";
@@ -64,6 +65,7 @@ let missionController = null;
 let navigationController = null;
 let settingsController = null;
 let wordbookController = null;
+let kidsVocabController = null;
 
 const COPY_ICON =
   '<rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2 2h9a2 2 0 0 1 2 2v1"></path>';
@@ -651,6 +653,7 @@ function init() {
     speak,
     speakWordN,
   });
+  kidsVocabController = createKidsVocabController({ announce, speak });
   missionController = createMissionController({
     announce,
     getSentence: () => curSentence,
@@ -663,14 +666,17 @@ function init() {
     loadPhrasebook: ensurePhrasebookReady,
     renderSettings: () => settingsController.render(getAppState()),
     renderWordbook: () => wordbookController.render(),
+    renderVocab: () => kidsVocabController.render(),
     speak,
   });
 
   settingsController.setup();
   wordbookController.setup();
+  kidsVocabController.setup();
   navigationController.setup();
   subscribeAppState((state, change) => {
     wordbookController.onStateChange(state, change);
+    kidsVocabController.onStateChange(state, change);
     if (
       change.scope === "all" ||
       change.key === getSettingStorageKey("offlineOnly")
