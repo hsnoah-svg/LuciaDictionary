@@ -37,5 +37,11 @@ export function createKidsFunController({ announce, speak }) {
     setView(view);
   }
 
-  return { setup, render, setView };
+  // 离开玩中学页面时，停止口语完整对话的后台朗读。
+  // 无论当前子视图为何都安全：无播放任务时 stopPlayAll 也仅做幂等复位。
+  function stopAll() {
+    conversation.stopAll();
+  }
+
+  return { setup, render, setView, stopAll };
 }

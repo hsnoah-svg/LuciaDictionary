@@ -675,6 +675,7 @@ function init() {
     renderVocab: () => kidsVocabController.render(),
     renderPhonics: () => kidsPhonicsController.render(),
     renderKidsFun: () => kidsFunController.render(),
+    stopKidsFun: () => kidsFunController.stopAll(),
     speak,
   });
 

@@ -1,0 +1,80 @@
+PASS | 导航含玩中学tab | 首页/单词本/词库/拼读/玩中学/闯关/常用句/设置
+PASS | tab顺序前三不变(首页/单词本/词库) | 首页/单词本/词库
+PASS | 玩中学页可见
+PASS | 两个功能入口可见
+PASS | 三关列表渲染 | 实际 3
+PASS | 初始进度0/3
+PASS | g1: 关卡题目渲染 | 选项数 3
+PASS | g1: 答错显示正确答案与提示 | 别着急，正确答案是「红色（的）」。小提示：我的风筝是红色的。
+PASS | g1: 第2题听音真实调用TTS | 新增 1 次
+PASS | g1: 第2题答对积极反馈 | 🎉 答对啦！听对啦！blue 是「蓝色（的）」。
+PASS | g1: 第3题答对积极反馈 | 🎉 答对啦！记住啦！yellow 就是「黄色（的）」。
+PASS | g1: 第4题听音真实调用TTS | 新增 1 次
+PASS | g1: 第4题答对积极反馈 | 🎉 答对啦！听对啦！green 是「绿色（的）」。
+PASS | g1: 完成奖励卡出现
+PASS | g1: 显示得分与星星 | 🏆 闯关成功！ 得分：3 / 4 ⭐⭐ 继续加油，再来一次会更棒！ 再玩一次 返回关卡列表
+PASS | g1: 成绩写入localStorage | {"done":true,"score":3,"total":4,"stars":2,"t":1797859787460}
+PASS | g2: 关卡题目渲染 | 选项数 3
+PASS | g2: 第1题听音真实调用TTS | 新增 1 次
+PASS | g2: 第1题答对积极反馈 | 🎉 答对啦！cat 里的 a 发 /æ/，所以 cat 有这个音。
+PASS | g2: 第2题听音真实调用TTS | 新增 1 次
+PASS | g2: 第2题答对积极反馈 | 🎉 答对啦！对啦！A a 在 ant 里发短音 /æ/。
+PASS | g2: 第3题听音真实调用TTS | 新增 1 次
+PASS | g2: 第3题答对积极反馈 | 🎉 答对啦！听对啦！这个单词以 /b/ 开头。
+PASS | g2: 第4题听音真实调用TTS | 新增 1 次
+PASS | g2: 第4题答对积极反馈 | 🎉 答对啦！cup 开头是硬音 /k/：舌后部抵住软腭，堵住气流后突然放开冲出，声带不振动。
+PASS | g2: 第5题听音真实调用TTS | 新增 1 次
+PASS | g2: 第5题答对积极反馈 | 🎉 答对啦！拼对啦！把音素连起来，就是 cat。
+PASS | g2: 完成奖励卡出现
+PASS | g2: 显示得分与星星 | 🏆 闯关成功！ 得分：5 / 5 ⭐⭐⭐ 全对啦，你太厉害了！ 再玩一次 返回关卡列表
+PASS | g2: 成绩写入localStorage | {"done":true,"score":5,"total":5,"stars":3,"t":1797859790281}
+PASS | g3: 关卡题目渲染 | 选项数 3
+PASS | g3: 第1题答对积极反馈 | 🎉 答对啦！记住啦！cat 就是「猫」。
+PASS | g3: 第2题听音真实调用TTS | 新增 1 次
+PASS | g3: 第2题答对积极反馈 | 🎉 答对啦！听对啦！dog 是「狗」。
+PASS | g3: 第3题答对积极反馈 | 🎉 答对啦！记住啦！bird 就是「鸟」。
+PASS | g3: 第4题听音真实调用TTS | 新增 1 次
+PASS | g3: 第4题答对积极反馈 | 🎉 答对啦！听对啦！fish 是「鱼」。
+PASS | g3: 完成奖励卡出现
+PASS | g3: 显示得分与星星 | 🏆 闯关成功！ 得分：4 / 4 ⭐⭐⭐ 全对啦，你太厉害了！ 再玩一次 返回关卡列表
+PASS | g3: 成绩写入localStorage | {"done":true,"score":4,"total":4,"stars":3,"t":1797859792601}
+PASS | 刷新后闯关进度3/3 | 🌟 我的闯关星星 已完成 3 / 3 关 · 共 8 颗星
+PASS | 刷新后三关均显示已完成 | 实际 3
+PASS | 口语视图可见
+PASS | 两个情景列表渲染 | 实际 2
+PASS | t01 首句逐字使用v0.4 | Hi! I'm Lily. What's your name?
+PASS | t01 按角色展示
+PASS | t01 逐句播放真实调用TTS | ["Hi! I'm Lily. What's your name?"]
+PASS | t01 重复播放再次调用TTS | ["Hi! I'm Lily. What's your name?","Hi! I'm Lily. What's your name?"]
+PASS | t01 下一句切换成功
+PASS | t01 上一句切换成功
+PASS | t01 收藏/已学写入localStorage | {"learned":["l0"],"favorites":["l0"],"done":false,"t":1797859796775}
+PASS | t01 完整对话10句 | 实际 10
+PASS | t01 完整对话逐句播放TTS | ["Hi! I'm Lily. What's your name?","My name's Tom. Nice to meet you!"]
+PASS | t01 完整对话连续播放多句 | 播放 2 句
+PASS | t01 可停止完整对话播放
+PASS | t01 重点句4条 | 实际 4
+PASS | t01 重点句可收藏 | ["l0","k0"]
+PASS | t01 完成状态显示
+PASS | t01 完成状态写入localStorage | {"learned":["l0"],"favorites":["l0","k0"],"done":true,"t":1797859800444}
+PASS | t05 首句逐字使用v0.4 | Hello! What would you like to eat?
+PASS | t05 角色为服务员
+PASS | t05 逐句播放真实调用TTS
+PASS | t05 下一句切换成功
+PASS | t05 完整对话10句 | 实际 10
+PASS | t05 末句逐字使用v0.4 | You're welcome!
+PASS | t05 完成状态写入localStorage | {"learned":[],"favorites":[],"done":true,"t":1797859802013}
+PASS | 刷新后口语进度2/2 | 💬 我的口语进度 已完成 2 / 2 个情景
+PASS | 刷新后两个情景均已完成 | 实际 2
+PASS | 回归:词库仍渲染100词 | 实际 100
+PASS | 回归:拼读三课仍在
+PASS | 回归:Aa八大环节仍在
+PASS | 回归:单词本页可见
+PASS | 键盘导航首页→单词本未破坏
+PASS | 页面无横向溢出 | {"scrollW":390,"clientW":390}
+PASS | TTS不可用时显示友好提示 | 这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。
+PASS | TTS不可用时未假装播放成功 | 这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。
+PASS | 无JS运行错误 | 无
+
+==== 第三批汇总 ====
+总检查 77 | 通过 77 | 失败 0

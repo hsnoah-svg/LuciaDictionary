@@ -1,0 +1,6 @@
+离开页面前(播放1秒): {"spoken":["Hi! I'm Lily. What's your name?"],"cancels":2}
+离开页面后(词库页停留5秒): {"spoken":["Hi! I'm Lily. What's your name?","My name's Tom. Nice to meet you!","Nice to meet you, too. How old are you?"],"cancels":4}
+离开后新增朗读句数: 2
+切回玩中学后视图状态: {"detailHidden":false,"homeHidden":true,"playAllExists":true,"playAllData":"true","convViewHidden":false}
+
+结论: 页面切换后 仍在后台继续朗读 —— 属真实问题

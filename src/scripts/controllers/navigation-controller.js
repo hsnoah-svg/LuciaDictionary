@@ -13,6 +13,7 @@ export function createNavigationController({
   renderVocab,
   renderPhonics,
   renderKidsFun,
+  stopKidsFun,
   speak,
 }) {
   let currentPage = "home";
@@ -36,6 +37,9 @@ export function createNavigationController({
 
   function navigate(page, options) {
     if (currentPage === "quiz" && page !== "quiz") cancelPendingQuiz();
+    // 离开玩中学页面时停止口语完整对话的后台朗读（P0 定点修复）。
+    // 必须在更新 currentPage 之前判断来源页；无播放任务时调用也是幂等安全的。
+    if (currentPage === "kids-fun" && page !== "kids-fun") stopKidsFun?.();
     currentPage = page;
 
     document.querySelectorAll(".page").forEach((item) => {

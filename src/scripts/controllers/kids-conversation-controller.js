@@ -450,5 +450,11 @@ export function createKidsConversationController({ announce, speak }) {
     showHome();
   }
 
-  return { setup, render, showHome };
+  // 供上层在离开玩中学页面时调用：立即停止完整对话的后台朗读。
+  // stopPlayAll 已包含：token 失效、清计时器、speechSynthesis.cancel、按钮复位。
+  function stopAll() {
+    stopPlayAll();
+  }
+
+  return { setup, render, showHome, stopAll };
 }
