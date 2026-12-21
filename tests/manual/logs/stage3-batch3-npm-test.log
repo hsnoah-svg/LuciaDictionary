@@ -1,0 +1,59 @@
+
+> lucia-dictionary@3.1.0 test
+> npm run test:unit && npm run test:worker
+
+
+> lucia-dictionary@3.1.0 test:unit
+> vitest run --config vitest.config.js
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/work2 git hub/LuciaDictionary[39m
+
+ [32m✓[39m src/scripts/main-flow.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-vocab.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/scripts/translation.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/scripts/network.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m src/scripts/speech.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/scripts/phrasebook-data.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m src/scripts/wordbook.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/scripts/dictionary.test.js [2m([22m[2m27 tests[22m[2m)[22m[33m 360[2mms[22m[39m
+ [32m✓[39m src/scripts/storage.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-game.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/scripts/quiz.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-phonics.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/mission.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/scripts/site-config.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/scripts/app-state.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/scripts/ocr.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-conversation.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/ui.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/scripts/offline.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/scripts/meaningCleaner.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/scripts/phonetic.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/scripts/streak.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m      Tests [22m [1m[32m169 passed[39m[22m[90m (169)[39m
+[2m   Start at [22m 21:07:06
+[2m   Duration [22m 2.45s[2m (transform 1.80s, setup 0ms, import 3.34s, tests 1.14s, environment 6ms)[22m
+
+
+> lucia-dictionary@3.1.0 test:worker
+> vitest run --config vitest.worker.config.js
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/work2 git hub/LuciaDictionary[39m
+
+ [32m✓[39m worker/bounded-body.worker.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m worker/translate-handler.worker.test.js [2m([22m[2m10 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+[90mstderr[2m | worker/index.worker.test.js[2m > [22m[2mdictionary Worker routes[2m > [22m[2mkeeps API responses out of search indexes
+[22m[39m{"service":"lucia-ocr","event":"request_complete","requestId":"c6ad6188-7a8e-4b44-bf26-a06e23239fd8","status":405,"code":"method_not_allowed","durationMs":1}
+
+ [32m✓[39m worker/index.worker.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m worker/ocr-handler.worker.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 21:07:11
+[2m   Duration [22m 2.52s[2m (transform 210ms, setup 0ms, import 437ms, tests 92ms, environment 0ms)[22m
+

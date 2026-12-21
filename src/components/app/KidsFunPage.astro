@@ -1,0 +1,69 @@
+---
+import AppPanel from "./AppPanel.astro";
+---
+
+<AppPanel
+  id="pg-kids-fun"
+  navId="nav-kids-fun"
+  title="玩中学"
+  subtitle="闯关练习 + 生活口语，<br />点一点、听一听，轻松学英语"
+>
+  <div class="kf-switch" id="kf-switch" role="tablist" aria-label="玩中学功能">
+    <button
+      class="kf-switch-btn active"
+      id="kf-tab-game"
+      data-view="game"
+      type="button"
+      role="tab"
+      aria-selected="true"
+    >
+      🎮 趣味闯关
+    </button>
+    <button
+      class="kf-switch-btn"
+      id="kf-tab-conversation"
+      data-view="conversation"
+      type="button"
+      role="tab"
+      aria-selected="false"
+    >
+      💬 生活口语
+    </button>
+  </div>
+
+  <section id="kf-game-view" aria-label="趣味闯关">
+    <div id="kg-home">
+      <div class="kg-progress" id="kg-progress"></div>
+      <div class="kg-level-list" id="kg-level-list"></div>
+      <div class="kf-hint">💡 每关都有真实小题目，答错也没关系，会告诉你正确答案哦！</div>
+    </div>
+    <div id="kg-play" hidden>
+      <button type="button" class="kg-back" id="kg-back">
+        <span aria-hidden="true">←</span> 返回关卡列表
+      </button>
+      <div id="kg-head"></div>
+      <div id="kg-question"></div>
+      <div class="kg-feedback" id="kg-feedback" role="status" aria-live="polite"></div>
+      <div id="kg-finish"></div>
+    </div>
+  </section>
+
+  <section id="kf-conversation-view" aria-label="生活情景口语" hidden>
+    <div id="kc-home">
+      <div class="kc-progress" id="kc-progress"></div>
+      <div class="kc-topic-list" id="kc-topic-list"></div>
+      <div class="kf-hint">💡 先逐句听，再试着连起来说。喜欢的句子可以点 ⭐ 收藏。</div>
+    </div>
+    <div id="kc-detail" hidden>
+      <button type="button" class="kc-back" id="kc-back">
+        <span aria-hidden="true">←</span> 返回情景列表
+      </button>
+      <div id="kc-detail-head"></div>
+      <div class="kc-mode" id="kc-mode" role="tablist" aria-label="学习模式"></div>
+      <div id="kc-line-view"></div>
+      <div id="kc-full-view" hidden></div>
+      <div class="kc-key" id="kc-key"></div>
+      <div class="kc-finish" id="kc-finish"></div>
+    </div>
+  </section>
+</AppPanel>
