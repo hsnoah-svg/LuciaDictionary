@@ -1,0 +1,55 @@
+PASS | 导航含拼读tab | 首页/单词本/词库/拼读/闯关/常用句/设置
+PASS | tab顺序前三不变(首页/单词本/词库) | 首页/单词本/词库
+PASS | 拼读页可见
+PASS | 课程列表3课 | 实际 3
+PASS | 课程为p01/p02/p03 | p01,p02,p03
+PASS | 初始全部未完成
+PASS | 显示学习进度0/3
+PASS | Aa: 详情页可见
+PASS | Aa: 八大环节齐全 | 实际 8
+PASS | Aa: 环节标题含目标/术语/发音/例词/拼读/听辨/练习/复习 | 1🎯学习目标|2📖名称、发音与音素|3🗣️发音指导|4🍎例词|5🧩拼读过程|6👂听音辨音|7✏️互动练习|8📝课后复习
+PASS | Aa: 例词发音按钮真实调用TTS | ["apple"]
+PASS | Aa: apple 五字母+四音素拆分 | 拆分文本存在
+PASS | Aa: 题1作答答对反馈 | class=ph-feedback ok
+PASS | Aa: 题2作答答对反馈 | class=ph-feedback ok
+PASS | Aa: 题3作答答对反馈 | class=ph-feedback ok
+PASS | Aa: 完成奖励卡出现
+PASS | Aa: 显示得分与星星 | ⭐ ⭐ ⭐ 太棒了，课程完成！ 答对 3 / 3 题 🏅 字母小达人 再学一遍返回课程列表
+PASS | Aa: 完成状态写入localStorage | {"done":true,"correct":3,"total":3,"t":1797857087532}
+PASS | Aa: 列表显示已完成
+PASS | Bb: 详情页可见
+PASS | Bb: 八大环节齐全 | 实际 8
+PASS | Bb: 环节标题含目标/术语/发音/例词/拼读/听辨/练习/复习 | 1🎯学习目标|2📖名称、发音与音素|3🗣️发音指导|4🍎例词|5🧩拼读过程|6👂听音辨音|7✏️互动练习|8📝课后复习
+PASS | Bb: 例词发音按钮真实调用TTS | ["ball"]
+PASS | Bb: 题1作答答对反馈 | class=ph-feedback ok
+PASS | Bb: 题2作答答对反馈 | class=ph-feedback ok
+PASS | Bb: 完成奖励卡出现
+PASS | Bb: 显示得分与星星 | ⭐ ⭐ ⭐ 太棒了，课程完成！ 答对 2 / 2 题 🏅 字母小达人 再学一遍返回课程列表
+PASS | Bb: 完成状态写入localStorage | {"done":true,"correct":2,"total":2,"t":1797857089217}
+PASS | Bb: 列表显示已完成
+PASS | Cc: 详情页可见
+PASS | Cc: 八大环节齐全 | 实际 8
+PASS | Cc: 环节标题含目标/术语/发音/例词/拼读/听辨/练习/复习 | 1🎯学习目标|2📖名称、发音与音素|3🗣️发音指导|4🍎例词|5🧩拼读过程|6👂听音辨音|7✏️互动练习|8📝课后复习
+PASS | Cc: 例词发音按钮真实调用TTS | ["cat"]
+PASS | Cc: 含硬音/k/与软音/s/规则
+PASS | Cc: 明确非辅音字母组合
+PASS | Cc: 含cat/cup/car硬音例词
+PASS | Cc: 含city/ice/pencil软音例词
+PASS | Cc: 题1作答答对反馈 | class=ph-feedback ok
+PASS | Cc: 题2作答答对反馈 | class=ph-feedback ok
+PASS | Cc: 题3作答答对反馈 | class=ph-feedback ok
+PASS | Cc: 完成奖励卡出现
+PASS | Cc: 显示得分与星星 | ⭐ ⭐ ⭐ 太棒了，课程完成！ 答对 3 / 3 题 🏅 字母小达人 再学一遍返回课程列表
+PASS | Cc: 完成状态写入localStorage | {"done":true,"correct":3,"total":3,"t":1797857091338}
+PASS | Cc: 列表显示已完成
+PASS | 刷新后三课均已完成 | 实际 3
+PASS | 刷新后进度3/3
+PASS | 答错显示重试提示 | 💡 再想想～ 正确答案是 ball。cat 开头是 /k/，sun 开头是 /s/。再听一遍，找「双唇闭上又打开」的那
+PASS | 拼读页无横向溢出 | {"scrollW":390,"clientW":390}
+PASS | 回归:词库仍渲染100词 | 实际 100
+PASS | 回归:单词本页可见
+PASS | 键盘导航首页→单词本未破坏 | focused=nav-wordbook
+PASS | 无JS运行错误 | 无
+
+==== 第二批汇总 ====
+总检查 52 | 通过 52 | 失败 0

@@ -11,6 +11,7 @@ export function createNavigationController({
   renderSettings,
   renderWordbook,
   renderVocab,
+  renderPhonics,
   speak,
 }) {
   let currentPage = "home";
@@ -68,6 +69,7 @@ export function createNavigationController({
       }
     }
     if (page === "vocab") renderVocab?.();
+    if (page === "phonics") renderPhonics?.();
     if (page === "quiz") {
       // Each visit is its own round, so the score line matches what it says.
       resetQuizSession();

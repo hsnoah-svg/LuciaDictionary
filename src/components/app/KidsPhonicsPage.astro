@@ -1,0 +1,27 @@
+---
+import AppPanel from "./AppPanel.astro";
+---
+
+<AppPanel
+  id="pg-phonics"
+  navId="nav-phonics"
+  title="自然拼读"
+  subtitle="跟着 Aa、Bb、Cc 学字母发音，<br />听一听、读一读、选一选，闯过三关！"
+>
+  <!-- 课程列表视图 -->
+  <div id="ph-home">
+    <div class="ph-progress" id="ph-progress"></div>
+    <div class="ph-course-list" id="ph-course-list"></div>
+    <div class="ph-hint">💡 每节课都有 8 个小环节，全部完成就能得到星星奖励哦！</div>
+  </div>
+
+  <!-- 课程详情视图（默认隐藏，由控制器渲染） -->
+  <div id="ph-detail" hidden>
+    <button type="button" class="ph-back" id="ph-back">
+      <span aria-hidden="true">←</span> 返回课程列表
+    </button>
+    <div id="ph-detail-head"></div>
+    <div id="ph-stages"></div>
+    <div id="ph-finish"></div>
+  </div>
+</AppPanel>

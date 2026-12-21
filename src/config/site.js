@@ -91,6 +91,7 @@ export const corePrecacheUrls = [
   "/assets/phonetics.json",
   "/assets/phrasebook.json",
   "/assets/primary-100.json",
+  "/assets/phonics-curriculum.json",
   logoPath,
   displayLogoPath,
   "/assets/logo-128.webp",
