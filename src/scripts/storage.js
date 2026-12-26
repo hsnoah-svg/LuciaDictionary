@@ -44,11 +44,9 @@ export function subscribeStorage(subscriber) {
   return () => storageSubscribers.delete(subscriber);
 }
 
-// Run the synchronous localStorage read/modify/write as one cross-tab edit.
-// IndexedDB readwrite transactions also serialize writers in older browsers.
-export async function withStorageLock(key, edit) {
-  if (globalThis.navigator?.locks) return navigator.locks.request(key, edit);
-  if (typeof window === "undefined") return edit();
+export const STORAGE_LOCK_TIMEOUT_MS = 3000;
+
+function openLockWithIndexedDb(key, edit) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open("lucia-storage-locks", 1);
     open.onupgradeneeded = () => open.result.createObjectStore("locks");
@@ -75,6 +73,44 @@ export async function withStorageLock(key, edit) {
       };
     };
   });
+}
+
+// Run the synchronous localStorage read/modify/write as one cross-tab edit.
+// IndexedDB readwrite transactions also serialize writers in older browsers.
+// Web Locks / IndexedDB can hang or be blocked in some WeChat WebViews:
+// a bounded wait plus direct-edit fallback prevents indefinite stalls.
+export async function withStorageLock(
+  key,
+  edit,
+  timeoutMs = STORAGE_LOCK_TIMEOUT_MS,
+) {
+  if (typeof window === "undefined") return edit();
+  const acquire = async () => {
+    if (globalThis.navigator?.locks?.request) {
+      return navigator.locks.request(key, edit);
+    }
+    if (typeof indexedDB !== "undefined") {
+      return openLockWithIndexedDb(key, edit);
+    }
+    return edit();
+  };
+  let timer = null;
+  try {
+    return await Promise.race([
+      acquire(),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("storage lock timeout")),
+          timeoutMs,
+        );
+      }),
+    ]);
+  } catch {
+    // 降级：锁不可用时仍在当前页完成编辑，不改变答题判定。
+    return edit();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export function readStoredJson(key, fallback) {

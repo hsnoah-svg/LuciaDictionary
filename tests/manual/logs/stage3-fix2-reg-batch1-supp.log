@@ -1,0 +1,25 @@
+PASS | [C-微信UA模拟] 首页进入词库
+PASS | [C-微信UA模拟] 词库页无横向溢出 | {"scrollW":390,"clientW":390,"bodyScrollW":390}
+PASS | [C-微信UA模拟] 年级筛选 G5-6 | 实际 19
+PASS | [C-微信UA模拟] 分类筛选 颜色 | 实际 10
+PASS | [C-微信UA模拟] 搜索单词 friend | 实际 1
+PASS | [A-TTS可观测] 单词发音发起朗读请求 | [{"text":"red","lang":"en-US","rate":1,"pitch":1,"voice":null,"hasOnEnd":true,"hasOnError":true}]
+PASS | [A-TTS可观测] 单词发音 lang=en-US | lang=en-US
+PASS | [A-TTS可观测] 单词发音 rate/pitch 合理 | rate=1 pitch=1
+PASS | [A-TTS可观测] onend 状态（词库一次性朗读无需回调，记录事实） | hasOnEnd=true
+PASS | [A-TTS可观测] speak() 未绑定 onerror（记录事实） | hasOnError=true
+PASS | [A-TTS可观测] headless 可用语音数（记录事实） | voices=0（无系统语音，真实出声无法验证）
+PASS | [A-TTS可观测] 例句发音 text=完整例句 | 预期="My kite is red." 实际="My kite is red."
+PASS | [A-TTS可观测] 例句发音 lang=en-US | lang=en-US
+PASS | [A-TTS可观测] 连续点击3词按顺序发起 | 实际顺序=apple,book,cat
+PASS | [A-TTS可观测] 每次发音前 cancel 旧语音 | cancel 次数=3
+PASS | [C-微信UA模拟] 加入单词本 | ["red"]
+PASS | [C-微信UA模拟] 取消收藏 | []
+PASS | [C-微信UA模拟] 刷新后学习记录保留 | 100 收录单词 4 已学习 5 发音次数
+PASS | [C-微信UA模拟] 刷新后发音按钮仍可用
+PASS | [C-微信UA模拟] 补充测试无 JS 错误 | 无
+PASS | [B-TTS失败提示] 不支持时提示用户 | ["当前浏览器不支持朗读。"]
+PASS | [B-TTS失败提示] 离线无语音时提示用户 | ["仅离线模式需要本机英语语音。请在设备设置中安装英语语音后重试。"]
+
+==== 补充验收汇总 ====
+总检查 22 | 通过 22 | 失败 0

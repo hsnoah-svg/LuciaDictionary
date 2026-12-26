@@ -16,6 +16,7 @@ import {
 } from "./translation.js";
 import {
   getSentenceSpeechLabel,
+  onSpeechStatusChange,
   renderSpeakableText,
   resetSentenceSpeech,
   setupVoices,
@@ -23,6 +24,11 @@ import {
   speakWordN,
   toggleSentenceSpeech,
 } from "./speech.js";
+import {
+  loadAudioManifest,
+  playLearningTargets,
+  stopLearningAudio,
+} from "./learning-audio.js";
 import { isStarred, toggleStar, updateStarredMeaning } from "./wordbook.js";
 import { getOcrErrorMessage, recognizeImageText } from "./ocr.js";
 import { registerServiceWorker } from "./offline.js";
@@ -658,7 +664,19 @@ function init() {
     speakWordN,
   });
   kidsVocabController = createKidsVocabController({ announce, speak });
-  kidsPhonicsController = createKidsPhonicsController({ announce, speak });
+  kidsPhonicsController = createKidsPhonicsController({
+    announce,
+    speak,
+    speakTarget: (target) =>
+      playLearningTargets(target, {
+        speak,
+        onStatus: (status) => {
+          if (status === "tts-fallback") {
+            announce("正在使用本机语音朗读，请稍候。");
+          }
+        },
+      }),
+  });
   kidsFunController = createKidsFunController({ announce, speak });
   missionController = createMissionController({
     announce,
@@ -676,6 +694,7 @@ function init() {
     renderPhonics: () => kidsPhonicsController.render(),
     renderKidsFun: () => kidsFunController.render(),
     stopKidsFun: () => kidsFunController.stopAll(),
+    stopLearningAudio,
     speak,
   });
 
@@ -742,6 +761,10 @@ function init() {
   scheduleDictionaryStartup();
   registerServiceWorker();
   setupVoices();
+  onSpeechStatusChange((status) => {
+    if (status.status === "engine-error") announce(status.message);
+  });
+  void loadAudioManifest();
   setupLearningTip();
 }
 

@@ -1,0 +1,11 @@
+
+> lucia-dictionary@3.1.0 audit:offline
+> node tools/audit-offline-build.mjs
+
+service worker precache manifest was not injected
+runtime lexicon head is not precached
+extended runtime lexicon is not in the deferred precache tier
+runtime phrase lexicon is not precached
+deferred precache manifest was not injected
+build asset is not precached: /_a/RepositoryLink.BCC3foP3.css
+build asset is not precached: /_a/MainLayout.astro_astro_type_script_index_0_lang.CgQmwOxG.js

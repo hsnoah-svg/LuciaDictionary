@@ -1933,6 +1933,17 @@ textarea#sentence-input::placeholder {
   margin-bottom: 14px;
 }
 
+.quiz-save-notice {
+  background: #fff4e5;
+  color: #8a4b00;
+  border: 1px solid #f3c98b;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
 .quiz-q {
   font-size: 1.25rem;
   font-weight: 900;
@@ -4106,6 +4117,8 @@ textarea#sentence-input::placeholder {
   color: var(--ink-deep);
 }
 .ph-guide-text { color: var(--ink-text); }
+.ph-guide-speak { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ph-guide-speak .ph-speak { min-height: 40px; }
 
 .ph-example {
   background: var(--paper-deep);

@@ -16,6 +16,78 @@ let sentenceHighlightIndex = -1;
 let sentenceStateHandler = null;
 let sentenceBoundarySeen = false;
 
+// Android 微信等环境可能保留 speechSynthesis 对象却无法真正出声，
+// 因此必须区分「API 不存在 / 语音列表为空 / 引擎调用失败 / 播放成功 / 主动停止」。
+export const SPEECH_STATUS = {
+  UNSUPPORTED: "unsupported",
+  NO_VOICES: "no-voices",
+  ENGINE_ERROR: "engine-error",
+  PLAYING: "playing",
+  STOPPED: "stopped",
+  IDLE: "idle",
+};
+
+export const SPEECH_MESSAGES = {
+  [SPEECH_STATUS.UNSUPPORTED]: "当前浏览器不支持朗读。",
+  [SPEECH_STATUS.NO_VOICES]: "这台设备暂时没有可用的英语语音，可以稍后再试或换用系统浏览器。",
+  [SPEECH_STATUS.ENGINE_ERROR]: "这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。",
+};
+
+const SPEECH_WATCHDOG_MS = 2500;
+const speechStatusListeners = new Set();
+let speechStatus = {
+  status: SPEECH_STATUS.IDLE,
+  reason: "",
+  voicesCount: 0,
+  message: "",
+};
+let voicesChangedBound = false;
+let speakWatchdog = null;
+
+export function getSpeechStatus() {
+  return { ...speechStatus };
+}
+
+export function onSpeechStatusChange(listener) {
+  if (typeof listener !== "function") return () => {};
+  speechStatusListeners.add(listener);
+  return () => speechStatusListeners.delete(listener);
+}
+
+function setSpeechStatus(status, reason = "", message = "") {
+  let voicesCount = 0;
+  try {
+    voicesCount = safeGetVoices().length;
+  } catch {}
+  speechStatus = { status, reason, voicesCount, message };
+  for (const listener of speechStatusListeners) {
+    try {
+      listener({ ...speechStatus });
+    } catch {}
+  }
+}
+
+export function safeGetVoices() {
+  if (typeof speechSynthesis === "undefined") return [];
+  try {
+    const list = speechSynthesis.getVoices?.();
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function stopSpeech() {
+  if (speakWatchdog) {
+    clearTimeout(speakWatchdog);
+    speakWatchdog = null;
+  }
+  try {
+    globalThis.speechSynthesis?.cancel?.();
+  } catch {}
+  setSpeechStatus(SPEECH_STATUS.STOPPED);
+}
+
 const SENTENCE_LABELS = {
   idle: "朗读整句",
   speaking: "暂停朗读",
@@ -26,11 +98,12 @@ export function getRate() {
   return getSetting("speed") === "slow" ? 0.6 : 1.0;
 }
 
-export function pickVoice() {
+export function pickVoice(voicesInput = null) {
   const allowRemote = isNetworkAllowed();
-  const voices = speechSynthesis
-    .getVoices()
-    .filter((voice) => allowRemote || voice.localService === true);
+  const allVoices = voicesInput === null ? safeGetVoices() : voicesInput;
+  const voices = allVoices.filter(
+    (voice) => allowRemote || voice.localService === true,
+  );
   if (!voices.length) return null;
   const blacklist =
     "Zarvox,Bad,Whisper,Boing,Bells,Trinoids,Cellos,Pipe,Organ,Deranged,Hysterical,Superstar,Wobble,Bubbles,Good News,Jester,Junior,Ralph,Kathy,Fred,Princess,Albert,Bruce,Bahh,Eddy,Flo,Grandma,Grandpa,Reed,Rocko,Sandy,Shelley,Snoop".split(
@@ -86,35 +159,102 @@ export function pickVoice() {
 function createUtterance(
   text,
   onUnavailable = (message) => globalThis.alert?.(message),
+  options = {},
 ) {
   if (
     typeof speechSynthesis === "undefined" ||
     typeof SpeechSynthesisUtterance === "undefined"
   ) {
-    onUnavailable("当前浏览器不支持朗读。");
+    const message = SPEECH_MESSAGES[SPEECH_STATUS.UNSUPPORTED];
+    setSpeechStatus(SPEECH_STATUS.UNSUPPORTED, "api-missing", message);
+    onUnavailable?.(message, SPEECH_STATUS.UNSUPPORTED);
+    options.onStatus?.(SPEECH_STATUS.UNSUPPORTED);
     return null;
   }
-  const voice = pickVoice();
+  const voices = safeGetVoices();
+  const voice = pickVoice(voices);
   if (!voice && !isNetworkAllowed()) {
-    onUnavailable(
-      "仅离线模式需要本机英语语音。请在设备设置中安装英语语音后重试。",
-    );
+    const message = "仅离线模式需要本机英语语音。请在设备设置中安装英语语音后重试。";
+    setSpeechStatus(SPEECH_STATUS.NO_VOICES, "offline-no-local-voice", message);
+    onUnavailable?.(message, SPEECH_STATUS.NO_VOICES);
+    options.onStatus?.(SPEECH_STATUS.NO_VOICES);
     return null;
   }
-  const utterance = new SpeechSynthesisUtterance(text);
+  let utterance;
+  try {
+    utterance = new SpeechSynthesisUtterance(text);
+  } catch (error) {
+    const message = SPEECH_MESSAGES[SPEECH_STATUS.ENGINE_ERROR];
+    setSpeechStatus(SPEECH_STATUS.ENGINE_ERROR, "construct-failed", message);
+    onUnavailable?.(message, SPEECH_STATUS.ENGINE_ERROR);
+    options.onStatus?.(SPEECH_STATUS.ENGINE_ERROR);
+    return null;
+  }
   utterance.lang = "en-US";
   utterance.rate = getRate();
   utterance.pitch = 1.0;
   if (voice) utterance.voice = voice;
+  // 语音列表可能异步初始化；此处记录状态但仍尝试调用，借助 onerror/看门狗识别静默失败。
+  setSpeechStatus(
+    voices.length ? SPEECH_STATUS.PLAYING : SPEECH_STATUS.NO_VOICES,
+    voices.length ? "voices-ready" : "voices-empty",
+  );
   return utterance;
 }
 
-export function speak(text, onEnd) {
-  const utterance = createUtterance(text);
+export function speak(text, onEnd, options = {}) {
+  const notifyFailure = (status, reason) => {
+    const message = SPEECH_MESSAGES[status];
+    setSpeechStatus(status, reason, message);
+    options.onError?.(message, status);
+    options.onStatus?.(status);
+    if (options.onUnavailable) options.onUnavailable(message, status);
+    else if (status === SPEECH_STATUS.UNSUPPORTED) globalThis.alert?.(message);
+  };
+  const utterance = createUtterance(text, options.onUnavailable, options);
   if (!utterance) return false;
-  speechSynthesis.cancel();
-  if (onEnd) utterance.onend = onEnd;
-  speechSynthesis.speak(utterance);
+  if (speakWatchdog) {
+    clearTimeout(speakWatchdog);
+    speakWatchdog = null;
+  }
+  try {
+    speechSynthesis.cancel();
+  } catch {}
+  let settled = false;
+  const finish = (status, reason) => {
+    if (settled) return;
+    settled = true;
+    if (speakWatchdog) {
+      clearTimeout(speakWatchdog);
+      speakWatchdog = null;
+    }
+    if (status === SPEECH_STATUS.ENGINE_ERROR) notifyFailure(status, reason);
+    else if (status === SPEECH_STATUS.IDLE) setSpeechStatus(status, reason);
+  };
+  utterance.onend = () => {
+    finish(SPEECH_STATUS.IDLE, "onend");
+    onEnd?.();
+  };
+  utterance.onerror = (event) => {
+    const reason = event?.error || "utterance-onerror";
+    finish(SPEECH_STATUS.ENGINE_ERROR, reason);
+    onEnd?.();
+  };
+  const startWatchdog = options.watchdog !== false;
+  try {
+    speechSynthesis.speak(utterance);
+  } catch (error) {
+    finish(SPEECH_STATUS.ENGINE_ERROR, "speak-throw");
+    return false;
+  }
+  if (startWatchdog) {
+    speakWatchdog = setTimeout(() => {
+      finish(SPEECH_STATUS.ENGINE_ERROR, "no-onend-watchdog");
+      try {
+        speechSynthesis.cancel();
+      } catch {}
+    }, SPEECH_WATCHDOG_MS);
+  }
   return true;
 }
 
@@ -365,8 +505,23 @@ function setSentenceState(state) {
 }
 
 export function setupVoices() {
-  if (typeof speechSynthesis === "undefined") return;
-  speechSynthesis.getVoices();
+  if (typeof speechSynthesis === "undefined") {
+    setSpeechStatus(SPEECH_STATUS.UNSUPPORTED, "api-missing");
+    return;
+  }
+  void safeGetVoices();
+  if (!voicesChangedBound) {
+    voicesChangedBound = true;
+    try {
+      speechSynthesis.addEventListener?.("voiceschanged", () => {
+        const voices = safeGetVoices();
+        setSpeechStatus(
+          voices.length ? SPEECH_STATUS.PLAYING : SPEECH_STATUS.NO_VOICES,
+          voices.length ? "voiceschanged-ready" : "voiceschanged-empty",
+        );
+      });
+    } catch {}
+  }
   subscribeStorage(({ key, value }) => {
     if (
       key === getSettingStorageKey("offlineOnly") &&

@@ -1,0 +1,32 @@
+  [PASS] Aa 第3环节提供字母名称与字母音两个按钮
+  [PASS] 字母名称 aria-label 描述 /eɪ/ | 字母名称 A，读作 /eɪ/
+  [PASS] 字母音 aria-label 描述 /æ/ | 短元音 /æ/，听 cat 里的 a
+  [PASS] 字母名称播放 letter-name-a.mp3 | /assets/audio/phonics/p01/letter-name-a.mp3
+  [PASS] 字母音播放 letter-sound-ae.mp3 | /assets/audio/phonics/p01/letter-sound-ae.mp3
+  [PASS] 字母音未播放字母名称音频
+  [PASS] 字母音未把 æ 交给 TTS
+  [PASS] Aa 第5环节有3个拼读发音按钮
+  [PASS] 拼读步骤 a 目标为 phonics.p01.letterSound | phonics.p01.letterSound
+  [PASS] 拼读 a 播放短元音 MP3 而非字母名
+  [PASS] 拼读 at 播放 at.mp3
+  [PASS] 拼读 cat 播放 cat.mp3
+  [PASS] 第5环节未向 TTS 传 IPA 字符 | []
+  [PASS] Bb 拼读 b 使用 ball 提示而非字母名 B 或 IPA | ["ball"]
+  [PASS] Bb 拼读按钮 aria-label 含 /b/ | 字母音 /b/，听 ball 里的 b
+  [PASS] Bb 第7环节音素比较题不再朗读课程编号
+  [PASS] Bb 对比辨音提示使用 ball/pen 安全文本 | ["ball","pen"]
+  [PASS] Cc 拼读 c 使用 cat 提示而非字母名 C 或 IPA | ["cat"]
+  [PASS] Aa 音频加载失败时降级到安全 TTS 文本 | ["cat"]
+  [PASS] TTS API 不存在时显示友好提示 | 这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。
+  [PASS] 测验中 keep 选项有即时判定反馈
+  [PASS] 测验中 hands 选项有即时判定反馈
+  [PASS] 测验中 your 选项有即时判定反馈
+  [PASS] 测验中 yourself 选项有即时判定反馈
+  [PASS] 测验中 to 选项有即时判定反馈
+  [PASS] 保存失败仍有即时答案判定 | word=hands read=true
+  [PASS] 保存失败单独显示温和提示而非误导答错 | ⚠️ 未能保存学习记录。请检查浏览器存储空间和网站数据权限，然后重试。 这次答题结果不受影响。
+  [PASS] 390×844 无横向溢出 | {"scrollW":390,"clientW":390}
+  [PASS] 无 JavaScript 运行错误 | 无
+
+==== 第二阶段第一批专项汇总 ====
+总检查 29 | 通过 29 | 失败 0

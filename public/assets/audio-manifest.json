@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "scope": "scheme-c-pilot-Aa",
+  "basePath": "/assets/audio/",
+  "format": "mp3",
+  "source": {
+    "engine": "Windows SAPI Microsoft Zira Desktop (en-US), offline",
+    "encoder": "ffmpeg libmp3lame (dev tool only)",
+    "licenseNote": "本机离线合成，无付费 API、无调用费用、无音频输出限制；引擎不随项目分发。",
+    "reviewStatus": "待人工听审（尤其 /æ/ 与 /eɪ/ 区分）"
+  },
+  "entries": {
+    "phonics.p01.letterName": {
+      "file": "phonics/p01/letter-name-a.mp3",
+      "label": "字母名称 A",
+      "ipa": "/eɪ/",
+      "kind": "letterName",
+      "durationSec": 0.28
+    },
+    "phonics.p01.letterSound": {
+      "file": "phonics/p01/letter-sound-ae.mp3",
+      "label": "短元音 /æ/",
+      "ipa": "/æ/",
+      "kind": "letterSound",
+      "durationSec": 0.58
+    },
+    "phonics.p01.at": {
+      "file": "phonics/p01/at.mp3",
+      "label": "拼读 at",
+      "ipa": "/æt/",
+      "kind": "blend",
+      "durationSec": 0.38
+    },
+    "phonics.p01.cat": {
+      "file": "phonics/p01/cat.mp3",
+      "label": "单词 cat",
+      "ipa": "/kæt/",
+      "kind": "word",
+      "durationSec": 0.46
+    },
+    "phonics.p01.ant": {
+      "file": "phonics/p01/ant.mp3",
+      "label": "单词 ant",
+      "ipa": "/ænt/",
+      "kind": "word",
+      "durationSec": 0.46
+    },
+    "phonics.p01.map": {
+      "file": "phonics/p01/map.mp3",
+      "label": "单词 map",
+      "ipa": "/mæp/",
+      "kind": "word",
+      "durationSec": 0.43
+    }
+  }
+}

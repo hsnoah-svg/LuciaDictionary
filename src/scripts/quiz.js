@@ -6,7 +6,18 @@ import {
 import { SPEAKER_SVG, createEmptyState, showCelebration } from "./ui.js";
 import { shuffle } from "./random.js";
 
-export const quizState = { current: null, score: 0, total: 0 };
+export const QUIZ_SAVE_TIMEOUT_MS = 4000;
+export const quizState = { current: null, score: 0, total: 0, lastSaveOk: true };
+
+export function normalizeQuizWord(word) {
+  return String(word ?? "").trim().toLowerCase();
+}
+
+export function isQuizAnswerCorrect(word, correctWord) {
+  const chosen = normalizeQuizWord(word);
+  const expected = normalizeQuizWord(correctWord);
+  return Boolean(chosen) && chosen === expected;
+}
 
 // Pending advance timers must never outlive the page the child is looking at:
 // they used to keep rendering questions (and speaking) after navigating away.
@@ -56,13 +67,40 @@ export function createQuizQuestion(
   return { correct, options, type };
 }
 
-export async function handleQuizAnswer(word, correctWord) {
+export async function persistQuizAnswer(correctWord, isCorrect, options = {}) {
+  let timer = null;
+  try {
+    const saved = await Promise.race([
+      recordQuizAnswer(correctWord, isCorrect),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("quiz save timeout")),
+          QUIZ_SAVE_TIMEOUT_MS,
+        );
+      }),
+    ]);
+    const ok = Boolean(saved);
+    quizState.lastSaveOk = ok;
+    if (!ok) options.onSaveError?.(WORDBOOK_SAVE_ERROR);
+    return ok;
+  } catch {
+    quizState.lastSaveOk = false;
+    options.onSaveError?.(WORDBOOK_SAVE_ERROR);
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+// 答题判定必须同步生效，且不受学习记录保存结果影响。
+export async function handleQuizAnswer(word, correctWord, options = {}) {
   const question = quizState.current;
-  const isCorrect = word === correctWord;
-  if (!(await recordQuizAnswer(correctWord, isCorrect))) return null;
-  if (question !== quizState.current) return isCorrect;
-  quizState.total++;
-  if (isCorrect) quizState.score++;
+  const isCorrect = isQuizAnswerCorrect(word, correctWord);
+  if (question === quizState.current) {
+    quizState.total++;
+    if (isCorrect) quizState.score++;
+  }
+  await persistQuizAnswer(correctWord, isCorrect, options);
   return isCorrect;
 }
 
@@ -98,6 +136,12 @@ export function renderQuiz({ getWordbook, speak }) {
     : "开始答题吧";
   card.appendChild(score);
 
+  const saveNotice = document.createElement("div");
+  saveNotice.className = "quiz-save-notice";
+  saveNotice.setAttribute("role", "status");
+  saveNotice.hidden = true;
+  card.appendChild(saveNotice);
+
   const prompt = document.createElement("div");
   prompt.className = "quiz-q";
   if (type === "read") {
@@ -128,14 +172,14 @@ export function renderQuiz({ getWordbook, speak }) {
       if (opts.dataset.answered) return;
       opts.dataset.answered = "true";
       for (const option of opts.children) option.disabled = true;
-      const isCorrect = await handleQuizAnswer(btn.dataset.word, correct.w);
+      const isCorrect = await handleQuizAnswer(btn.dataset.word, correct.w, {
+        onSaveError: (message) => {
+          if (!saveNotice.isConnected) return;
+          saveNotice.textContent = `⚠️ ${message} 这次答题结果不受影响。`;
+          saveNotice.hidden = false;
+        },
+      });
       if (quizState.current !== question || !opts.isConnected) return;
-      if (isCorrect == null) {
-        delete opts.dataset.answered;
-        for (const option of opts.children) option.disabled = false;
-        alert(WORDBOOK_SAVE_ERROR);
-        return;
-      }
       if (isCorrect) {
         btn.classList.add("correct");
         showCelebration();

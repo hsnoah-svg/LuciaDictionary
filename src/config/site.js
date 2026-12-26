@@ -107,6 +107,7 @@ export const corePrecacheUrls = [
 // held up by half a megabyte of long-tail vocabulary it probably will not need.
 export const deferredPrecacheUrls = [
   "/assets/lexicon/core-lexicon-extended.json",
+  "/assets/audio-manifest.json",
 ];
 
 export const extendedLexiconPath = "/assets/lexicon/core-lexicon-extended.json";

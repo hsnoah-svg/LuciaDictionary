@@ -11,6 +11,13 @@ import {
   isLessonDone,
   loadKidsPhonics,
 } from "../kids-phonics.js";
+import {
+  letterNameTarget,
+  phonicsStepTarget,
+  phonicsTargetFromIpa,
+  phonicsWordTarget,
+  readalongTargetsFromPrompt,
+} from "../learning-audio.js";
 
 const SPEAK_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>';
@@ -25,19 +32,32 @@ function el(tag, className, text) {
   return node;
 }
 
-function speakButton(speak, text, label) {
+// 按钮只接受已解析的发音目标，不接受裸 IPA 字符串或课程编号。
+function speakButton(speakTarget, target, label) {
+  const targets = (Array.isArray(target) ? target : [target]).filter(Boolean);
   const btn = el("button", "ph-speak", `🔊 ${label || "听发音"}`);
   btn.type = "button";
-  btn.setAttribute("aria-label", `朗读 ${text}`);
+  const aria = targets.length
+    ? targets.map((t) => t.ariaLabel || `朗读 ${t.ttsText}`).join("；")
+    : "暂无发音";
+  btn.setAttribute("aria-label", aria);
+  btn.dataset.speakTarget = targets.map((t) => t.key || t.ttsText).join("|");
   btn.addEventListener("click", () => {
-    speak(text);
+    if (!targets.length) return;
+    speakTarget(targets.length === 1 ? targets[0] : targets);
     btn.classList.add("speaking");
     setTimeout(() => btn.classList.remove("speaking"), 700);
   });
   return btn;
 }
 
-export function createKidsPhonicsController({ announce, speak }) {
+export function createKidsPhonicsController({ announce, speak, speakTarget }) {
+  const emitTarget = (target) => {
+    if (typeof speakTarget === "function") speakTarget(target);
+    else if (Array.isArray(target)) {
+      target.forEach((t, i) => setTimeout(() => speak?.(t.ttsText), i * 900));
+    } else if (target) speak?.(target.ttsText);
+  };
   let data = null;
   let activeLesson = null;
   // 当前课的答题状态：{ [questionKey]: {answered, correct, choice} }
@@ -381,6 +401,23 @@ export function createKidsPhonicsController({ announce, speak }) {
         }
       }
       box.appendChild(dl);
+      const singleStep = (lesson.blending?.steps || []).find(
+        (s) => String(s.letters || "").length === 1,
+      );
+      const nameTarget = letterNameTarget(lesson.id);
+      const soundTarget = singleStep
+        ? phonicsStepTarget(singleStep, lesson.id)
+        : null;
+      if (nameTarget || soundTarget) {
+        const row = el("div", "ph-guide-speak");
+        if (nameTarget) {
+          row.appendChild(speakButton(emitTarget, nameTarget, "听字母名称"));
+        }
+        if (soundTarget) {
+          row.appendChild(speakButton(emitTarget, soundTarget, "听字母音"));
+        }
+        box.appendChild(row);
+      }
     });
 
     // 4. 例词（全部发音按钮，展示音素/拼写拆分）
@@ -392,7 +429,11 @@ export function createKidsPhonicsController({ announce, speak }) {
           el("span", "ph-example-word", ex.word),
           el("span", "ph-example-ph", ex.phonetic || ""),
           el("span", "ph-example-cn", ex.cn || ""),
-          speakButton(speak, ex.word, "听单词"),
+          speakButton(
+            emitTarget,
+            phonicsWordTarget(ex.word, lesson.id, ex.word.toLowerCase()),
+            "听单词",
+          ),
         );
         card.appendChild(top);
         if (ex.spellingLetters?.length) {
@@ -431,7 +472,12 @@ export function createKidsPhonicsController({ announce, speak }) {
             const chip = el("button", "ph-hs-chip");
             chip.type = "button";
             chip.textContent = `${ex.word} ${ex.phonetic || ""} ${ex.cn || ""}`;
-            chip.addEventListener("click", () => speak(ex.word));
+            chip.setAttribute("aria-label", `朗读 ${ex.word}`);
+            chip.addEventListener("click", () =>
+              emitTarget(
+                phonicsWordTarget(ex.word, lesson.id, ex.word.toLowerCase()),
+              ),
+            );
             chips.appendChild(chip);
           }
           g.appendChild(chips);
@@ -446,7 +492,7 @@ export function createKidsPhonicsController({ announce, speak }) {
         row.append(
           el("span", "ph-blend-letters", step.letters),
           el("span", "ph-blend-arrow", "→"),
-          speakButton(speak, step.letters.length === 1 ? step.sound.replace(/\//g, "") : step.letters, "读"),
+          speakButton(emitTarget, phonicsStepTarget(step, lesson.id), "读"),
           el("span", "ph-blend-sound", step.sound),
         );
         if (step.action) row.appendChild(el("div", "ph-blend-action", step.action));
@@ -460,7 +506,15 @@ export function createKidsPhonicsController({ announce, speak }) {
       if (listening.prompt) box.appendChild(el("div", "ph-q-prompt", listening.prompt));
       if (listening.answer) {
         // 播放答案词的发音，让孩子听到目标音
-        const play = speakButton(speak, listening.answer, "播放单词");
+        const play = speakButton(
+          emitTarget,
+          phonicsWordTarget(
+            listening.answer,
+            lesson.id,
+            String(listening.answer).toLowerCase(),
+          ),
+          "播放单词",
+        );
         play.classList.add("ph-listen-play");
         box.appendChild(play);
         box.appendChild(el("div", "ph-hint-small", "先点上面的按钮听一听，再选答案。"));
@@ -483,8 +537,10 @@ export function createKidsPhonicsController({ announce, speak }) {
           const row = el("div", "ph-readalong");
           row.appendChild(el("div", "ph-q-prompt", q.prompt || "跟着读一读"));
           if (q.tip) row.appendChild(el("div", "ph-read-tip", `小贴士：${q.tip}`));
-          const speakText = (q.prompt || "").match(/[A-Za-z][A-Za-z' ]+/g)?.pop() || "";
-          row.appendChild(speakButton(speak, speakText || lesson.id, "跟我读"));
+          const targets = readalongTargetsFromPrompt(q.prompt, lesson.id);
+          if (targets.length) {
+            row.appendChild(speakButton(emitTarget, targets, "跟我读"));
+          }
           box.appendChild(row);
         }
       });
