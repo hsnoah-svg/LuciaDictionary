@@ -3,11 +3,23 @@ import {
   recordQuizAnswer,
   WORDBOOK_SAVE_ERROR,
 } from "./wordbook.js";
-import { SPEAKER_SVG, createEmptyState, showCelebration } from "./ui.js";
+import {
+  SPEAKER_SVG,
+  createEmptyState,
+  quizFeedbackText,
+  showCelebration,
+} from "./ui.js";
 import { shuffle } from "./random.js";
 
 export const QUIZ_SAVE_TIMEOUT_MS = 4000;
-export const quizState = { current: null, score: 0, total: 0, lastSaveOk: true };
+// questionId 是稳定的题目标识：每次渲染新题递增，用于隔离旧题的异步保存回调。
+export const quizState = {
+  current: null,
+  score: 0,
+  total: 0,
+  lastSaveOk: true,
+  questionId: 0,
+};
 
 export function normalizeQuizWord(word) {
   return String(word ?? "").trim().toLowerCase();
@@ -17,6 +29,10 @@ export function isQuizAnswerCorrect(word, correctWord) {
   const chosen = normalizeQuizWord(word);
   const expected = normalizeQuizWord(correctWord);
   return Boolean(chosen) && chosen === expected;
+}
+
+export function quizScoreText(score, total) {
+  return total ? `这次进入测验后答对 ${score} / ${total}` : "开始答题吧";
 }
 
 // Pending advance timers must never outlive the page the child is looking at:
@@ -92,7 +108,8 @@ export async function persistQuizAnswer(correctWord, isCorrect, options = {}) {
   }
 }
 
-// 答题判定必须同步生效，且不受学习记录保存结果影响。
+// 既有异步契约保留给单元测试与潜在调用方：await 保存完成后再返回判定结果。
+// 页面主流程已不再使用它，改用下面的同步 commitQuizAnswer。
 export async function handleQuizAnswer(word, correctWord, options = {}) {
   const question = quizState.current;
   const isCorrect = isQuizAnswerCorrect(word, correctWord);
@@ -101,6 +118,26 @@ export async function handleQuizAnswer(word, correctWord, options = {}) {
     if (isCorrect) quizState.score++;
   }
   await persistQuizAnswer(correctWord, isCorrect, options);
+  return isCorrect;
+}
+
+// BUG-04 核心修复：判定、反馈、计分全部同步完成，保存独立异步进行。
+// - 返回 isCorrect（同步），不 await 任何东西；
+// - onResult 在本次调用的同一同步栈内触发，携带判定/得分/题数，保证同源同刻；
+// - 保存失败/超时/取消只通过 onSaveError 温和提示，不改变判定、得分或反馈；
+// - questionId 捕获于点击瞬间，旧题的异步保存回调不得影响新题。
+export function commitQuizAnswer(word, correctWord, options = {}) {
+  const questionId = quizState.questionId;
+  const isCorrect = isQuizAnswerCorrect(word, correctWord);
+  quizState.total++;
+  if (isCorrect) quizState.score++;
+  options.onResult?.(isCorrect, quizState.score, quizState.total);
+  void persistQuizAnswer(correctWord, isCorrect, {
+    onSaveError: (message) => {
+      if (questionId !== quizState.questionId) return;
+      options.onSaveError?.(message);
+    },
+  });
   return isCorrect;
 }
 
@@ -124,6 +161,8 @@ export function renderQuiz({ getWordbook, speak }) {
   const { correct, options, type } = question;
   const correctMeaning = getQuizMeaning(correct);
   quizState.current = question;
+  quizState.questionId += 1;
+  const questionId = quizState.questionId;
 
   const card = document.createElement("div");
   card.className = "quiz-card";
@@ -131,9 +170,7 @@ export function renderQuiz({ getWordbook, speak }) {
 
   const score = document.createElement("div");
   score.className = "quiz-score";
-  score.textContent = quizState.total
-    ? `这次进入测验后答对 ${quizState.score} / ${quizState.total}`
-    : "开始答题吧";
+  score.textContent = quizScoreText(quizState.score, quizState.total);
   card.appendChild(score);
 
   const saveNotice = document.createElement("div");
@@ -161,6 +198,12 @@ export function renderQuiz({ getWordbook, speak }) {
     card.appendChild(speakButton);
   }
 
+  const feedback = document.createElement("div");
+  feedback.className = "quiz-feedback";
+  feedback.setAttribute("role", "status");
+  feedback.setAttribute("aria-live", "polite");
+  feedback.hidden = true;
+
   const opts = document.createElement("div");
   opts.className = "quiz-opts";
   for (const opt of options) {
@@ -168,35 +211,46 @@ export function renderQuiz({ getWordbook, speak }) {
     btn.className = "quiz-opt";
     btn.dataset.word = opt.w;
     btn.textContent = opt.w;
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       if (opts.dataset.answered) return;
       opts.dataset.answered = "true";
       for (const option of opts.children) option.disabled = true;
-      const isCorrect = await handleQuizAnswer(btn.dataset.word, correct.w, {
+      // 按下即同步完成：判定、按钮状态、反馈文案、分数、下一题调度全部在此栈内。
+      // 保存独立异步执行，不参与任何反馈路径，因此不会被切题/切页/超时吞掉。
+      commitQuizAnswer(btn.dataset.word, correct.w, {
+        onResult: (isCorrect, currentScore, currentTotal) => {
+          score.textContent = quizScoreText(currentScore, currentTotal);
+          feedback.textContent = quizFeedbackText(isCorrect);
+          feedback.classList.toggle("is-correct", isCorrect);
+          feedback.classList.toggle("is-wrong", !isCorrect);
+          feedback.hidden = false;
+          if (isCorrect) {
+            btn.classList.add("correct");
+            showCelebration();
+          } else {
+            btn.classList.add("wrong");
+            opts.querySelectorAll(".quiz-opt").forEach((option) => {
+              if (option.dataset.word === correct.w) option.classList.add("correct");
+              option.disabled = true;
+            });
+          }
+          scheduleNextQuestion(
+            () => renderQuiz({ getWordbook, speak }),
+            isCorrect ? 1200 : 1800,
+          );
+        },
         onSaveError: (message) => {
-          if (!saveNotice.isConnected) return;
+          // 旧题的保存异常不得显示到新题上。
+          if (questionId !== quizState.questionId || !saveNotice.isConnected) return;
           saveNotice.textContent = `⚠️ ${message} 这次答题结果不受影响。`;
           saveNotice.hidden = false;
         },
       });
-      if (quizState.current !== question || !opts.isConnected) return;
-      if (isCorrect) {
-        btn.classList.add("correct");
-        showCelebration();
-        scheduleNextQuestion(() => renderQuiz({ getWordbook, speak }), 1200);
-        return;
-      }
-
-      btn.classList.add("wrong");
-      opts.querySelectorAll(".quiz-opt").forEach((option) => {
-        if (option.dataset.word === correct.w) option.classList.add("correct");
-        option.disabled = true;
-      });
-      scheduleNextQuestion(() => renderQuiz({ getWordbook, speak }), 1800);
     });
     opts.appendChild(btn);
   }
   card.appendChild(opts);
+  card.appendChild(feedback);
 
   const skip = document.createElement("button");
   skip.className = "btn-action honey quiz-skip";

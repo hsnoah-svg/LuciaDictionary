@@ -156,11 +156,21 @@ export function createWordCardFrame({
   };
 }
 
-export function showCelebration() {
+// BUG-04：答对与答错反馈必须使用语义互斥的文案池。
+// "继续加油！"等鼓励语只能出现在答错反馈里，绝不能出现在答对祝贺里。
+export const QUIZ_CORRECT_MARKS = ["答对啦！", "真棒！", "很好！"];
+export const QUIZ_WRONG_MARKS = ["继续加油！", "再试一次，加油！"];
+
+export function quizFeedbackText(isCorrect, random = Math.random) {
+  const pool = isCorrect ? QUIZ_CORRECT_MARKS : QUIZ_WRONG_MARKS;
+  const index = Math.floor(random() * pool.length);
+  return pool[Math.min(Math.max(index, 0), pool.length - 1)];
+}
+
+export function showCelebration(random = Math.random) {
   const el = document.createElement("div");
   el.className = "celebration";
-  const marks = ["答对啦！", "真棒！", "很好！", "继续加油！"];
-  el.textContent = marks[Math.floor(Math.random() * marks.length)];
+  el.textContent = quizFeedbackText(true, random);
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1000);
 }
