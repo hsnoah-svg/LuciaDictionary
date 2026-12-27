@@ -1964,6 +1964,35 @@ textarea#sentence-input::placeholder {
   border: 1px solid #f3c98b;
 }
 
+/* 第二阶段第二轮：Aa MP3 真机验证用诊断条（仅拼读页、低调展示） */
+.audio-diagnostics {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--cream-2);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+.audio-diag-title {
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.audio-diag-row {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 2px 6px;
+}
+.audio-diag-mark {
+  font-weight: 900;
+  text-align: center;
+}
+.audio-diag-value {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+}
+
 .quiz-q {
   font-size: 1.25rem;
   font-weight: 900;

@@ -16,6 +16,45 @@ export const AUDIO_STATUS = {
   TTS_FALLBACK: "tts-fallback",
 };
 
+// 播放可观测性：细粒度事件，用于把「JS 调用 play()」「play() Promise 成功」
+// 「浏览器触发 onplaying」「音频结束/失败」分开记录。
+// 重要：audioStatus = PLAYING 只代表已请求播放，既不等同于 onplaying 触发，
+// 也不等同于 Android 手机扬声器真正出声。
+export const AUDIO_EVENT = {
+  CREATED: "created",
+  PLAY_CALLED: "play-called",
+  PLAY_PROMISE_RESOLVED: "play-promise-resolved",
+  PLAY_PROMISE_REJECTED: "play-promise-rejected",
+  RESOURCE_LOADED: "resource-loaded",
+  PLAYING: "playing",
+  ENDED: "ended",
+  ERROR: "error",
+  TTS_FALLBACK: "tts-fallback",
+};
+
+// 区分资源加载失败、播放被拒绝、解码失败、格式不支持、播放超时。
+export const AUDIO_ERROR_KIND = {
+  UNAVAILABLE: "unavailable",
+  LOAD_FAILED: "load-failed",
+  PLAY_REJECTED: "play-rejected",
+  DECODE_FAILED: "decode-failed",
+  UNSUPPORTED_FORMAT: "unsupported-format",
+  PLAY_TIMEOUT: "play-timeout",
+};
+
+export function classifyAudioError(error, mediaErrorCode) {
+  const code = Number(mediaErrorCode);
+  if (code === 3) return AUDIO_ERROR_KIND.DECODE_FAILED; // MEDIA_ERR_DECODE
+  if (code === 4) return AUDIO_ERROR_KIND.UNSUPPORTED_FORMAT; // MEDIA_ERR_SRC_NOT_SUPPORTED
+  if (code === 2) return AUDIO_ERROR_KIND.LOAD_FAILED; // MEDIA_ERR_NETWORK
+  const name = String(error?.name || "");
+  if (name === "NotSupportedError") return AUDIO_ERROR_KIND.UNSUPPORTED_FORMAT;
+  if (name === "NotAllowedError" || name === "AbortError") {
+    return AUDIO_ERROR_KIND.PLAY_REJECTED;
+  }
+  return AUDIO_ERROR_KIND.LOAD_FAILED;
+}
+
 // 字母音的 TTS 兜底提示词：只使用含该音素的真实单词，绝不使用 IPA 字符或字母名称。
 // 例：/æ/ 用 cat 提示，不用 "A"（/eɪ/）也不用 "æ"。
 const PHONEME_CUE_WORDS = {
@@ -61,6 +100,36 @@ let manifest = null;
 let activeAudio = null;
 let activeToken = 0;
 let audioStatus = AUDIO_STATUS.IDLE;
+
+// 最近一次播放的四状态报告 + 事件流水，供真机取证（不做自动结论）。
+const AUDIO_DIAGNOSTICS_LIMIT = 60;
+const audioDiagnostics = [];
+let playbackReport = null;
+
+export function getAudioDiagnostics() {
+  return audioDiagnostics.map((item) => ({ ...item }));
+}
+
+export function clearAudioDiagnostics() {
+  audioDiagnostics.length = 0;
+}
+
+export function getAudioPlaybackReport() {
+  return playbackReport ? { ...playbackReport } : null;
+}
+
+function emitAudioEvent(options, event, detail = {}) {
+  const entry = { at: Date.now(), event, ...detail };
+  audioDiagnostics.push(entry);
+  if (audioDiagnostics.length > AUDIO_DIAGNOSTICS_LIMIT) audioDiagnostics.shift();
+  options.onPlayEvent?.(entry);
+  return entry;
+}
+
+function updateReport(patch) {
+  if (!playbackReport) return;
+  Object.assign(playbackReport, patch, { updatedAt: Date.now() });
+}
 
 export function getAudioManifest() {
   return manifest;
@@ -210,15 +279,28 @@ export function stopLearningAudio() {
     } catch {}
     current.onended = null;
     current.onerror = null;
+    current.onplaying = null;
+    current.onloadeddata = null;
   }
   audioStatus = AUDIO_STATUS.STOPPED;
 }
 
 export function playLearningAudio(entry, options = {}) {
-  const { onEnd, onError, AudioImpl = globalThis.Audio, timeoutMs = AUDIO_TIMEOUT_MS } = options;
+  const {
+    onEnd,
+    onError,
+    onPlayEvent,
+    AudioImpl = globalThis.Audio,
+    timeoutMs = AUDIO_TIMEOUT_MS,
+  } = options;
   const url = audioUrl(entry);
   if (!url || typeof AudioImpl !== "function") {
     audioStatus = AUDIO_STATUS.LOAD_FAILED;
+    emitAudioEvent(options, AUDIO_EVENT.ERROR, {
+      url,
+      errorKind: AUDIO_ERROR_KIND.UNAVAILABLE,
+      message: "audio unavailable",
+    });
     onError?.(new Error("audio unavailable"));
     return false;
   }
@@ -226,37 +308,105 @@ export function playLearningAudio(entry, options = {}) {
   const token = activeToken;
   let finished = false;
   let timer = null;
+  playbackReport = {
+    url,
+    key: entry?.key || "",
+    stage: "created",
+    resourceState: "pending",
+    playCalled: false,
+    playPromise: "pending",
+    playingEventFired: false,
+    ended: false,
+    errorKind: null,
+    errorMessage: "",
+    mediaErrorCode: null,
+    startedAt: Date.now(),
+    updatedAt: Date.now(),
+  };
+  emitAudioEvent(options, AUDIO_EVENT.CREATED, { url, key: playbackReport.key });
   const audio = new AudioImpl(url);
   audio.preload = "auto";
   activeAudio = audio;
+  // 仅表示"已请求播放"；是否被浏览器真正播放由 onplaying 事件单独证明。
   audioStatus = AUDIO_STATUS.PLAYING;
 
-  const done = (ok, error) => {
+  const done = (ok, error, errorKind) => {
     if (finished || token !== activeToken) return;
     finished = true;
     if (timer) clearTimeout(timer);
     if (activeAudio === audio) activeAudio = null;
     if (ok) {
       audioStatus = AUDIO_STATUS.ENDED;
+      updateReport({ stage: "ended", ended: true });
+      emitAudioEvent(options, AUDIO_EVENT.ENDED, { url });
       onEnd?.();
-    } else {
-      audioStatus = AUDIO_STATUS.LOAD_FAILED;
-      onError?.(error || new Error("audio load failed"));
+      return;
     }
+    audioStatus = AUDIO_STATUS.LOAD_FAILED;
+    const mediaCode = audio.error?.code ?? null;
+    const kind = errorKind || classifyAudioError(error, mediaCode);
+    const message = String(error?.message || error || "audio load failed");
+    updateReport({
+      stage: "failed",
+      errorKind: kind,
+      errorMessage: message,
+      mediaErrorCode: mediaCode,
+    });
+    emitAudioEvent(options, AUDIO_EVENT.ERROR, {
+      url,
+      errorKind: kind,
+      message,
+      mediaErrorCode: mediaCode,
+    });
+    onError?.(error || new Error("audio load failed"));
   };
 
+  audio.onloadeddata = () => {
+    if (token !== activeToken) return;
+    updateReport({ resourceState: "loaded" });
+    emitAudioEvent(options, AUDIO_EVENT.RESOURCE_LOADED, { url });
+  };
+  audio.onplaying = () => {
+    if (token !== activeToken) return;
+    // 浏览器实际开始播放的唯一前端事件证据；仍不能等同于手机扬声器出声。
+    updateReport({ stage: "playing", playingEventFired: true });
+    emitAudioEvent(options, AUDIO_EVENT.PLAYING, { url });
+  };
   audio.onended = () => done(true);
   audio.onerror = () => done(false, new Error("audio error"));
-  timer = setTimeout(() => done(false, new Error("audio timeout")), timeoutMs);
+  timer = setTimeout(
+    () => done(false, new Error("audio timeout"), AUDIO_ERROR_KIND.PLAY_TIMEOUT),
+    timeoutMs,
+  );
 
   try {
+    updateReport({ stage: "play-called", playCalled: true });
+    emitAudioEvent(options, AUDIO_EVENT.PLAY_CALLED, { url });
     const result = audio.play();
-    if (result && typeof result.catch === "function") {
-      result.catch((error) => done(false, error));
+    if (result && typeof result.then === "function") {
+      result.then(
+        () => {
+          if (finished || token !== activeToken) return;
+          updateReport({ playPromise: "resolved" });
+          emitAudioEvent(options, AUDIO_EVENT.PLAY_PROMISE_RESOLVED, { url });
+        },
+        (error) => {
+          if (finished || token !== activeToken) return;
+          updateReport({ playPromise: "rejected" });
+          emitAudioEvent(options, AUDIO_EVENT.PLAY_PROMISE_REJECTED, {
+            url,
+            errorKind: AUDIO_ERROR_KIND.PLAY_REJECTED,
+            message: String(error?.message || error || "play rejected"),
+          });
+          done(false, error, AUDIO_ERROR_KIND.PLAY_REJECTED);
+        },
+      );
+    } else {
+      updateReport({ playPromise: "none" });
     }
     return true;
   } catch (error) {
-    done(false, error);
+    done(false, error, AUDIO_ERROR_KIND.PLAY_REJECTED);
     return false;
   }
 }
@@ -269,16 +419,19 @@ export function playLearningTarget(target, options = {}) {
     onEnd,
     onError,
     onStatus,
+    onPlayEvent,
     AudioImpl,
   } = options;
   if (!target) return false;
   const entry = getAudioEntry(target.key, source);
   if (entry) {
-    const started = playLearningAudio(entry, {
+    const started = playLearningAudio({ ...entry, key: target.key }, {
       AudioImpl,
+      onPlayEvent,
       onEnd,
       onError: (error) => {
         onStatus?.(AUDIO_STATUS.TTS_FALLBACK);
+        emitAudioEvent(options, AUDIO_EVENT.TTS_FALLBACK, { key: target.key });
         const spoken = typeof speak === "function" ? speak(target.ttsText, onEnd) : false;
         if (!spoken) onError?.(error);
       },

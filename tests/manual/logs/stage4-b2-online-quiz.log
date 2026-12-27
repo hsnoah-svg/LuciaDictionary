@@ -1,0 +1,35 @@
+
+--- [1] 五词即时反馈与同源一致性（Chrome 模拟） ---
+  [PASS] yourself 按下即显示判定且与按钮颜色/反馈同源 | class=wrong fb="继续加油！" score="这次进入测验后答对 0 / 1"
+  [PASS] keep 按下即显示判定且与按钮颜色/反馈同源 | class=correct fb="很好！" score="这次进入测验后答对 1 / 2"
+  [PASS] hands 按下即显示判定且与按钮颜色/反馈同源 | class=correct fb="很好！" score="这次进入测验后答对 2 / 3"
+  [PASS] your 按下即显示判定且与按钮颜色/反馈同源 | class=wrong fb="再试一次，加油！" score="这次进入测验后答对 2 / 4"
+  [PASS] to 按下即显示判定且与按钮颜色/反馈同源 | class=correct fb="真棒！" score="这次进入测验后答对 3 / 5"
+  [PASS] 答对反馈与庆祝浮层均不含'继续加油！'
+
+--- [2] 保存失败（Chrome 模拟 setItem 抛错） ---
+  [PASS] 保存失败时按下即显示判定（无 4 秒延迟） | word=keep fb="再试一次，加油！" score="这次进入测验后答对 0 / 1"
+  [PASS] 保存失败单独显示温和提示 | ⚠️ 未能保存学习记录。请检查浏览器存储空间和网站数据权限，然后重试。 这次答题结果不受影响。
+  [PASS] 保存失败不改变分数 | 这次进入测验后答对 0 / 1
+
+--- [3] 保存超时窗口（Chrome 模拟 Web Locks 挂起） ---
+  [PASS] Web Locks 挂起时判定/按钮/反馈/分数已同步完成 | fb="再试一次，加油！" score="这次进入测验后答对 0 / 1"
+
+--- [4] 快速连续点击（Chrome 模拟） ---
+  [PASS] 快速连点只计一题 | 这次进入测验后答对 0 / 1
+  [PASS] 快速连点反馈/颜色同源 | 再试一次，加油！
+
+--- [5] 答题中切题（Chrome 模拟） ---
+  [PASS] 切题后新题反馈区复位 | {"feedback":"","feedbackHidden":true,"feedbackIsCorrect":false,"feedbackIsWrong":false,"score":"这次进入测验后答对 0 / 1","correct":[],"wrong":[],"answered":"","notice":"","celebration":""}
+  [PASS] 切题后不残留旧题保存提示
+
+--- [6] 答题中切换页面（Chrome 模拟） ---
+  [PASS] 切页返回后重新开局，无旧题状态残留 | 开始答题吧
+
+--- [7] 连续 6 题（Chrome 模拟） ---
+  [PASS] 连续 6 题每题分数与反馈即时刷新 | 这次进入测验后答对 1 / 6
+  [PASS] 390×844 无横向溢出 | {"scrollW":390,"clientW":390}
+  [PASS] 无 JavaScript 运行错误 | 无
+
+==== BUG-04 专项汇总（Chrome 模拟，非真机）====
+总检查 18 | 通过 18 | 失败 0

@@ -1,0 +1,65 @@
+
+--- [1] 诊断面板四状态分离（Chrome 模拟） ---
+  [PASS] 拼读页存在音频诊断面板 | 音频诊断（试点 · 仅供验证）
+·
+1 资源请求
+等待点击播放按钮
+·
+2 JS 调用 play()
+等待
+·
+3 Pr
+  [PASS] 诊断面板列出「1 资源请求」
+  [PASS] 诊断面板列出「2 JS 调用 play()」
+  [PASS] 诊断面板列出「3 Promise / onplaying」
+  [PASS] 诊断面板列出「4 手机实际出声」
+  [PASS] 第 4 状态明确标注需真机听声确认
+
+--- [2] 四个 Aa 入口（Chrome 模拟，TTS 桩） ---
+  [PASS] Aa 字母名称 A 请求对应 MP3 letter-name-a.mp3 | /assets/audio/phonics/p01/letter-name-a.mp3
+  [PASS] Aa 字母名称 A 记录 play-called
+  [PASS] Aa 字母名称 A 记录 play-promise-resolved
+  [PASS] Aa 字母名称 A 记录 resource-loaded 与 playing（onplaying） | created,play-called,play-promise-resolved,resource-loaded,playing
+  [PASS] Aa 字母名称 A 诊断面板显示 onplaying 已触发
+  [PASS] Aa 字母名称 A 未误降级 TTS
+  [PASS] Aa 短元音 /æ/ 请求对应 MP3 letter-sound-ae.mp3 | /assets/audio/phonics/p01/letter-sound-ae.mp3
+  [PASS] Aa 短元音 /æ/ 记录 play-called
+  [PASS] Aa 短元音 /æ/ 记录 play-promise-resolved
+  [PASS] Aa 短元音 /æ/ 记录 resource-loaded 与 playing（onplaying） | created,play-called,play-promise-resolved,resource-loaded,playing
+  [PASS] Aa 短元音 /æ/ 诊断面板显示 onplaying 已触发
+  [PASS] Aa 短元音 /æ/ 未误降级 TTS
+  [PASS] 拼读 at 请求对应 MP3 /at.mp3 | /assets/audio/phonics/p01/at.mp3
+  [PASS] 拼读 at 记录 play-called
+  [PASS] 拼读 at 记录 play-promise-resolved
+  [PASS] 拼读 at 记录 resource-loaded 与 playing（onplaying） | created,play-called,play-promise-resolved,resource-loaded,playing
+  [PASS] 拼读 at 诊断面板显示 onplaying 已触发
+  [PASS] 拼读 at 未误降级 TTS
+  [PASS] 拼读 cat 请求对应 MP3 /cat.mp3 | /assets/audio/phonics/p01/cat.mp3
+  [PASS] 拼读 cat 记录 play-called
+  [PASS] 拼读 cat 记录 play-promise-resolved
+  [PASS] 拼读 cat 记录 resource-loaded 与 playing（onplaying） | created,play-called,play-promise-resolved,resource-loaded,playing
+  [PASS] 拼读 cat 诊断面板显示 onplaying 已触发
+  [PASS] 拼读 cat 未误降级 TTS
+
+--- [3] 五类播放状态区分（Chrome 模拟） ---
+  [PASS] 资源加载失败(MEDIA_ERR_NETWORK=2) 归类为 load-failed | {"at":1798372490920,"event":"error","url":"/assets/audio/phonics/p01/letter-name-a.mp3","errorKind":"load-failed","message":"audio error","mediaErrorCode":2}
+  [PASS] 资源加载失败(MEDIA_ERR_NETWORK=2) 不出现 playing 事件
+  [PASS] 解码失败(MEDIA_ERR_DECODE=3) 归类为 decode-failed | {"at":1798372491103,"event":"error","url":"/assets/audio/phonics/p01/letter-name-a.mp3","errorKind":"decode-failed","message":"audio error","mediaErrorCode":3}
+  [PASS] 解码失败(MEDIA_ERR_DECODE=3) 不出现 playing 事件
+  [PASS] 格式不支持(=4) 归类为 unsupported-format | {"at":1798372491286,"event":"error","url":"/assets/audio/phonics/p01/letter-name-a.mp3","errorKind":"unsupported-format","message":"audio error","mediaErrorCode":4}
+  [PASS] 格式不支持(=4) 不出现 playing 事件
+  [PASS] play() Promise 被拒绝 归类为 play-rejected | {"at":1798372491446,"event":"error","url":"/assets/audio/phonics/p01/letter-name-a.mp3","errorKind":"play-rejected","message":"autoplay blocked","mediaErrorCode":null}
+  [PASS] play() Promise 被拒绝 不出现 playing 事件
+  [PASS] Promise 成功但 onplaying 未触发：Promise 已成功但诊断面板不宣称已播放 | 音频诊断（试点 · 仅供验证） / · / 1 资源请求 / pending / ✓ / 2 JS 调用 play() / 已调用 / · / 3 Promise / onplaying / Promise resolved · onplaying 未触发 / ! / 4 手机实
+  [PASS] Promise 成功但 onplaying 未触发：不出现 error 事件
+  [PASS] 播放超时归类为 play-timeout | {"at":1798372499822,"event":"error","url":"/assets/audio/phonics/p01/letter-name-a.mp3","errorKind":"play-timeout","message":"audio timeout","mediaErrorCode":null}
+  [PASS] 播放超时未误报 onplaying 已触发
+
+--- [4] 切页停止播放回归（Chrome 模拟） ---
+  [PASS] 切页后无 JS 错误且播放调用链未失控 | 无
+  [PASS] 390×844 无横向溢出 | {"scrollW":390,"clientW":390}
+  [PASS] 无 JavaScript 运行错误 | 无
+
+==== 播放可观测性专项汇总（Chrome 模拟 + 微信 UA 模拟 + TTS/Audio 桩，非真机）====
+总检查 45 | 通过 45 | 失败 0
+注意：以上均不证明 Android 手机扬声器出声，第 4 状态须真机人工听声确认。

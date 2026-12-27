@@ -25,6 +25,7 @@ import {
   toggleSentenceSpeech,
 } from "./speech.js";
 import {
+  getAudioPlaybackReport,
   loadAudioManifest,
   playLearningTargets,
   stopLearningAudio,
@@ -652,6 +653,84 @@ function setupLearningTip() {
   });
 }
 
+// 第二阶段第二轮：Aa MP3 真机播放验证用的可观测面板（仅拼读页、低调展示）。
+// 明确把「资源请求 / JS 调用 play() / Promise + onplaying / 手机出声」四个状态分开，
+// 任何自动事件都不得替代第 4 项真机听声确认。
+function renderAudioDiagnostics() {
+  const panel = document.getElementById("audio-diagnostics");
+  if (!panel) return;
+  const r = getAudioPlaybackReport();
+  const rows = [];
+  if (!r) {
+    rows.push(["·", "1 资源请求", "等待点击播放按钮"]);
+    rows.push(["·", "2 JS 调用 play()", "等待"]);
+    rows.push(["·", "3 Promise / onplaying", "等待"]);
+  } else {
+    rows.push([
+      r.resourceState === "loaded" ? "✓" : r.errorKind ? "✗" : "·",
+      "1 资源请求",
+      r.resourceState === "loaded" ? "已加载" : r.errorKind || "pending",
+    ]);
+    rows.push([
+      r.playCalled ? "✓" : "·",
+      "2 JS 调用 play()",
+      r.playCalled ? "已调用" : "未调用",
+    ]);
+    rows.push([
+      r.playingEventFired ? "✓" : "·",
+      "3 Promise / onplaying",
+      `Promise ${r.playPromise}${r.playingEventFired ? " · onplaying 已触发" : " · onplaying 未触发"}${r.errorKind ? " · " + r.errorKind : ""}`,
+    ]);
+  }
+  rows.push(["!", "4 手机实际出声", "需真机听声确认，事件不能替代"]);
+
+  const title = document.createElement("div");
+  title.className = "audio-diag-title";
+  title.textContent = "音频诊断（试点 · 仅供验证）";
+  panel.replaceChildren(title);
+  for (const [mark, label, value] of rows) {
+    const row = document.createElement("div");
+    row.className = "audio-diag-row";
+    const m = document.createElement("span");
+    m.className = "audio-diag-mark";
+    m.textContent = mark;
+    const l = document.createElement("span");
+    l.textContent = label;
+    const v = document.createElement("span");
+    v.className = "audio-diag-value";
+    v.textContent = value;
+    row.append(m, l, v);
+    panel.appendChild(row);
+  }
+}
+
+function publishAudioEvent(event) {
+  try {
+    const log = (window.__wbAudioLog = window.__wbAudioLog || []);
+    log.push({ at: new Date().toISOString(), ...event });
+    if (log.length > 80) log.shift();
+    console.info(
+      "[audio-diag]",
+      event.event,
+      event.errorKind || "",
+      event.url || event.key || "",
+    );
+  } catch {}
+  renderAudioDiagnostics();
+}
+
+function setupAudioDiagnostics() {
+  const host = document.getElementById("pg-phonics");
+  if (!host || document.getElementById("audio-diagnostics")) return;
+  const panel = document.createElement("div");
+  panel.id = "audio-diagnostics";
+  panel.className = "audio-diagnostics";
+  panel.setAttribute("role", "status");
+  panel.setAttribute("aria-live", "polite");
+  host.prepend(panel);
+  renderAudioDiagnostics();
+}
+
 function init() {
   settingsController = createSettingsController({
     getDictionaryCount: () => dictService?.countLoadedWords() || 0,
@@ -670,6 +749,7 @@ function init() {
     speakTarget: (target) =>
       playLearningTargets(target, {
         speak,
+        onPlayEvent: publishAudioEvent,
         onStatus: (status) => {
           if (status === "tts-fallback") {
             announce("正在使用本机语音朗读，请稍候。");
@@ -766,6 +846,7 @@ function init() {
   });
   void loadAudioManifest();
   setupLearningTip();
+  setupAudioDiagnostics();
 }
 
 document.addEventListener("DOMContentLoaded", init);
