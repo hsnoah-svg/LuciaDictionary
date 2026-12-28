@@ -1,0 +1,122 @@
+[
+  {
+    "key": "conversation.t01.01",
+    "file": "t01-01.mp3",
+    "status": 200,
+    "size": 30972
+  },
+  {
+    "key": "conversation.t01.02",
+    "file": "t01-02.mp3",
+    "status": 200,
+    "size": 24911
+  },
+  {
+    "key": "conversation.t01.03",
+    "file": "t01-03.mp3",
+    "status": 200,
+    "size": 30136
+  },
+  {
+    "key": "conversation.t01.04",
+    "file": "t01-04.mp3",
+    "status": 200,
+    "size": 17179
+  },
+  {
+    "key": "conversation.t01.05",
+    "file": "t01-05.mp3",
+    "status": 200,
+    "size": 43719
+  },
+  {
+    "key": "conversation.t01.06",
+    "file": "t01-06.mp3",
+    "status": 200,
+    "size": 29718
+  },
+  {
+    "key": "conversation.t01.07",
+    "file": "t01-07.mp3",
+    "status": 200,
+    "size": 39958
+  },
+  {
+    "key": "conversation.t01.08",
+    "file": "t01-08.mp3",
+    "status": 200,
+    "size": 29300
+  },
+  {
+    "key": "conversation.t01.09",
+    "file": "t01-09.mp3",
+    "status": 200,
+    "size": 42047
+  },
+  {
+    "key": "conversation.t01.10",
+    "file": "t01-10.mp3",
+    "status": 200,
+    "size": 21985
+  },
+  {
+    "key": "conversation.t05.01",
+    "file": "t05-01.mp3",
+    "status": 200,
+    "size": 21776
+  },
+  {
+    "key": "conversation.t05.02",
+    "file": "t05-02.mp3",
+    "status": 200,
+    "size": 22403
+  },
+  {
+    "key": "conversation.t05.03",
+    "file": "t05-03.mp3",
+    "status": 200,
+    "size": 20523
+  },
+  {
+    "key": "conversation.t05.04",
+    "file": "t05-04.mp3",
+    "status": 200,
+    "size": 24493
+  },
+  {
+    "key": "conversation.t05.05",
+    "file": "t05-05.mp3",
+    "status": 200,
+    "size": 18224
+  },
+  {
+    "key": "conversation.t05.06",
+    "file": "t05-06.mp3",
+    "status": 200,
+    "size": 43301
+  },
+  {
+    "key": "conversation.t05.07",
+    "file": "t05-07.mp3",
+    "status": 200,
+    "size": 20523
+  },
+  {
+    "key": "conversation.t05.08",
+    "file": "t05-08.mp3",
+    "status": 200,
+    "size": 36823
+  },
+  {
+    "key": "conversation.t05.09",
+    "file": "t05-09.mp3",
+    "status": 200,
+    "size": 19896
+  },
+  {
+    "key": "conversation.t05.10",
+    "file": "t05-10.mp3",
+    "status": 200,
+    "size": 7775
+  }
+]

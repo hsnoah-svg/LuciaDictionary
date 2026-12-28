@@ -1,0 +1,20 @@
+
+> lucia-dictionary@3.1.0 test:worker
+> vitest run --config vitest.worker.config.js
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/work2 git hub/LuciaDictionary[39m
+
+ [32m✓[39m worker/bounded-body.worker.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m worker/translate-handler.worker.test.js [2m([22m[2m10 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m worker/ocr-handler.worker.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+[90mstderr[2m | worker/index.worker.test.js[2m > [22m[2mdictionary Worker routes[2m > [22m[2mkeeps API responses out of search indexes
+[22m[39m{"service":"lucia-ocr","event":"request_complete","requestId":"2b4ebd56-daa0-4625-93f3-eb511608c331","status":405,"code":"method_not_allowed","durationMs":0}
+
+ [32m✓[39m worker/index.worker.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 19:41:40
+[2m   Duration [22m 1.96s[2m (transform 227ms, setup 0ms, import 529ms, tests 91ms, environment 0ms)[22m
+

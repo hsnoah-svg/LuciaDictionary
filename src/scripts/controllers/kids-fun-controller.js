@@ -6,9 +6,14 @@
 import { createKidsGameController } from "./kids-game-controller.js";
 import { createKidsConversationController } from "./kids-conversation-controller.js";
 
-export function createKidsFunController({ announce, speak }) {
+export function createKidsFunController({ announce, speak, speakLine, stopLineAudio }) {
   const game = createKidsGameController({ announce, speak });
-  const conversation = createKidsConversationController({ announce, speak });
+  const conversation = createKidsConversationController({
+    announce,
+    speak,
+    speakLine,
+    stopLineAudio,
+  });
   let view = "game";
 
   function setView(next) {

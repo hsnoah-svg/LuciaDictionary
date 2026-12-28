@@ -12,6 +12,7 @@ import {
   loadConversations,
   toggleConversationMark,
 } from "../kids-conversation.js";
+import { conversationLineTarget } from "../learning-audio.js";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -20,7 +21,15 @@ function el(tag, className, text) {
   return node;
 }
 
-export function createKidsConversationController({ announce, speak }) {
+// speakLine(target, onEnd, onFailure) 由上层注入 learning-audio.js 统一路由：
+// 固定口语 20 句优先 MP3，缺失/失败安全降级 TTS；返回 "mp3" / "tts" / false。
+// stopLineAudio 用于复用既有停止机制，保证连续播放/切页时无后台音频残留。
+export function createKidsConversationController({
+  announce,
+  speak,
+  speakLine,
+  stopLineAudio,
+}) {
   let data = null;
   let activeTopic = null;
   let index = 0;
@@ -44,6 +53,8 @@ export function createKidsConversationController({ announce, speak }) {
     if (playAllTimer) clearTimeout(playAllTimer);
     playAllTimer = null;
     globalThis.speechSynthesis?.cancel?.();
+    // 同时停止 learning-audio.js 管理的 MP3（切页、主动停止、切句共用）。
+    stopLineAudio?.();
     const button = document.getElementById("kc-play-all");
     if (button) {
       button.textContent = "▶️ 播放完整对话";
@@ -51,10 +62,28 @@ export function createKidsConversationController({ announce, speak }) {
     }
   }
 
-  function speakOnce(text) {
+  function speakOnce(text, target = null) {
     if (!text) return;
     stopPlayAll();
-    const ok = speak(text, () => speakStatus("这句播放完成啦"));
+    let fellBack = false;
+    const onDone = () =>
+      speakStatus(fellBack ? "本机语音朗读完成（MP3 暂不可用）" : "这句播放完成啦");
+    const ok = target && typeof speakLine === "function"
+      ? speakLine(
+          target,
+          onDone,
+          () => {
+            speakStatus("音频暂时无法播放，可以让家长帮忙读，或换用系统自带浏览器再试。", "warn");
+            status("当前设备不支持英文朗读");
+          },
+          (routeStatus) => {
+            if (routeStatus === "tts-fallback") {
+              fellBack = true;
+              speakStatus("MP3 暂不可用，已切换为本机语音朗读…", "warn");
+            }
+          },
+        )
+      : speak(text, onDone);
     if (ok === false) {
       speakStatus(
         "这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。",
@@ -194,11 +223,12 @@ export function createKidsConversationController({ announce, speak }) {
     const play = el("button", "kc-line-btn primary", "🔊 播放这句");
     play.id = "kc-play-line";
     play.type = "button";
-    play.addEventListener("click", () => speakOnce(line.en));
+    const target = conversationLineTarget(activeTopic.id, index + 1, line.en);
+    play.addEventListener("click", () => speakOnce(line.en, target));
     const repeat = el("button", "kc-line-btn", "🔁 再听一次");
     repeat.id = "kc-repeat-line";
     repeat.type = "button";
-    repeat.addEventListener("click", () => speakOnce(line.en));
+    repeat.addEventListener("click", () => speakOnce(line.en, target));
     speakBox.append(play, repeat);
     box.appendChild(speakBox);
 
@@ -213,6 +243,8 @@ export function createKidsConversationController({ announce, speak }) {
     prev.disabled = index === 0;
     prev.addEventListener("click", () => {
       if (index > 0) {
+        // 快速切句时先停旧音频，避免上一句 MP3/TTS 延迟播放或重叠。
+        stopPlayAll();
         index--;
         renderLine();
         renderFull();
@@ -224,6 +256,7 @@ export function createKidsConversationController({ announce, speak }) {
     next.disabled = index === activeTopic.dialogue.length - 1;
     next.addEventListener("click", () => {
       if (index < activeTopic.dialogue.length - 1) {
+        stopPlayAll();
         index++;
         renderLine();
         renderFull();
@@ -278,7 +311,7 @@ export function createKidsConversationController({ announce, speak }) {
       play.setAttribute("aria-label", `播放第 ${lineIndex + 1} 句`);
       play.addEventListener("click", () => {
         index = lineIndex;
-        speakOnce(line.en);
+        speakOnce(line.en, conversationLineTarget(activeTopic.id, lineIndex + 1, line.en));
         renderFull();
       });
       row.append(bubble, play);
@@ -342,8 +375,27 @@ export function createKidsConversationController({ announce, speak }) {
         cursor++;
         playAllTimer = setTimeout(step, 160);
       };
-      const ok = speak(line.en, advance);
-      if (ok === false) {
+      const lineTarget = conversationLineTarget(activeTopic.id, cursor + 1, line.en);
+      const route = typeof speakLine === "function"
+        ? speakLine(
+            lineTarget,
+            advance,
+            () => {
+              stopPlayAll();
+              speakStatus(
+                "音频暂时无法播放，完整对话播放已停止。可以让家长帮忙读，或换用系统自带浏览器再试。",
+                "warn",
+              );
+              status("当前设备不支持英文朗读");
+            },
+            (routeStatus) => {
+              if (routeStatus === "tts-fallback") {
+                speakStatus("MP3 暂不可用，已切换为本机语音朗读…", "warn");
+              }
+            },
+          )
+        : speak(line.en, advance);
+      if (route === false) {
         stopPlayAll();
         speakStatus(
           "这台设备暂时不能朗读英文，完整对话播放已停止。可以让家长帮忙读。",
@@ -352,9 +404,12 @@ export function createKidsConversationController({ announce, speak }) {
         status("当前设备不支持英文朗读");
         return;
       }
-      // 真实设备由 onend 推进；这里的计时器只作为浏览器不回调时的兜底。
-      const words = line.en.split(/\s+/).filter(Boolean).length;
-      playAllTimer = setTimeout(advance, Math.max(1400, words * 320));
+      // MP3 路径由 onended 精确推进，不启用按词数估算的兜底计时器，
+      // 避免两句音频重叠或跳句；TTS 路径保留原有兜底计时器。
+      if (route !== "mp3") {
+        const words = line.en.split(/\s+/).filter(Boolean).length;
+        playAllTimer = setTimeout(advance, Math.max(1400, words * 320));
+      }
     };
     step();
   }

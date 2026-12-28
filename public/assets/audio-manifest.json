@@ -8,7 +8,8 @@
     "encoder": "ffmpeg libmp3lame (dev tool only)",
     "licenseNote": "本机离线合成，无付费 API、无调用费用、无音频输出限制；引擎不随项目分发。",
     "reviewStatus": "待人工听审（尤其 /æ/ 与 /eɪ/ 区分）",
-    "appleNote": "apple 由 Windows SAPI Zira 直接朗读完整单词 'apple' 合成；非音素拼接、非 /æ/ 片段、非字母名称 A。"
+    "appleNote": "apple 由 Windows SAPI Zira 直接朗读完整单词 'apple' 合成；非音素拼接、非 /æ/ 片段、非字母名称 A。",
+    "conversationNote": "t01/t05 20 句由 Windows SAPI Zira 逐句朗读 v0.4 冻结原句合成，每句一个独立 MP3；原句逐字取自 conversation-curriculum.json。"
   },
   "entries": {
     "phonics.p01.letterName": {
@@ -59,6 +60,186 @@
       "ipa": "/ˈæpəl/",
       "kind": "word",
       "durationSec": 0.49
+    },
+    "conversation.t01.01": {
+      "file": "conversation/t01/t01-01.mp3",
+      "text": "Hi! I'm Lily. What's your name?",
+      "label": "Introducing Myself 第 1 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 1,
+      "durationSec": 3.78
+    },
+    "conversation.t01.02": {
+      "file": "conversation/t01/t01-02.mp3",
+      "text": "My name's Tom. Nice to meet you!",
+      "label": "Introducing Myself 第 2 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 2,
+      "durationSec": 3.01
+    },
+    "conversation.t01.03": {
+      "file": "conversation/t01/t01-03.mp3",
+      "text": "Nice to meet you, too. How old are you?",
+      "label": "Introducing Myself 第 3 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 3,
+      "durationSec": 3.68
+    },
+    "conversation.t01.04": {
+      "file": "conversation/t01/t01-04.mp3",
+      "text": "I'm nine. And you?",
+      "label": "Introducing Myself 第 4 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 4,
+      "durationSec": 2.06
+    },
+    "conversation.t01.05": {
+      "file": "conversation/t01/t01-05.mp3",
+      "text": "I'm nine, too! I like drawing. Do you like drawing?",
+      "label": "Introducing Myself 第 5 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 5,
+      "durationSec": 5.36
+    },
+    "conversation.t01.06": {
+      "file": "conversation/t01/t01-06.mp3",
+      "text": "No, I don't. I like playing soccer.",
+      "label": "Introducing Myself 第 6 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 6,
+      "durationSec": 3.61
+    },
+    "conversation.t01.07": {
+      "file": "conversation/t01/t01-07.mp3",
+      "text": "Cool! My favorite food is pizza. What's yours?",
+      "label": "Introducing Myself 第 7 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 7,
+      "durationSec": 4.9
+    },
+    "conversation.t01.08": {
+      "file": "conversation/t01/t01-08.mp3",
+      "text": "I love noodles! My mom makes them at home.",
+      "label": "Introducing Myself 第 8 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 8,
+      "durationSec": 3.56
+    },
+    "conversation.t01.09": {
+      "file": "conversation/t01/t01-09.mp3",
+      "text": "Yummy! I like noodles, too. Let's be friends!",
+      "label": "Introducing Myself 第 9 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 9,
+      "durationSec": 5.15
+    },
+    "conversation.t01.10": {
+      "file": "conversation/t01/t01-10.mp3",
+      "text": "Sure! See you at school.",
+      "label": "Introducing Myself 第 10 句",
+      "kind": "conversationLine",
+      "topicId": "t01",
+      "lineIndex": 10,
+      "durationSec": 2.66
+    },
+    "conversation.t05.01": {
+      "file": "conversation/t05/t05-01.mp3",
+      "text": "Hello! What would you like to eat?",
+      "label": "At the Restaurant 第 1 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 1,
+      "durationSec": 2.64
+    },
+    "conversation.t05.02": {
+      "file": "conversation/t05/t05-02.mp3",
+      "text": "I'd like some rice and chicken, please.",
+      "label": "At the Restaurant 第 2 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 2,
+      "durationSec": 2.72
+    },
+    "conversation.t05.03": {
+      "file": "conversation/t05/t05-03.mp3",
+      "text": "Sure. And what about you?",
+      "label": "At the Restaurant 第 3 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 3,
+      "durationSec": 2.47
+    },
+    "conversation.t05.04": {
+      "file": "conversation/t05/t05-04.mp3",
+      "text": "I'd like a hamburger and some milk, please.",
+      "label": "At the Restaurant 第 4 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 4,
+      "durationSec": 2.95
+    },
+    "conversation.t05.05": {
+      "file": "conversation/t05/t05-05.mp3",
+      "text": "Would you like some fries, too?",
+      "label": "At the Restaurant 第 5 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 5,
+      "durationSec": 2.19
+    },
+    "conversation.t05.06": {
+      "file": "conversation/t05/t05-06.mp3",
+      "text": "Yes, please! I love fries. They're my favorite.",
+      "label": "At the Restaurant 第 6 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 6,
+      "durationSec": 5.32
+    },
+    "conversation.t05.07": {
+      "file": "conversation/t05/t05-07.mp3",
+      "text": "And could I have some water, please?",
+      "label": "At the Restaurant 第 7 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 7,
+      "durationSec": 2.48
+    },
+    "conversation.t05.08": {
+      "file": "conversation/t05/t05-08.mp3",
+      "text": "Of course. Here's your food. Enjoy your meal!",
+      "label": "At the Restaurant 第 8 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 8,
+      "durationSec": 4.51
+    },
+    "conversation.t05.09": {
+      "file": "conversation/t05/t05-09.mp3",
+      "text": "Thank you! It looks yummy.",
+      "label": "At the Restaurant 第 9 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 9,
+      "durationSec": 2.4
+    },
+    "conversation.t05.10": {
+      "file": "conversation/t05/t05-10.mp3",
+      "text": "You're welcome!",
+      "label": "At the Restaurant 第 10 句",
+      "kind": "conversationLine",
+      "topicId": "t05",
+      "lineIndex": 10,
+      "durationSec": 0.89
     }
   }
 }

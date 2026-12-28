@@ -215,6 +215,23 @@ export function phonicsWordTarget(word, lessonId = "", keySuffix = "") {
   };
 }
 
+// 固定口语对话行的稳定音频 key：conversation.t01.01 ... conversation.t05.10
+// 与 tools/generate-conversation-audio.py 的 manifest 登记规则严格一致。
+// lineIndex 为 1-based，与教学数据 dialogue 顺序一一对应。
+export function conversationLineTarget(topicId, lineIndex, text) {
+  const tid = String(topicId || "").trim();
+  const n = Number(lineIndex);
+  if (!tid || !Number.isInteger(n) || n < 1) return null;
+  return {
+    key: `conversation.${tid}.${String(n).padStart(2, "0")}`,
+    ttsText: String(text || ""),
+    ariaLabel: `朗读第 ${n} 句`,
+    kind: "conversationLine",
+    topicId: tid,
+    lineIndex: n,
+  };
+}
+
 export function phonicsStepTarget(step, lessonId = "") {
   if (!step) return null;
   const letters = String(step.letters || "").trim();

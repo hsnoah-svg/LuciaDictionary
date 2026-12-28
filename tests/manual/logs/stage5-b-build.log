@@ -1,0 +1,34 @@
+
+> lucia-dictionary@3.1.0 build
+> node tools/generate-phrasebook.mjs && node tools/build-phrase-lexicon.mjs && node tools/build-site-metadata.mjs && astro build && node tools/build-service-worker.mjs && node tools/build-security-headers.mjs
+
+278
+phrase lexicon build: 96 entries, 3933 bytes
+site metadata generated for 5 pages
+[2m19:41:05[22m [34m[types][39m Generated [2m143ms[22m
+[2m19:41:05[22m [34m[build][39m output: [34m"static"[39m
+[2m19:41:05[22m [34m[build][39m mode: [34m"static"[39m
+[2m19:41:05[22m [34m[build][39m directory: [34mD:\work2 git hub\LuciaDictionary\dist\[39m
+[2m19:41:05[22m [34m[build][39m Collecting build info...
+[2m19:41:05[22m [34m[build][39m [32m✓ Completed in 210ms.[39m
+[2m19:41:07[22m [34m[build][39m Building static entrypoints...
+[2m19:41:08[22m [34m[vite][39m [32m✓ built in 641ms[39m
+[2m19:41:09[22m [34m[vite][39m [32m✓ built in 1.66s[39m
+[2m19:41:09[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m19:41:09[22m   [34m├─[39m [2m/404.html[22m [2m(+32ms)[22m 
+[2m19:41:09[22m   [34m├─[39m [2m/about/index.html[22m [2m(+8ms)[22m 
+[2m19:41:09[22m   [34m├─[39m [2m/guide/index.html[22m [2m(+9ms)[22m 
+[2m19:41:09[22m   [34m├─[39m [2m/privacy/index.html[22m [2m(+8ms)[22m 
+[2m19:41:09[22m   [34m├─[39m [2m/sources/index.html[22m [2m(+8ms)[22m 
+[2m19:41:09[22m   [34m├─[39m [2m/index.html[22m [2m(+9ms)[22m 
+[2m19:41:09[22m [32m✓ Completed in 102ms.
+[39m
+[2m19:41:10[22m [34m[build][39m [32m✓ Completed in 2.89s.[39m
+[2m19:41:10[22m [34m[build][39m 6 page(s) built in [1m4.87s[22m
+[2m19:41:10[22m [34m[build][39m [1mComplete![22m
+service worker build: 7d888984dc2a
+precache entries: 20
+deferred precache entries: 2
+security headers build: 11 inline script hash(es)

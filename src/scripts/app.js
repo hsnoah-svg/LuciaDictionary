@@ -29,6 +29,7 @@ import {
   getAudioPlaybackReport,
   loadAudioManifest,
   phonicsWordTarget,
+  playLearningTarget,
   playLearningTargets,
   stopLearningAudio,
 } from "./learning-audio.js";
@@ -756,6 +757,27 @@ function speakFixedWordOrTTS(text) {
   return speak(text);
 }
 
+// 固定口语 20 句统一播放路由：MP3 优先，缺失/失败安全降级 TTS，
+// 两者均失败时通过 onFailure 让控制器停止连续播放并给出明确提示。
+// 返回 "mp3" / "tts" / false，供连续播放决定是否启用按词数兜底计时器。
+function speakConversationLine(target, onEnd, onFailure, onRouteStatus) {
+  const hasEntry = Boolean(getAudioEntry(target?.key));
+  const result = playLearningTarget(target, {
+    speak,
+    onPlayEvent: publishAudioEvent,
+    onEnd,
+    onStatus: (status) => {
+      if (status === "tts-fallback") {
+        announce("正在使用本机语音朗读，请稍候。");
+        onRouteStatus?.("tts-fallback");
+      }
+    },
+    onError: () => onFailure?.(),
+  });
+  if (result === false) onFailure?.();
+  return result ? (hasEntry ? "mp3" : "tts") : false;
+}
+
 function init() {
   settingsController = createSettingsController({
     getDictionaryCount: () => dictService?.countLoadedWords() || 0,
@@ -782,7 +804,12 @@ function init() {
         },
       }),
   });
-  kidsFunController = createKidsFunController({ announce, speak });
+  kidsFunController = createKidsFunController({
+    announce,
+    speak,
+    speakLine: speakConversationLine,
+    stopLineAudio: stopLearningAudio,
+  });
   missionController = createMissionController({
     announce,
     getSentence: () => curSentence,

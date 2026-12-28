@@ -20,7 +20,22 @@ function check(name, cond, detail = '') {
 // 记录 utterance 创建与 cancel 调用，用于判断语音重叠/停止
 const TAP = () => {
   window.__spoken = [];
+  window.__audioCalls = [];
   window.__cancelCount = 0;
+  // 方案C 适配：固定口语已改为 MP3 优先，同时统计 HTMLAudioElement 调用，
+  // 使「正在播放/无重叠」的判定覆盖 MP3 与 TTS 两条路径（不伪造数据）。
+  const NativeAudio = window.Audio;
+  window.Audio = function (url) {
+    window.__audioCalls.push({ url, t: Date.now() });
+    const a = new NativeAudio(url);
+    a.play = () => {
+      setTimeout(() => { a.onloadeddata && a.onloadeddata(new Event('loadeddata')); }, 3);
+      setTimeout(() => { a.onplaying && a.onplaying(new Event('playing')); }, 4);
+      setTimeout(() => { a.onended && a.onended(new Event('ended')); }, 30);
+      return Promise.resolve();
+    };
+    return a;
+  };
   const Native = window.SpeechSynthesisUtterance;
   if (Native) {
     const W = function (text) {
@@ -140,28 +155,28 @@ const TAP = () => {
   await page.waitForTimeout(200);
   await page.locator('.kc-topic-card[data-topic="t01"]').click();
   await page.waitForTimeout(200);
-  await page.evaluate(() => { window.__spoken = []; window.__cancelCount = 0; });
+  await page.evaluate(() => { window.__spoken = []; window.__audioCalls = []; window.__cancelCount = 0; });
   await page.locator('#kc-play-line').click();
   await page.waitForTimeout(50);
   await page.locator('#kc-repeat-line').click();
   await page.waitForTimeout(50);
   await page.locator('#kc-repeat-line').click();
   await page.waitForTimeout(50);
-  const overlap = await page.evaluate(() => ({ spoken: window.__spoken.length, cancels: window.__cancelCount }));
+  const overlap = await page.evaluate(() => ({ spoken: window.__spoken.length + (window.__audioCalls || []).length, cancels: window.__cancelCount }));
   check('多次点击播放每次先取消旧语音(无重叠)', overlap.cancels >= 2 && overlap.spoken === 3, JSON.stringify(overlap));
 
   // ===== 5. 页面切换后的播放状态 =====
   await page.locator('#kc-mode-full').click();
   await page.waitForTimeout(150);
-  await page.evaluate(() => { window.__spoken = []; window.__cancelCount = 0; });
+  await page.evaluate(() => { window.__spoken = []; window.__audioCalls = []; window.__cancelCount = 0; });
   await page.locator('#kc-play-all').click();
   await page.waitForTimeout(900);
-  const beforeLeave = await page.evaluate(() => ({ spoken: window.__spoken.length, cancels: window.__cancelCount }));
+  const beforeLeave = await page.evaluate(() => ({ spoken: window.__spoken.length + (window.__audioCalls || []).length, cancels: window.__cancelCount }));
   check('切换前完整对话正在连续播放', beforeLeave.spoken >= 1, JSON.stringify(beforeLeave));
   // 切到词库页
   await page.locator('#nav-vocab').click();
   await page.waitForTimeout(1600);
-  const afterLeave = await page.evaluate(() => ({ spoken: window.__spoken.length, cancels: window.__cancelCount }));
+  const afterLeave = await page.evaluate(() => ({ spoken: window.__spoken.length + (window.__audioCalls || []).length, cancels: window.__cancelCount }));
   const stillPlaying = afterLeave.spoken > beforeLeave.spoken;
   check('页面切换后完整对话停止(不再新增朗读)', !stillPlaying, `离开前${beforeLeave.spoken}句 离开后${afterLeave.spoken}句`);
   check('页面切换触发了speechSynthesis.cancel', afterLeave.cancels > beforeLeave.cancels, `离开前cancel${beforeLeave.cancels} 离开后${afterLeave.cancels}`);

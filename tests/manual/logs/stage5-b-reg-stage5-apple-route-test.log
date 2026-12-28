@@ -1,0 +1,57 @@
+
+--- [1] manifest 登记与资源路径（Chrome 模拟） ---
+  [PASS] audio-manifest.json 请求 200
+  [PASS] manifest 登记 phonics.p01.letterName | phonics/p01/letter-name-a.mp3
+  [PASS] manifest 登记 phonics.p01.letterSound | phonics/p01/letter-sound-ae.mp3
+  [PASS] manifest 登记 phonics.p01.at | phonics/p01/at.mp3
+  [PASS] manifest 登记 phonics.p01.cat | phonics/p01/cat.mp3
+  [PASS] manifest 登记 phonics.p01.apple | phonics/p01/apple.mp3
+  [PASS] manifest 仍保留 ant/cat/map 既有条目
+  [PASS] apple 条目指向 apple.mp3
+  [PASS] apple.mp3 资源路径有效（HTTP 200） | HTTP 200 / 4640B / audio/mpeg
+
+--- [2] Aa 自然拼读页五项音频映射（Chrome 模拟） ---
+  [PASS] 拼读页存在目标 phonics.p01.letterName
+  [PASS] 拼读页存在目标 phonics.p01.letterSound
+  [PASS] 拼读页存在目标 phonics.p01.at
+  [PASS] 拼读页存在目标 phonics.p01.cat
+  [PASS] 拼读页存在目标 phonics.p01.apple
+  [PASS] APPLE 例词卡片存在
+  [PASS] APPLE 卡片朗读按钮绑定 phonics.p01.apple | phonics.p01.apple
+
+--- [3] MP3 优先策略（Chrome 模拟） ---
+  [PASS] 字母名称 A 走 MP3 而非 TTS | calls=letter-name-a.mp3 spoken=
+  [PASS] 字母名称 A 事件链含 play-called / play-promise-resolved / playing | created → play-called → play-promise-resolved → resource-loaded → playing
+  [PASS] 短元音 /æ/ 走 MP3 而非 TTS | calls=letter-sound-ae.mp3 spoken=
+  [PASS] 短元音 /æ/ 事件链含 play-called / play-promise-resolved / playing | created → play-called → play-promise-resolved → resource-loaded → playing
+  [PASS] at 走 MP3 而非 TTS | calls=at.mp3 spoken=
+  [PASS] at 事件链含 play-called / play-promise-resolved / playing | created → play-called → play-promise-resolved → resource-loaded → playing
+  [PASS] cat 走 MP3 而非 TTS | calls=cat.mp3 spoken=
+  [PASS] cat 事件链含 play-called / play-promise-resolved / playing | created → play-called → play-promise-resolved → resource-loaded → playing
+  [PASS] apple 走 MP3 而非 TTS | calls=apple.mp3 spoken=
+  [PASS] apple 事件链含 play-called / play-promise-resolved / playing | created → play-called → play-promise-resolved → resource-loaded → playing
+
+--- [4] apple MP3 失败降级（Chrome 模拟） ---
+  [PASS] apple MP3 加载失败触发 error 事件 | created → play-called → play-promise-resolved → error → tts-fallback
+  [PASS] apple MP3 加载失败触发 tts-fallback | created → play-called → play-promise-resolved → error → tts-fallback
+  [PASS] apple 降级朗读完整单词 apple（不是 IPA / 字母名） | apple
+
+--- [5] Android TTS 不支持提示（Chrome 模拟） ---
+  [PASS] Android 不支持 TTS 时显示明确提示（不伪装成功） | 当前浏览器不支持朗读。
+  [PASS] Android 不支持 TTS 时未误报播放成功
+
+--- [6] 切页与重复点击无旧音频残留（Chrome 模拟） ---
+  [PASS] 重复点击 apple 不产生叠加播放 | calls=2 pause=1
+  [PASS] 切页后调用 stopLearningAudio（无后台音频残留） | pause=2
+
+--- [7] 儿童词汇页 apple 统一路由 & iOS 原有 TTS（Chrome 模拟） ---
+  [PASS] 儿童词汇页存在 apple 词条卡片
+  [PASS] 词汇页 apple 发音按钮也走同一 MP3（不遗漏 TTS 分支） | calls=apple.mp3
+  [PASS] 存在未覆盖 MP3 的普通词条用于 TTS 回归 | red
+  [PASS] red 仍走原有浏览器 TTS（iOS 路径未退化） | spoken=red calls=0
+  [PASS] 动态例句朗读仍走 TTS（未被错误映射到固定 MP3）
+
+--- [8] 运行时错误 ---
+  [PASS] 无页面 JS 错误
+
+=== 批次A 专项结果: 39 PASS / 0 FAIL ===

@@ -166,7 +166,24 @@ function check(name, ok, detail = "") {
   await p2.locator("#kc-play-line").click();
   await p2.waitForTimeout(150);
   const noTts = await p2.locator("#kc-speak-status-line").innerText();
-  check("TTS API 不存在时显示友好提示", noTts.includes("这台设备暂时不能朗读英文") || noTts.includes("不支持朗读"), noTts);
+  const noTtsAlerts = await p2.evaluate(() => window.__alerts || []);
+  const noTtsAudio = await p2.evaluate(() => window.__audioUrls || []);
+  // 方案C：固定口语 20 句已改为 MP3 优先，Android 无 TTS 时不应再弹「不支持朗读」。
+  check(
+    "Android 无 TTS 时固定 MP3 仍可播放且不弹「不支持朗读」",
+    noTtsAudio.some((u) => u.includes("t01-01.mp3")) &&
+      !noTtsAlerts.some((m) => m.includes("不支持朗读")) &&
+      !noTts.includes("不支持朗读"),
+    `audio=${noTtsAudio.length} alerts=${JSON.stringify(noTtsAlerts)} status=${noTts}`,
+  );
+  // MP3 也失败时仍须给出明确提示，不静默、不伪装成功。
+  await p2.evaluate(() => { window.__audioFail = true; window.__alerts = []; });
+  await p2.locator("#kc-repeat-line").click();
+  await p2.waitForTimeout(200);
+  const failAlerts = await p2.evaluate(() => window.__alerts || []);
+  check("MP3 与 TTS 均不可用时给出明确降级提示",
+    failAlerts.some((m) => m.includes("当前浏览器不支持朗读")),
+    JSON.stringify(failAlerts));
   await p2.close();
 
   // ===== BUG-03 测验答案判定与保存解耦 =====

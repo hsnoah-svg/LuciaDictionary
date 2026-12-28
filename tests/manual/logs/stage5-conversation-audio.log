@@ -1,0 +1,51 @@
+
+--- [1] 20 句资源与 manifest（Chrome 模拟） ---
+  [PASS] audio-manifest.json 请求 200
+  [PASS] manifest 登记 20 个口语句条目 | 20
+  [PASS] 20 句原文 / key / 文件名一一对应（逐字一致）
+  [PASS] 20 个 MP3 全部 HTTP 200 且非空 | 20/20
+  [PASS] 文件名唯一无重复
+
+--- [2] 单句与重复播放（Chrome 模拟） ---
+  [PASS] 第 1 句走 MP3 t01-01.mp3 | t01-01.mp3
+  [PASS] 再听一次仍走同一 MP3 | t01-01.mp3
+
+--- [3] 上下句快速切换（Chrome 模拟） ---
+  [PASS] 下一句先停止仍在播放的旧音频 | pause=1
+  [PASS] 下一句播放 t01-02.mp3 | t01-02.mp3
+  [PASS] 上一句先停止仍在播放的旧音频 | pause=1
+  [PASS] 返回后播放 t01-01.mp3 | t01-01.mp3
+
+--- [4] 收藏、进度与 iOS 原有 TTS（Chrome 模拟） ---
+  [PASS] 收藏功能未被破坏
+  [PASS] 已学标记（学习进度保存）未被破坏
+  [PASS] 重点句等动态/未覆盖内容仍走 TTS | calls=0 spoken=What's your name?
+
+--- [5] 完整对话连续播放（Chrome 模拟） ---
+  [PASS] 连续播放严格按原句顺序 10 句 | 实际 10 句: t01-01.mp3 → t01-02.mp3 → t01-03.mp3 → t01-04.mp3 → t01-05.mp3 → t01-06.mp3 → t01-07.mp3 → t01-08.mp3 → t01-09.mp3 → t01-10.mp3
+  [PASS] 连续播放无跳句、无重复句
+  [PASS] 连续播放无两句音频重叠 | overlaps=0
+  [PASS] 连续播放结束后按钮状态复位 | playing=false text=▶️ 播放完整对话
+
+--- [6] 主动停止（Chrome 模拟） ---
+  [PASS] 点击停止后不再有新音频播放 | before=1 after=1
+  [PASS] 点击停止后按钮复位
+  [PASS] 点击停止后有 pause 调用（旧音频被清理） | pause=1
+
+--- [7] 切换页面后停止播放（Chrome 模拟） ---
+  [PASS] 切页后无后台音频继续播放 | before=1 after=1
+  [PASS] 切页后调用停止（pause 证据） | pause=1
+
+--- [8] MP3 失败降级 / Android TTS 不支持（Chrome 模拟） ---
+  [PASS] MP3 失败触发 error + tts-fallback | created → play-called → play-promise-resolved → error → tts-fallback
+  [PASS] 降级朗读的是完整原句（不改写） | Hi! I'm Lily. What's your name?
+  [PASS] 单句失败后仍保留明确的 MP3→TTS 降级痕迹（不伪装 MP3 成功） | 本机语音朗读完成（MP3 暂不可用）
+  [PASS] Android 不支持 TTS 时显示明确提示（不伪装成功） | 当前浏览器不支持朗读。
+  [PASS] Android 不支持 TTS 时连续播放已停止且按钮复位
+  [PASS] Android 不支持 TTS 时未继续朗读后续句子 | calls=1
+
+--- [9] 运行时错误 ---
+  [PASS] 无页面 JS 错误
+
+=== 批次B 口语专项结果: 30 PASS / 0 FAIL ===
+注意：以上均为 Chrome 模拟 + 微信 UA 模拟 + Audio/TTS 桩，不证明真机扬声器出声。
