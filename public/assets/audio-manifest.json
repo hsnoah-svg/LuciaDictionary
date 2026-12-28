@@ -7,7 +7,8 @@
     "engine": "Windows SAPI Microsoft Zira Desktop (en-US), offline",
     "encoder": "ffmpeg libmp3lame (dev tool only)",
     "licenseNote": "本机离线合成，无付费 API、无调用费用、无音频输出限制；引擎不随项目分发。",
-    "reviewStatus": "待人工听审（尤其 /æ/ 与 /eɪ/ 区分）"
+    "reviewStatus": "待人工听审（尤其 /æ/ 与 /eɪ/ 区分）",
+    "appleNote": "apple 由 Windows SAPI Zira 直接朗读完整单词 'apple' 合成；非音素拼接、非 /æ/ 片段、非字母名称 A。"
   },
   "entries": {
     "phonics.p01.letterName": {
@@ -51,6 +52,13 @@
       "ipa": "/mæp/",
       "kind": "word",
       "durationSec": 0.43
+    },
+    "phonics.p01.apple": {
+      "file": "phonics/p01/apple.mp3",
+      "label": "单词 apple",
+      "ipa": "/ˈæpəl/",
+      "kind": "word",
+      "durationSec": 0.49
     }
   }
 }

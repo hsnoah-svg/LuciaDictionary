@@ -1,0 +1,40 @@
+
+> lucia-dictionary@3.1.0 test:unit
+> vitest run --config vitest.config.js
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/work2 git hub/LuciaDictionary[39m
+
+ [32m✓[39m src/scripts/translation.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-vocab.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/scripts/network.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m src/scripts/audio-observability.test.js [2m([22m[2m10 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m src/scripts/phrasebook-data.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+ [32m✓[39m src/scripts/quiz-feedback-sync.test.js [2m([22m[2m10 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m src/scripts/wordbook.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/scripts/dictionary.test.js [2m([22m[2m27 tests[22m[2m)[22m[33m 374[2mms[22m[39m
+ [32m✓[39m src/scripts/learning-audio.test.js [2m([22m[2m11 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/scripts/speech.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/scripts/speech-compat.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/scripts/quiz-decoupling.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/scripts/quiz.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/scripts/main-flow.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-game.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/scripts/mission.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-phonics.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/scripts/ocr.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/scripts/site-config.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/scripts/kids-conversation.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/storage.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/scripts/app-state.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/scripts/ui.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/scripts/offline.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/scripts/meaningCleaner.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/scripts/streak.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/scripts/phonetic.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m      Tests [22m [1m[32m214 passed[39m[22m[90m (214)[39m
+[2m   Start at [22m 19:30:10
+[2m   Duration [22m 2.88s[2m (transform 1.96s, setup 0ms, import 3.99s, tests 1.42s, environment 9ms)[22m
+

@@ -25,8 +25,10 @@ import {
   toggleSentenceSpeech,
 } from "./speech.js";
 import {
+  getAudioEntry,
   getAudioPlaybackReport,
   loadAudioManifest,
+  phonicsWordTarget,
   playLearningTargets,
   stopLearningAudio,
 } from "./learning-audio.js";
@@ -731,6 +733,29 @@ function setupAudioDiagnostics() {
   renderAudioDiagnostics();
 }
 
+// 固定单词发音统一路由（方案 C）：仅当 manifest 已登记该固定内容时优先 MP3，
+// 其余词条与动态例句继续沿用原有浏览器 TTS，不改变既有行为。
+// 例：儿童词汇页 apple 与 Aa 例词卡片共用 phonics.p01.apple 同一个 MP3 入口。
+function speakFixedWordOrTTS(text) {
+  const value = String(text || "").trim();
+  if (/^[A-Za-z][A-Za-z'-]*$/.test(value)) {
+    const target = phonicsWordTarget(value, "p01", value.toLowerCase());
+    const entry = getAudioEntry(target?.key);
+    if (entry) {
+      return playLearningTargets(target, {
+        speak,
+        onPlayEvent: publishAudioEvent,
+        onStatus: (status) => {
+          if (status === "tts-fallback") announce("正在使用本机语音朗读，请稍候。");
+        },
+        // MP3 与 TTS 均失败时给出明确降级提示，不伪装成播放成功。
+        onError: () => announce("音频暂时无法播放，请稍后再试或换用系统浏览器。"),
+      });
+    }
+  }
+  return speak(text);
+}
+
 function init() {
   settingsController = createSettingsController({
     getDictionaryCount: () => dictService?.countLoadedWords() || 0,
@@ -742,7 +767,7 @@ function init() {
     speak,
     speakWordN,
   });
-  kidsVocabController = createKidsVocabController({ announce, speak });
+  kidsVocabController = createKidsVocabController({ announce, speak: speakFixedWordOrTTS });
   kidsPhonicsController = createKidsPhonicsController({
     announce,
     speak,
