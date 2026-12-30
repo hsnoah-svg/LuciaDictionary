@@ -5,7 +5,7 @@ test("creates local word cards and completes the review loop", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByLabel("输入中文或英文课堂句子")
+    .getByLabel("输入英文句子")
     .fill("Read write draw and solve.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
 
@@ -14,7 +14,7 @@ test("creates local word cards and completes the review loop", async ({
   await expect(cards.first().locator(".word-level")).toBeVisible();
 
   for (const star of await cards.locator(".btn-star").all()) await star.click();
-  await page.getByRole("tab", { name: "生词本" }).click();
+  await page.getByRole("tab", { name: "单词本" }).click();
   await expect(page.locator("#wb-list .word-card")).toHaveCount(5);
   await expect(page.locator("#wb-stats")).toContainText("今日复习");
 
@@ -23,10 +23,10 @@ test("creates local word cards and completes the review loop", async ({
     /学习中|新词/,
   );
 
-  await page.getByRole("tab", { name: "测验" }).click();
+  await page.getByRole("tab", { name: "闯关" }).click();
   await expect(page.locator(".quiz-opt")).toHaveCount(4);
 
-  await page.getByRole("tab", { name: "生词本" }).click();
+  await page.getByRole("tab", { name: "单词本" }).click();
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "清空" }).click();
   await expect(page.locator("#review-all-btn span")).toHaveText("朗读");
@@ -47,7 +47,7 @@ test("turns a classroom sentence into a contextual learning mission", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByLabel("输入中文或英文课堂句子")
+    .getByLabel("输入英文句子")
     .fill("Plants need sunlight and water to grow.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
 
@@ -90,7 +90,7 @@ test("turns a classroom sentence into a contextual learning mission", async ({
   await expect(mission).toContainText("和孩子再练一句");
   await expect(mission).toContainText("答对 5 / 5 个词");
 
-  await page.getByRole("tab", { name: "生词本" }).click();
+  await page.getByRole("tab", { name: "单词本" }).click();
   await expect(page.locator("#wb-list .word-card")).toHaveCount(5);
   await expect(page.locator("#wb-list .word-source").first()).toContainText(
     "来自 1 个课堂句子",
@@ -114,7 +114,7 @@ test("exposes accessible navigation and announces dynamic results", async ({
     "从相册选择图片识别英文",
   );
 
-  await page.getByLabel("输入中文或英文课堂句子").fill("Circle the answer.");
+  await page.getByLabel("输入英文句子").fill("Circle the answer.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
   await expect(page.locator("#app-status")).toContainText("已生成 3 张单词卡");
 
@@ -156,7 +156,7 @@ test("handles OCR through the same-origin endpoint", async ({ page }) => {
   );
   await page.goto("/");
   await page.locator("#image-input").setInputFiles("public/favicon.png");
-  await expect(page.getByLabel("输入中文或英文课堂句子")).toHaveValue(
+  await expect(page.getByLabel("输入英文句子")).toHaveValue(
     "Read the passage.",
   );
   await expect(page.locator("#word-list .word-card")).toHaveCount(3);
@@ -204,8 +204,8 @@ test("starts and analyzes a local sentence while offline", async ({
   try {
     await page.reload();
 
-    await expect(page.getByLabel("输入中文或英文课堂句子")).toBeVisible();
-    await page.getByLabel("输入中文或英文课堂句子").fill("Read the book.");
+    await expect(page.getByLabel("输入英文句子")).toBeVisible();
+    await page.getByLabel("输入英文句子").fill("Read the book.");
     await page.getByRole("button", { name: "生成单词卡" }).click();
     await expect(page.locator("#word-list .word-card")).toHaveCount(3);
   } finally {
@@ -272,7 +272,7 @@ test("never sends a classroom sentence straight to a third party", async ({
 
   await page.goto("/");
   external.length = 0;
-  await page.getByLabel("输入中文或英文课堂句子").fill("请把答案圈出来");
+  await page.getByLabel("输入英文句子").fill("请把答案圈出来");
   await page.getByRole("button", { name: "生成单词卡" }).click();
   await expect(page.locator("#sentence-source")).toBeVisible();
 
@@ -284,7 +284,7 @@ test("labels a template substitution instead of silently rewriting the input", a
   page,
 }) => {
   await page.goto("/");
-  await page.getByLabel("输入中文或英文课堂句子").fill("交上你的家庭作业");
+  await page.getByLabel("输入英文句子").fill("交上你的家庭作业");
   await page.getByRole("button", { name: "生成单词卡" }).click();
 
   await expect(page.locator("#sentence-text")).toHaveText(
@@ -298,7 +298,7 @@ test("refuses to replace a long sentence with a partial template match", async (
 }) => {
   await page.goto("/");
   await page
-    .getByLabel("输入中文或英文课堂句子")
+    .getByLabel("输入英文句子")
     .fill("请交上你的家庭作业，然后安静地回到座位上等待");
   await page.getByRole("button", { name: "生成单词卡" }).click();
 
@@ -314,7 +314,7 @@ test("keeps a classroom phrase as one card instead of splitting it", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByLabel("输入中文或英文课堂句子")
+    .getByLabel("输入英文句子")
     .fill("Please show your work.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
 
@@ -328,7 +328,7 @@ test("keeps a classroom phrase as one card instead of splitting it", async ({
 
 test("offline-only mode stops offering network lookups", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("输入中文或英文课堂句子").fill("The zyxwv machine.");
+  await page.getByLabel("输入英文句子").fill("The zyxwv machine.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
   const card = page.locator('#word-list .word-card[data-word="zyxwv"]');
   const lookup = card.getByRole("button", { name: "联网查词" });
@@ -349,13 +349,13 @@ test("offline-only mode stops offering network lookups", async ({ page }) => {
 
 test("marking a review answer updates the card in place", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("输入中文或英文课堂句子").fill("Read and draw.");
+  await page.getByLabel("输入英文句子").fill("Read and draw.");
   await page.getByRole("button", { name: "生成单词卡" }).click();
   for (const star of await page.locator("#word-list .btn-star").all()) {
     await star.click();
   }
 
-  await page.getByRole("tab", { name: "生词本" }).click();
+  await page.getByRole("tab", { name: "单词本" }).click();
   const card = page.locator("#wb-list .word-card").first();
   await card.locator(".review-btn.know").click();
 
@@ -387,7 +387,7 @@ test("the tab bar is one tab stop with arrow-key navigation", async ({
   await home.focus();
   await page.keyboard.press("ArrowRight");
 
-  await expect(page.getByRole("tab", { name: "生词本" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "单词本" })).toBeFocused();
   await expect(page.locator("#pg-wordbook")).toBeVisible();
   await expect(home).toHaveAttribute("tabindex", "-1");
 });
@@ -414,9 +414,9 @@ for (const useFallback of [false, true]) {
       page.locator("#word-list .btn-star").click(),
       other.locator("#word-list .btn-star").click(),
     ]);
-    await page.getByRole("tab", { name: "生词本" }).click();
+    await page.getByRole("tab", { name: "单词本" }).click();
     await expect(page.locator("#wb-list .word-card")).toHaveCount(2);
-    await other.getByRole("tab", { name: "生词本" }).click();
+    await other.getByRole("tab", { name: "单词本" }).click();
     await Promise.all(
       [page, other].map((tab) =>
         tab.locator('#wb-list [data-word="apple"] .review-btn.know').click(),
@@ -453,7 +453,7 @@ test("accepts only one answer to a quiz question", async ({ page }) => {
     );
   });
   await page.goto("/");
-  await page.getByRole("tab", { name: "测验" }).click();
+  await page.getByRole("tab", { name: "闯关" }).click();
   const meaning = await page.locator(".quiz-q strong").textContent();
   const answer = await page.evaluate(
     (m) =>

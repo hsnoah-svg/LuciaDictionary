@@ -33,7 +33,34 @@ export const SPEECH_MESSAGES = {
   [SPEECH_STATUS.ENGINE_ERROR]: "这台设备暂时不能朗读英文。可以让家长帮忙读，或换用系统自带浏览器再试。",
 };
 
-const SPEECH_WATCHDOG_MS = 2500;
+// 语音「启动」等待窗口：speak() 调用后若在这段时间内没有收到 onstart，判定为静默失败
+// （例如 Android 微信保留了 speechSynthesis 对象但不会真正出声）。
+const SPEECH_START_TIMEOUT_MS = 2500;
+// 语音启动后，按文本长度和语速估算最长朗读时长，避免长句被固定时长看门狗提前取消。
+const SPEECH_MS_PER_WORD = 380;
+const SPEECH_MS_PER_PAUSE = 180;
+const SPEECH_DURATION_FACTOR = 1.7;
+const SPEECH_DURATION_BUFFER_MS = 1500;
+const SPEECH_MIN_DURATION_MS = 3000;
+const SPEECH_MAX_DURATION_MS = 60000;
+
+export function estimateSpeechDurationMs(text, rate = 1) {
+  const source = String(text ?? "").trim();
+  const words =
+    source.match(/[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)?/g)?.length || 0;
+  const pauses = source.match(/[,.;:!?，。；：！？]/g)?.length || 0;
+  const safeRate =
+    Number.isFinite(rate) && rate >= 0.5 && rate <= 2 ? rate : 1;
+  const spokenMs = (words * SPEECH_MS_PER_WORD + pauses * SPEECH_MS_PER_PAUSE) / safeRate;
+  const estimated = Math.round(
+    spokenMs * SPEECH_DURATION_FACTOR + SPEECH_DURATION_BUFFER_MS,
+  );
+  return Math.min(
+    SPEECH_MAX_DURATION_MS,
+    Math.max(SPEECH_MIN_DURATION_MS, estimated),
+  );
+}
+
 const speechStatusListeners = new Set();
 let speechStatus = {
   status: SPEECH_STATUS.IDLE,
@@ -43,6 +70,7 @@ let speechStatus = {
 };
 let voicesChangedBound = false;
 let speakWatchdog = null;
+let speakGeneration = 0;
 
 export function getSpeechStatus() {
   return { ...speechStatus };
@@ -78,6 +106,7 @@ export function safeGetVoices() {
 }
 
 export function stopSpeech() {
+  speakGeneration += 1;
   if (speakWatchdog) {
     clearTimeout(speakWatchdog);
     speakWatchdog = null;
@@ -220,40 +249,68 @@ export function speak(text, onEnd, options = {}) {
   try {
     speechSynthesis.cancel();
   } catch {}
+  // 代际标记：新的 speak()/stopSpeech() 之后，旧语音的异步回调不能再改写播放状态。
+  const generation = ++speakGeneration;
+  const isCurrent = () => generation === speakGeneration;
   let settled = false;
-  const finish = (status, reason) => {
-    if (settled) return;
-    settled = true;
+  let started = false;
+  const startWatchdog = options.watchdog !== false;
+  const clearWatchdog = () => {
     if (speakWatchdog) {
       clearTimeout(speakWatchdog);
       speakWatchdog = null;
     }
+  };
+  const finish = (status, reason) => {
+    if (settled || !isCurrent()) return;
+    settled = true;
+    clearWatchdog();
     if (status === SPEECH_STATUS.ENGINE_ERROR) notifyFailure(status, reason);
     else if (status === SPEECH_STATUS.IDLE) setSpeechStatus(status, reason);
   };
+  const armWatchdog = (delay, reason) => {
+    clearWatchdog();
+    speakWatchdog = setTimeout(() => {
+      speakWatchdog = null;
+      finish(SPEECH_STATUS.ENGINE_ERROR, reason);
+      try {
+        speechSynthesis.cancel();
+      } catch {}
+    }, delay);
+  };
+  // onstart 表示引擎真正开始朗读：此时才切换到按文本长度估算的「结束」看门狗，
+  // 长句不会再被固定的 2.5 秒窗口提前取消。
+  utterance.onstart = () => {
+    if (settled || !isCurrent()) return;
+    started = true;
+    setSpeechStatus(SPEECH_STATUS.PLAYING, "onstart");
+    if (startWatchdog) {
+      armWatchdog(
+        estimateSpeechDurationMs(text, utterance.rate),
+        "no-onend-watchdog",
+      );
+    }
+  };
   utterance.onend = () => {
+    if (!isCurrent()) return;
     finish(SPEECH_STATUS.IDLE, "onend");
     onEnd?.();
   };
   utterance.onerror = (event) => {
+    if (!isCurrent()) return;
     const reason = event?.error || "utterance-onerror";
     finish(SPEECH_STATUS.ENGINE_ERROR, reason);
     onEnd?.();
   };
-  const startWatchdog = options.watchdog !== false;
   try {
     speechSynthesis.speak(utterance);
   } catch (error) {
     finish(SPEECH_STATUS.ENGINE_ERROR, "speak-throw");
     return false;
   }
-  if (startWatchdog) {
-    speakWatchdog = setTimeout(() => {
-      finish(SPEECH_STATUS.ENGINE_ERROR, "no-onend-watchdog");
-      try {
-        speechSynthesis.cancel();
-      } catch {}
-    }, SPEECH_WATCHDOG_MS);
+  // 若 speak() 内同步触发了 onstart，则已切换到朗读时长看门狗，不再重复计时。
+  if (startWatchdog && !started) {
+    armWatchdog(SPEECH_START_TIMEOUT_MS, "no-start-watchdog");
   }
   return true;
 }

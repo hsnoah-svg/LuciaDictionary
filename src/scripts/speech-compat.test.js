@@ -94,7 +94,7 @@ describe("BUG-02 TTS 兼容性与状态区分", () => {
     expect(onError).toHaveBeenCalledTimes(1);
   });
 
-  it("onend 未触发时看门狗识别静默失败（Android 微信场景）", () => {
+  it("onstart 未触发时启动看门狗识别静默失败（Android 微信场景）", () => {
     vi.useFakeTimers();
     const { synth, last } = install({
       getVoices: () => [],
@@ -103,7 +103,7 @@ describe("BUG-02 TTS 兼容性与状态区分", () => {
     expect(speak("cat", undefined, { onError })).toBe(true);
     vi.advanceTimersByTime(2600);
     expect(getSpeechStatus().status).toBe(SPEECH_STATUS.ENGINE_ERROR);
-    expect(getSpeechStatus().reason).toBe("no-onend-watchdog");
+    expect(getSpeechStatus().reason).toBe("no-start-watchdog");
     expect(synth.cancel).toHaveBeenCalled();
     expect(onError).toHaveBeenCalledTimes(1);
     expect(last().onerror).toBeTypeOf("function");
