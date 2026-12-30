@@ -62,6 +62,9 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
   };
   let data = null;
   let activeLesson = null;
+  // idle | loading | ready | partial | error
+  let loadState = "idle";
+  let loadPromise = null;
   // 当前课的答题状态：{ [questionKey]: {answered, correct, choice} }
   let answers = {};
 
@@ -119,6 +122,75 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
       card.addEventListener("click", () => openLesson(item.id));
       list.appendChild(card);
     }
+    // 只拿到部分课程（例如仍命中了旧缓存）时，不静默留在半截列表：给出重试入口。
+    if (loadState === "partial") {
+      const notice = el("div", "ph-load-notice");
+      notice.appendChild(el("span", "", "还有课程没有加载出来。"));
+      const retry = el("button", "ph-retry", "重新加载课程");
+      retry.type = "button";
+      retry.addEventListener("click", () => requestData(true));
+      notice.appendChild(retry);
+      list.appendChild(notice);
+    }
+  }
+
+  // 数据未就绪时的占位：加载中或加载失败（带重试按钮），避免出现整页空白。
+  function renderLoadPlaceholder() {
+    const home = document.getElementById("ph-home");
+    const detail = document.getElementById("ph-detail");
+    if (home) home.hidden = false;
+    if (detail) detail.hidden = true;
+    const progress = document.getElementById("ph-progress");
+    if (progress) {
+      progress.replaceChildren(
+        el("div", "ph-progress-title", "🌟 我的学习进度"),
+        el(
+          "div",
+          "ph-progress-text",
+          loadState === "error" ? "课程暂时没有加载出来" : "正在准备课程…",
+        ),
+      );
+    }
+    const list = document.getElementById("ph-course-list");
+    if (!list) return;
+    list.replaceChildren();
+    const box = el("div", "ph-load-state");
+    if (loadState === "error") {
+      box.appendChild(
+        el("div", "ph-load-text", "课程加载失败，请检查网络后再试一次。"),
+      );
+      const retry = el("button", "ph-retry", "重新加载课程");
+      retry.type = "button";
+      retry.addEventListener("click", () => requestData(true));
+      box.appendChild(retry);
+    } else {
+      box.appendChild(el("div", "ph-load-text", "课程加载中…"));
+    }
+    list.appendChild(box);
+  }
+
+  function requestData(reload = false) {
+    if (loadPromise) return loadPromise;
+    loadState = "loading";
+    if (!document.getElementById("pg-phonics")?.hidden) render();
+    loadPromise = loadKidsPhonics({ reload })
+      .then((d) => {
+        if (d && Array.isArray(d.lessons) && d.lessons.length) {
+          data = d;
+          loadState =
+            d.lessons.length === BATCH_LESSON_IDS.length ? "ready" : "partial";
+        } else {
+          loadState = "error";
+        }
+      })
+      .catch(() => {
+        loadState = "error";
+      })
+      .then(() => {
+        loadPromise = null;
+        if (!document.getElementById("pg-phonics")?.hidden) render();
+      });
+    return loadPromise;
   }
 
   function showHome() {
@@ -131,7 +203,7 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
   }
 
   function openLesson(id) {
-    const lesson = data.lessons.find((l) => l.id === id);
+    const lesson = data?.lessons?.find((l) => l.id === id);
     if (!lesson) return;
     stopSpeech?.();
     activeLesson = lesson;
@@ -589,14 +661,19 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
 
   function setup() {
     document.getElementById("ph-back")?.addEventListener("click", showHome);
-    loadKidsPhonics().then((d) => {
-      data = d;
-      if (!document.getElementById("pg-phonics")?.hidden) render();
-    });
+    // 初始化即开始加载；数据未就绪时进入拼读页会先显示「加载中」，就绪后再刷新列表。
+    requestData();
   }
 
   function render() {
-    if (!data) return;
+    if (loadState === "idle") {
+      requestData();
+      return;
+    }
+    if (loadState === "loading" || loadState === "error" || !data) {
+      renderLoadPlaceholder();
+      return;
+    }
     if (activeLesson) {
       // 停留在课程详情时保持现状
       return;

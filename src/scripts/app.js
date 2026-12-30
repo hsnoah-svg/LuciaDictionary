@@ -723,7 +723,25 @@ function publishAudioEvent(event) {
   renderAudioDiagnostics();
 }
 
+// 音频诊断面板属于开发测试界面：默认不注入到儿童学习页面，底层事件记录
+// （window.__wbAudioLog / console.info）保持不变。仅当显式进入开发诊断模式时展示：
+// 地址加 ?audioDiag=1（或 ?dev=audio），或本机 localStorage 写入 lucia-dev-audio-diag=1。
+const DEV_AUDIO_DIAG_KEY = "lucia-dev-audio-diag";
+
+function isAudioDiagnosticsEnabled() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("audioDiag") === "1" || params.get("dev") === "audio") {
+      return true;
+    }
+    return window.localStorage.getItem(DEV_AUDIO_DIAG_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function setupAudioDiagnostics() {
+  if (!isAudioDiagnosticsEnabled()) return;
   const host = document.getElementById("pg-phonics");
   if (!host || document.getElementById("audio-diagnostics")) return;
   const panel = document.createElement("div");

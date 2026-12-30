@@ -100,7 +100,9 @@ function check(name, ok, detail = "") {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(BASE, { waitUntil: "networkidle" });
+  // 音频诊断面板默认不展示，仅在开发诊断模式下出现：本脚本显式带 ?audioDiag=1 打开。
+  const diagUrl = BASE + (BASE.includes("?") ? "&" : "?") + "audioDiag=1";
+  await page.goto(diagUrl, { waitUntil: "networkidle" });
   await page.waitForTimeout(300);
 
   const log = () => page.evaluate(() => (window.__wbAudioLog || []).slice());

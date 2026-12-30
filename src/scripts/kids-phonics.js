@@ -14,7 +14,17 @@ import {
 } from "./storage.js";
 
 export const KIDS_PHONICS_ASSET = "assets/phonics-curriculum.json";
+// 课程资源内容版本号：课程 JSON 变更时同步递增。
+// 旧版资源地址（无查询参数）会被 /assets/* 的缓存策略命中，iPhone 微信在部署后
+// 仍可能拿到上一版 3 课 JSON，导致六课列表整体校验失败而空白。
+export const KIDS_PHONICS_ASSET_VERSION = "20261230-p06";
 export const KIDS_PHONICS_PROGRESS_KEY = "kids-phonics-progress";
+
+// 带版本参数的课程 JSON 地址；cacheBuster 非空时追加唯一参数用于强制穿透缓存。
+export function phonicsAssetUrl(cacheBuster = "") {
+  const base = `${KIDS_PHONICS_ASSET}?v=${KIDS_PHONICS_ASSET_VERSION}`;
+  return cacheBuster ? `${base}&_=${cacheBuster}` : base;
+}
 
 // 已开发 p01–p06 六课；p07–p24 在 JSON 里是 outline，不在本批范围。
 export const BATCH_LESSON_IDS = ["p01", "p02", "p03", "p04", "p05", "p06"];
@@ -145,16 +155,37 @@ export function normalizePhonics(data) {
 let phonicsPromise = null;
 let phonicsCache = null;
 
-export function loadKidsPhonics() {
-  if (phonicsCache) return Promise.resolve(phonicsCache);
+function isCompletePhonics(normalized) {
+  return normalized.lessons.length === BATCH_LESSON_IDS.length;
+}
+
+// 加载已开发课程：第一次用带版本号的地址；若拿到的是旧缓存/残缺数据或加载失败，
+// 再用带唯一参数的地址 + no-store 强制回源重试一次，避免静默失败。
+export function loadKidsPhonics({ reload = false } = {}) {
+  if (phonicsCache && !reload) return Promise.resolve(phonicsCache);
   if (!phonicsPromise) {
-    phonicsPromise = loadJsonAsset(KIDS_PHONICS_ASSET, null).then((data) => {
-      const normalized = normalizePhonics(data);
-      if (normalized.lessons.length === BATCH_LESSON_IDS.length)
-        phonicsCache = normalized;
-      else phonicsPromise = null;
-      return phonicsCache;
-    });
+    phonicsPromise = (async () => {
+      let partial = null;
+      for (const attempt of [
+        { url: phonicsAssetUrl(), options: {} },
+        {
+          url: phonicsAssetUrl(Date.now()),
+          options: { init: { cache: "no-store" }, policy: { retries: 0 } },
+        },
+      ]) {
+        const data = await loadJsonAsset(attempt.url, null, attempt.options);
+        const normalized = normalizePhonics(data);
+        if (isCompletePhonics(normalized)) {
+          phonicsCache = normalized;
+          return phonicsCache;
+        }
+        if (!partial && normalized.lessons.length) partial = normalized;
+      }
+      // 两次都拿不到完整六课：不缓存残缺结果，返回已拿到的部分数据（可能为 null），
+      // 由页面层提示重试，下一次调用会重新走完整加载流程。
+      phonicsPromise = null;
+      return partial;
+    })();
   }
   return phonicsPromise;
 }

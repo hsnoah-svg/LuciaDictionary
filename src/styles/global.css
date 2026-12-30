@@ -4080,6 +4080,49 @@ textarea#sentence-input::placeholder {
   font-size: 0.85rem;
   font-weight: 600;
 }
+/* 课程数据未就绪/加载失败时的占位与重试入口，避免列表区域整块空白 */
+.ph-load-state {
+  background: var(--cream);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px 16px;
+  text-align: center;
+}
+.ph-load-text {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--mute);
+}
+.ph-retry {
+  margin-top: 12px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  min-height: 44px;
+}
+.ph-load-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--tangerine-soft);
+  color: var(--brick-text);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.ph-load-notice .ph-retry {
+  margin-top: 0;
+  padding: 8px 16px;
+}
 
 .ph-back {
   display: inline-flex;

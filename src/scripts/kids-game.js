@@ -11,7 +11,7 @@ import {
   writeStoredJson,
 } from "./storage.js";
 import { loadKidsVocab } from "./kids-vocab.js";
-import { loadKidsPhonics } from "./kids-phonics.js";
+import { loadKidsPhonics, phonicsAssetUrl } from "./kids-phonics.js";
 
 export const KIDS_GAME_PROGRESS_KEY = "kids-game-progress";
 
@@ -306,7 +306,7 @@ export function loadGameDataWithFallback() {
     if (data) return data;
     return Promise.all([
       loadJsonAsset("assets/primary-100.json", null),
-      loadJsonAsset("assets/phonics-curriculum.json", null),
+      loadJsonAsset(phonicsAssetUrl(), null),
     ]).then(([vocab, phonics]) => {
       const levels = buildLevels(vocab, phonics);
       if (levels.length) gameCache = { levels, vocab, phonics };

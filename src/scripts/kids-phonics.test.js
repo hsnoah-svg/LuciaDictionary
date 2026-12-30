@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const store = new Map();
+// 可由单个用例替换的课程 JSON 加载实现（默认返回完整六课样例）。
+let mockAssetHandler = async () => SAMPLE;
 vi.mock("./storage.js", () => ({
   readStoredJson: (key, fallback) =>
     store.has(key) ? JSON.parse(JSON.stringify(store.get(key))) : fallback,
@@ -9,7 +11,7 @@ vi.mock("./storage.js", () => ({
     return true;
   },
   subscribeStorage: () => () => {},
-  loadJsonAsset: async () => SAMPLE,
+  loadJsonAsset: (...args) => mockAssetHandler(...args),
 }));
 
 import {
@@ -55,9 +57,15 @@ const SAMPLE = {
   ],
 };
 
+const OLD_SAMPLE = {
+  meta: { version: "0.4-sample-final" },
+  detailed_lessons: [stage("p01"), stage("p02"), stage("p03")],
+};
+
 beforeEach(() => {
   store.clear();
   invalidatePhonicsProgressCache();
+  mockAssetHandler = async () => SAMPLE;
 });
 
 describe("kids-phonics 数据层", () => {
@@ -155,5 +163,54 @@ describe("kids-phonics 数据层", () => {
   it("拒绝完成未开发课程", () => {
     expect(completeLesson("p07")).toBe(false);
     expect(BATCH_LESSON_IDS).not.toContain("p07");
+  });
+});
+
+describe("kids-phonics 课程资源加载容错（旧缓存 / 请求失败）", () => {
+  it("课程地址带内容版本号，避免命中旧版无参数缓存", async () => {
+    vi.resetModules();
+    const mod = await import("./kids-phonics.js");
+    expect(mod.KIDS_PHONICS_ASSET_VERSION).toBeTruthy();
+    expect(mod.phonicsAssetUrl()).toBe(
+      `assets/phonics-curriculum.json?v=${mod.KIDS_PHONICS_ASSET_VERSION}`,
+    );
+    expect(mod.phonicsAssetUrl("123")).toContain("&_=123");
+  });
+
+  it("首次拿到旧版三课 JSON 时自动穿透缓存重试，最终返回完整六课", async () => {
+    vi.resetModules();
+    const calls = [];
+    mockAssetHandler = async (url, fallback, options) => {
+      calls.push({ url, options });
+      return calls.length === 1 ? OLD_SAMPLE : SAMPLE;
+    };
+    const mod = await import("./kids-phonics.js");
+    const d = await mod.loadKidsPhonics();
+    expect(d.lessons.map((l) => l.id)).toEqual(BATCH_LESSON_IDS);
+    expect(calls).toHaveLength(2);
+    expect(calls[0].url).toContain("?v=");
+    expect(calls[1].url).toContain("&_=");
+    expect(calls[1].options.init).toEqual({ cache: "no-store" });
+  });
+
+  it("两次都失败时返回 null 且不缓存，下一次可重新加载成功", async () => {
+    vi.resetModules();
+    let n = 0;
+    mockAssetHandler = async () => {
+      n += 1;
+      return n <= 2 ? null : SAMPLE;
+    };
+    const mod = await import("./kids-phonics.js");
+    expect(await mod.loadKidsPhonics()).toBeNull();
+    const d = await mod.loadKidsPhonics();
+    expect(d.lessons).toHaveLength(6);
+  });
+
+  it("始终只有旧版三课数据时返回部分课程（供页面提示重试），不返回 null", async () => {
+    vi.resetModules();
+    mockAssetHandler = async () => OLD_SAMPLE;
+    const mod = await import("./kids-phonics.js");
+    const d = await mod.loadKidsPhonics();
+    expect(d.lessons.map((l) => l.id)).toEqual(["p01", "p02", "p03"]);
   });
 });

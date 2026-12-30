@@ -239,12 +239,12 @@ export function getClientId(
   }
 }
 
-export async function loadJsonAsset(path, fallback) {
+export async function loadJsonAsset(path, fallback, options = {}) {
   try {
     const res = await fetchJsonWithPolicy(
       path,
-      {},
-      { timeoutMs: 15000, retries: 1 },
+      options.init || {},
+      { timeoutMs: 15000, retries: 1, ...(options.policy || {}) },
     );
     if (!res.ok) return fallback;
     return res.data;
