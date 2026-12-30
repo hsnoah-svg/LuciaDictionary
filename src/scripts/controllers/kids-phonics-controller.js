@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // 地道英语口语屋 · 自然拼读课程控制器（阶段3 第二批）
-// 只开发 p01(Aa)/p02(Bb)/p03(Cc) 三课，逐字渲染 v0.4 已验收教学内容。
+// 已开发 p01(Aa)–p06(J–L) 六课：p01–p03 逐字渲染已验收内容（不改写），
+// p04–p06 为 iOS 第一批新增（D–F / G–I / J–L），同样按八大环节渲染。
 // 真实交互：发音(speak)、听音辨音/选择题作答、对错反馈、完成奖励、进度本地保存。
 // ---------------------------------------------------------------------------
 
@@ -12,7 +13,8 @@ import {
   loadKidsPhonics,
 } from "../kids-phonics.js";
 import {
-  letterNameTarget,
+  letterNameTargets,
+  letterSoundTargets,
   phonicsStepTarget,
   phonicsTargetFromIpa,
   phonicsWordTarget,
@@ -51,7 +53,7 @@ function speakButton(speakTarget, target, label) {
   return btn;
 }
 
-export function createKidsPhonicsController({ announce, speak, speakTarget }) {
+export function createKidsPhonicsController({ announce, speak, speakTarget, stopSpeech }) {
   const emitTarget = (target) => {
     if (typeof speakTarget === "function") speakTarget(target);
     else if (Array.isArray(target)) {
@@ -86,12 +88,24 @@ export function createKidsPhonicsController({ announce, speak, speakTarget }) {
     if (!list || !data) return;
     list.replaceChildren();
     const items = getLessonList(data.lessons);
-    const letters = { p01: "Aa", p02: "Bb", p03: "Cc" };
+    const letters = {
+      p01: "Aa",
+      p02: "Bb",
+      p03: "Cc",
+      p04: "D–F",
+      p05: "G–I",
+      p06: "J–L",
+    };
     for (const item of items) {
       const card = el("button", "ph-course-card" + (item.done ? " done" : ""));
       card.type = "button";
       card.dataset.lesson = item.id;
-      const badge = el("span", "ph-course-letter", letters[item.id] || item.id);
+      const badgeText = letters[item.id] || item.id;
+      const badge = el(
+        "span",
+        "ph-course-letter" + (badgeText.length > 2 ? " is-wide" : ""),
+        badgeText,
+      );
       const body = el("span", "ph-course-body");
       const name = el("span", "ph-course-name", item.titleZh || item.title);
       const state = el(
@@ -108,6 +122,7 @@ export function createKidsPhonicsController({ announce, speak, speakTarget }) {
   }
 
   function showHome() {
+    stopSpeech?.();
     activeLesson = null;
     document.getElementById("ph-home").hidden = false;
     document.getElementById("ph-detail").hidden = true;
@@ -118,6 +133,7 @@ export function createKidsPhonicsController({ announce, speak, speakTarget }) {
   function openLesson(id) {
     const lesson = data.lessons.find((l) => l.id === id);
     if (!lesson) return;
+    stopSpeech?.();
     activeLesson = lesson;
     answers = {};
     document.getElementById("ph-home").hidden = true;
@@ -404,17 +420,32 @@ export function createKidsPhonicsController({ announce, speak, speakTarget }) {
       const singleStep = (lesson.blending?.steps || []).find(
         (s) => String(s.letters || "").length === 1,
       );
-      const nameTarget = letterNameTarget(lesson.id);
-      const soundTarget = singleStep
-        ? phonicsStepTarget(singleStep, lesson.id)
-        : null;
-      if (nameTarget || soundTarget) {
+      // p01–p03：一课一个字母名称 + 一个字母音（沿用原按钮与文案）；
+      // p04–p06：一课三个字母名称 + 三个字母音，全部走 learning-audio 统一目标。
+      const nameTargets = letterNameTargets(lesson.id);
+      const groupSounds = letterSoundTargets(lesson.id);
+      const soundTargets = groupSounds.length
+        ? groupSounds
+        : [singleStep ? phonicsStepTarget(singleStep, lesson.id) : null].filter(Boolean);
+      if (nameTargets.length || soundTargets.length) {
         const row = el("div", "ph-guide-speak");
-        if (nameTarget) {
-          row.appendChild(speakButton(emitTarget, nameTarget, "听字母名称"));
+        for (const t of nameTargets) {
+          row.appendChild(
+            speakButton(
+              emitTarget,
+              t,
+              nameTargets.length === 1 ? "听字母名称" : `听 ${t.ttsText}`,
+            ),
+          );
         }
-        if (soundTarget) {
-          row.appendChild(speakButton(emitTarget, soundTarget, "听字母音"));
+        for (const t of soundTargets) {
+          row.appendChild(
+            speakButton(
+              emitTarget,
+              t,
+              soundTargets.length === 1 ? "听字母音" : `听 ${t.letter} ${t.ipa}`,
+            ),
+          );
         }
         box.appendChild(row);
       }

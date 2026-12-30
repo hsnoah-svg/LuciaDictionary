@@ -22,6 +22,7 @@ import {
   setupVoices,
   speak,
   speakWordN,
+  stopSpeech,
   toggleSentenceSpeech,
 } from "./speech.js";
 import {
@@ -793,6 +794,7 @@ function init() {
   kidsPhonicsController = createKidsPhonicsController({
     announce,
     speak,
+    stopSpeech,
     speakTarget: (target) =>
       playLearningTargets(target, {
         speak,
@@ -827,6 +829,7 @@ function init() {
     renderKidsFun: () => kidsFunController.render(),
     stopKidsFun: () => kidsFunController.stopAll(),
     stopLearningAudio,
+    stopSpeech,
     speak,
   });
 

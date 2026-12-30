@@ -7,7 +7,7 @@
 | 项 | 文件 | 内容 |
 |----|------|------|
 | A | `vocab/primary-100.json` | 小学核心词100词，含音标/词性/小学常用义/儿童例句及翻译/分级/分类；`vocab/build_primary100.py` 为生成脚本 |
-| B | `phonics/phonics-curriculum.json` | 自然拼读6单元24课完整目录 + 3课详细示范（字母A/B/C） |
+| B | `phonics/phonics-curriculum.json` | 自然拼读6单元24课完整目录 + 6课详细课程（p01–p06：字母 A–C、D–F、G–I、J–L；p07–p24 仍为大纲） |
 | C | `conversation/conversation-curriculum.json` | 10大生活情景口语目录 + 2个完整示范主题（自我介绍/在餐厅） |
 | D | `design/listening-and-games-design.md` | 听力4类训练 + 趣味闯关 + 每日任务 + 与现有代码对接方案 |
 

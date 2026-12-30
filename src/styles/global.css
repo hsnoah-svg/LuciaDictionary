@@ -4047,6 +4047,8 @@ textarea#sentence-input::placeholder {
   box-shadow: 0 4px 10px var(--purple-28);
 }
 .ph-course-card.done .ph-course-letter { background: var(--moss); }
+/* p04–p06 一课三个字母：徽章显示字母范围（如 D–F），字号缩小以完整显示 */
+.ph-course-letter.is-wide { font-size: 1rem; letter-spacing: -0.02em; }
 .ph-course-body {
   flex: 1;
   display: flex;

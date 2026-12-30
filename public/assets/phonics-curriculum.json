@@ -6,7 +6,7 @@
     "accent": "美式发音（General American），音标为美式IPA",
     "ipaNotation": "音标规范：统一 General American（GA，美式发音，r 化音）与美式 IPA。短元音不带长音符：/æ/ /ɛ/ /ɪ/ /ɑ/ /ʌ/ /ʊ/ /ə/；长元音与双元音：/iː/ /eɪ/ /aɪ/ /oʊ/ /uː/ /aʊ/ /ɔː/；r 控制元音：/ɑːr/（ar）、/ɔːr/（or）、/ɜːr/（er/ir/ur）。Short o（LOT 元音）写作 /ɑ/：hot /hɑt/、box /bɑks/、dog /dɑɡ/，不用英式 /ɒ/，也不标成 /ɑː/；father 的 PALM 元音用 /ɑː/。Short e（DRESS 元音）写作 /ɛ/：red /rɛd/、pen /pɛn/、bed /bɛd/、desk /dɛsk/、head /hɛd/，不用字母 e 的音标表示短元音；字母 e 只作为 /eɪ/ 双元音的起点出现。",
     "audio": "browser-tts",
-    "note": "目录为完整设计（6单元24课）；前3课为详细示范（含八大教学环节），其余为大纲，供确认后批量补齐。",
+    "note": "目录为完整设计（6单元24课）；p01–p06 为详细课程（含八大教学环节），p07–p24 仍为大纲，供后续批次补齐。",
     "pedagogy": "由易到难：字母音→短元音→长元音(Magic E)→字母组合→拼读规律与听音辨音→趣味闯关。每课含八个教学环节：学习目标、术语区分、发音指导、例词、拼读过程、听音辨音、互动练习、课后复习。",
     "terminology": {
       "letterName": "字母名称：字母本身的叫法，如 A 读作 /eɪ/、B 读作 /biː/、C 读作 /siː/。说「这个字母叫什么」时用。",
@@ -45,19 +45,19 @@
           "id": "p04",
           "title": "Letters D d – F f",
           "focus": "/d/ /ɛ/ /f/",
-          "status": "outline"
+          "status": "detailed"
         },
         {
           "id": "p05",
-          "title": "Letters G g – L l",
-          "focus": "/g/ /h/ /ɪ/ /dʒ/ /k/ /l/",
-          "status": "outline"
+          "title": "Letters G g – I i",
+          "focus": "/ɡ/ /h/ /ɪ/；认识软音 g /dʒ/",
+          "status": "detailed"
         },
         {
           "id": "p06",
-          "title": "Letters M m – Z z",
-          "focus": "其余字母常见发音",
-          "status": "outline"
+          "title": "Letters J j – L l",
+          "focus": "/dʒ/ /k/ /l/",
+          "status": "detailed"
         }
       ]
     },
@@ -741,6 +741,626 @@
         "跟读 4 个例词各 3 遍，重点分清 cat 的 /k/ 和 city 的 /s/。",
         "说出「c 后面跟哪些字母发 /k/、哪些发 /s/」的小口诀。",
         "下次课前听音辨音小测：分得清硬音 /k/ 和软音 /s/。"
+      ],
+      "reward": {
+        "stars": 3,
+        "badge": "字母小达人"
+      }
+    },
+    {
+      "id": "p04",
+      "title": "Letters D d – F f",
+      "titleZh": "字母 D d – F f：/d/ /ɛ/ /f/",
+      "accent": "美式发音（General American）",
+      "objectives": [
+        "能说出字母 D、E、F 的名称 /diː/、/iː/、/ɛf/，并知道 d、e、f 在单词里通常发 /d/、/ɛ/、/f/",
+        "听辨并发出 /d/、/ɛ/、/f/：/d/ 声带振动，/f/ 不振动，/ɛ/ 是短元音",
+        "能跟读并拼读含 d、e、f 的简单单词（如 dad、egg、fan）"
+      ],
+      "terminology": [
+        "字母名称：D 读作 /diː/，E 读作 /iː/，F 读作 /ɛf/。",
+        "字母发音：d 在 dog、dad 里发 /d/；e 在 egg、elephant 里发短音 /ɛ/；f 在 fish、fan 里发 /f/。",
+        "音素：/d/、/ɛ/、/f/ 各是一个音素；拼读时读字母音，不读字母名称（如 d 读 /d/，不读 /diː/）。",
+        "字母组合：ph 两个字母合起来只发一个 /f/（如 elephant），要当作一个整体，后面单元会学到。"
+      ],
+      "pronunciationGuide": {
+        "letterName": "字母名称：D 读 /diː/，E 读 /iː/，F 读 /ɛf/。说「这个字母叫什么」时才用字母名称。",
+        "letterSound": "D d 发 /d/（dog）；E e 发短音 /ɛ/（egg）；F f 发 /f/（fish）。三个音的发音部位不同，下面分别练。",
+        "mouthTip": "发 /d/：舌尖抵住上齿龈，憋住气再弹开，声带振动（摸喉咙能感到震动）。发 /ɛ/：嘴巴自然微张，舌尖轻抵下齿背，短促地发出「诶」。发 /f/：上齿轻碰下唇，气流从窄缝里吹出，声带不振动。",
+        "compare": "对比 /d/ 和 /t/：/t/ 不振动声带、气流更强，/d/ 要振动声带。对比 /ɛ/ 和 /æ/：/æ/（cat）嘴巴张得更大，/ɛ/（egg）嘴巴小一些。对比 /f/：把手指放在嘴前，发 /f/ 能感到气流吹出。",
+        "rule": "字母 e 在词尾常常不发音，但会让前面的元音读长音（Magic E，第 12–16 课详学）；本课先练准 e 的短音 /ɛ/。",
+        "accentNote": "美式 /d/、/f/ 与英式基本一致；美式 /ɛ/ 和英式短 e 基本相同。统一用美式发音。"
+      },
+      "examples": [
+        {
+          "word": "dog",
+          "phonetic": "/dɑɡ/",
+          "cn": "狗",
+          "spellingLetters": [
+            "d",
+            "o",
+            "g"
+          ],
+          "phonemes": [
+            "/d/",
+            "/ɑ/",
+            "/ɡ/"
+          ],
+          "note": "d 发 /d/；o 发短音 /ɑ/（第 10 课详学）。/d/ + /ɑ/ + /ɡ/ → dog，本课先抓开头 /d/。"
+        },
+        {
+          "word": "duck",
+          "phonetic": "/dʌk/",
+          "cn": "鸭子",
+          "spellingLetters": [
+            "d",
+            "u",
+            "c",
+            "k"
+          ],
+          "phonemes": [
+            "/d/",
+            "/ʌ/",
+            "/k/"
+          ],
+          "note": "d 发 /d/；ck 两个字母合起来只发一个 /k/。拼写 4 个字母，读音 3 个音素。本课抓开头 /d/。"
+        },
+        {
+          "word": "dad",
+          "phonetic": "/dæd/",
+          "cn": "爸爸",
+          "spellingLetters": [
+            "d",
+            "a",
+            "d"
+          ],
+          "phonemes": [
+            "/d/",
+            "/æ/",
+            "/d/"
+          ],
+          "note": "字母与音素一一对应，是本课拼读示范词：/d/ + /æ/ + /d/ → dad，复习 p01 的 /æ/。"
+        },
+        {
+          "word": "egg",
+          "phonetic": "/ɛɡ/",
+          "cn": "鸡蛋",
+          "spellingLetters": [
+            "e",
+            "g",
+            "g"
+          ],
+          "phonemes": [
+            "/ɛ/",
+            "/ɡ/"
+          ],
+          "note": "e 发短音 /ɛ/；两个 g 只发一个 /ɡ/。拼写 3 个字母，读音 2 个音素。本课抓开头 /ɛ/。"
+        },
+        {
+          "word": "elephant",
+          "phonetic": "/ˈɛləfənt/",
+          "cn": "大象",
+          "spellingLetters": [
+            "e",
+            "l",
+            "e",
+            "p",
+            "h",
+            "a",
+            "n",
+            "t"
+          ],
+          "phonemes": [
+            "/ɛ/",
+            "/l/",
+            "/ə/",
+            "/f/",
+            "/ə/",
+            "/n/",
+            "/t/"
+          ],
+          "note": "拼写 8 个字母，读音 7 个音素：ph 合发一个 /f/，重音在第一音节 /ˈɛ/。本课只抓开头的 /ɛ/ 和中间的 /f/，不要求完整拼读整个词。"
+        },
+        {
+          "word": "fish",
+          "phonetic": "/fɪʃ/",
+          "cn": "鱼",
+          "spellingLetters": [
+            "f",
+            "i",
+            "s",
+            "h"
+          ],
+          "phonemes": [
+            "/f/",
+            "/ɪ/",
+            "/ʃ/"
+          ],
+          "note": "f 发 /f/；sh 合发一个 /ʃ/（第 18 课详学）；i 发短音 /ɪ/（p05 学）。本课抓开头 /f/。"
+        },
+        {
+          "word": "fan",
+          "phonetic": "/fæn/",
+          "cn": "扇子",
+          "spellingLetters": [
+            "f",
+            "a",
+            "n"
+          ],
+          "phonemes": [
+            "/f/",
+            "/æ/",
+            "/n/"
+          ],
+          "note": "复习 p01 的 /æ/：字母与音素一一对应，/f/ + /æ/ + /n/ → fan。"
+        }
+      ],
+      "blending": {
+        "concept": "拼读读的是字母音，不是字母名称。先读 /d/，再接上 /æd/，越读越快就变成 dad。",
+        "steps": [
+          {
+            "letters": "d",
+            "sound": "/d/",
+            "action": "舌尖抵住上齿龈再弹开，声带振动，读 /d/，不读字母名 /diː/"
+          },
+          {
+            "letters": "ad",
+            "sound": "/æd/",
+            "action": "/æ/ 和 /d/ 连读成 /æd/"
+          },
+          {
+            "letters": "dad",
+            "sound": "/dæd/",
+            "action": "/d/ + /æd/ → dad"
+          }
+        ]
+      },
+      "listening": {
+        "prompt": "听一听，哪个单词以 /d/ 开头？",
+        "options": [
+          "dog",
+          "fan",
+          "egg"
+        ],
+        "answer": "dog",
+        "explainRight": "dog 开头是 /d/：舌尖抵住上齿龈再弹开，声带振动。",
+        "explainWrong": "fan 开头是 /f/，egg 开头是 /ɛ/。再听一遍，找舌尖「弹」一下、喉咙有震动的那个音。"
+      },
+      "practice": [
+        {
+          "type": "听音选词",
+          "prompt": "播放 /d/，选出以这个音开头的单词",
+          "options": [
+            "duck",
+            "fish",
+            "egg"
+          ],
+          "answer": "duck"
+        },
+        {
+          "type": "听音选字母",
+          "prompt": "播放 /f/，选出对应的字母",
+          "options": [
+            "F f",
+            "D d",
+            "E e"
+          ],
+          "answer": "F f",
+          "explain": "/f/ 是字母 f 的字母音，如 fish、fan 的开头。"
+        },
+        {
+          "type": "跟读",
+          "prompt": "跟着读：/d/ → /æd/ → dad，每个读 3 遍",
+          "tip": "舌尖先顶住上齿龈，再「哒」地弹开，接着连读 /æd/。"
+        }
+      ],
+      "review": [
+        "跟读 7 个例词各 3 遍：dog、duck、dad、egg、elephant、fish、fan。",
+        "在家里找一找含 /d/、/ɛ/、/f/ 的东西（如 dog、egg、fan），说给家长听。",
+        "下次课前听音辨音小测：分得清 /d/ 和 /t/，分得清 /ɛ/ 和 /æ/。"
+      ],
+      "reward": {
+        "stars": 3,
+        "badge": "字母小达人"
+      }
+    },
+    {
+      "id": "p05",
+      "title": "Letters G g – I i",
+      "titleZh": "字母 G g – I i：/ɡ/ /h/ /ɪ/",
+      "accent": "美式发音（General American）",
+      "objectives": [
+        "能说出字母 G、H、I 的名称 /dʒiː/、/eɪtʃ/、/aɪ/，并知道 g、h、i 在单词里通常发 /ɡ/、/h/、/ɪ/",
+        "听辨并发出 /ɡ/、/h/、/ɪ/：/ɡ/ 声带振动，/h/ 只是轻轻呼气，/ɪ/ 是短元音",
+        "能拼读至少 3 个含 g、h、i 的简单单词（如 hat、hand、gift）"
+      ],
+      "terminology": [
+        "字母名称：G 读作 /dʒiː/，H 读作 /eɪtʃ/，I 读作 /aɪ/。",
+        "字母发音：g 在 girl、gift 里发硬音 /ɡ/；h 在 hat、hand 里发 /h/；i 在 insect、igloo 里发短音 /ɪ/。",
+        "音素：/ɡ/、/h/、/ɪ/ 各是一个音素；字母 i 的名称 /aɪ/ 和它在单词里的短音 /ɪ/ 不一样，拼读时读 /ɪ/。",
+        "清浊成对：/k/（cat）和 /ɡ/（girl）口型一样，/k/ 不振动声带，/ɡ/ 要振动声带。"
+      ],
+      "pronunciationGuide": {
+        "letterName": "字母名称：G 读 /dʒiː/，H 读 /eɪtʃ/，I 读 /aɪ/。注意 I 的名称 /aɪ/ 和它的短音 /ɪ/ 完全不同。",
+        "letterSound": "G g 发硬音 /ɡ/（girl）；H h 发 /h/（hat）；I i 发短音 /ɪ/（insect）。",
+        "mouthTip": "发 /ɡ/：舌后部抵住软腭，憋住气再放开，声带振动（口型和 /k/ 一样，但 /k/ 不振动）。发 /h/：嘴巴自然张开，气流轻轻从喉咙呼出，像给玻璃哈气，声带不振动。发 /ɪ/：嘴巴微微张开、嘴角放松，舌位靠前，短促地发出「衣」和「诶」之间的音。",
+        "compare": "对比 /ɡ/ 和 /k/：/k/ 不振动、气流强（cup）；/ɡ/ 振动（girl）。对比 /ɪ/ 和 /ɛ/：/ɪ/（insect）嘴巴更小、舌位更高；/ɛ/（egg）嘴巴张得大一些。发 /h/ 时轻轻哈气即可，不要读成中文「喝」那么重。",
+        "rule": "g 后面跟 a、o、u 时通常发硬音 /ɡ/（girl、goat）；g 后面跟 e、i、y 时常常发软音 /dʒ/（giraffe、orange），本课先练准硬音 /ɡ/，软音只做认识。",
+        "accentNote": "美式 /ɡ/、/h/、/ɪ/ 与英式基本一致；统一用美式发音。"
+      },
+      "examples": [
+        {
+          "word": "girl",
+          "phonetic": "/ɡɜːrl/",
+          "cn": "女孩",
+          "spellingLetters": [
+            "g",
+            "i",
+            "r",
+            "l"
+          ],
+          "phonemes": [
+            "/ɡ/",
+            "/ɜːr/",
+            "/l/"
+          ],
+          "note": "g 发硬音 /ɡ/；ir 合发 /ɜːr/（r 控制的元音，第 20 课详学）。拼写 4 个字母，读音 3 个音素。本课抓开头 /ɡ/。"
+        },
+        {
+          "word": "gift",
+          "phonetic": "/ɡɪft/",
+          "cn": "礼物",
+          "spellingLetters": [
+            "g",
+            "i",
+            "f",
+            "t"
+          ],
+          "phonemes": [
+            "/ɡ/",
+            "/ɪ/",
+            "/f/",
+            "/t/"
+          ],
+          "note": "字母与音素一一对应，可以完整拼读：/ɡ/ + /ɪ/ + /f/ + /t/ → gift。本课还复习了 p04 的 /f/。"
+        },
+        {
+          "word": "hat",
+          "phonetic": "/hæt/",
+          "cn": "帽子",
+          "spellingLetters": [
+            "h",
+            "a",
+            "t"
+          ],
+          "phonemes": [
+            "/h/",
+            "/æ/",
+            "/t/"
+          ],
+          "note": "复习 p01 的 /æ/：字母与音素一一对应，/h/ + /æ/ + /t/ → hat。"
+        },
+        {
+          "word": "hand",
+          "phonetic": "/hænd/",
+          "cn": "手",
+          "spellingLetters": [
+            "h",
+            "a",
+            "n",
+            "d"
+          ],
+          "phonemes": [
+            "/h/",
+            "/æ/",
+            "/n/",
+            "/d/"
+          ],
+          "note": "字母与音素一一对应：/h/ + /æ/ + /n/ + /d/ → hand。本课还复习了 p04 的 /d/。"
+        },
+        {
+          "word": "insect",
+          "phonetic": "/ˈɪnsɛkt/",
+          "cn": "昆虫",
+          "spellingLetters": [
+            "i",
+            "n",
+            "s",
+            "e",
+            "c",
+            "t"
+          ],
+          "phonemes": [
+            "/ɪ/",
+            "/n/",
+            "/s/",
+            "/ɛ/",
+            "/k/",
+            "/t/"
+          ],
+          "note": "拼写 6 个字母，读音 6 个音素：i 发短音 /ɪ/；c 后面是 t，所以发硬音 /k/（复习 p03）；重音在第一音节 /ˈɪ/。"
+        },
+        {
+          "word": "igloo",
+          "phonetic": "/ˈɪɡluː/",
+          "cn": "冰屋",
+          "spellingLetters": [
+            "i",
+            "g",
+            "l",
+            "o",
+            "o"
+          ],
+          "phonemes": [
+            "/ɪ/",
+            "/ɡ/",
+            "/l/",
+            "/uː/"
+          ],
+          "note": "拼写 5 个字母，读音 4 个音素：两个 o 合发一个 /uː/（第 19 课详学）。本课抓开头 /ɪ/ 和中间的 /ɡ/。"
+        }
+      ],
+      "blending": {
+        "concept": "先读 /h/，再接上 /æt/，越读越快就变成 hat。",
+        "steps": [
+          {
+            "letters": "h",
+            "sound": "/h/",
+            "action": "嘴巴自然张开，气流轻轻呼出，读 /h/，不读字母名 /eɪtʃ/"
+          },
+          {
+            "letters": "at",
+            "sound": "/æt/",
+            "action": "/æ/ 和 /t/ 连读成 /æt/（和 p01 的 at 一样）"
+          },
+          {
+            "letters": "hat",
+            "sound": "/hæt/",
+            "action": "/h/ + /æt/ → hat"
+          }
+        ]
+      },
+      "listening": {
+        "prompt": "听一听，哪个单词以 /h/ 开头？",
+        "options": [
+          "hat",
+          "gift",
+          "insect"
+        ],
+        "answer": "hat",
+        "explainRight": "hat 开头是 /h/：嘴巴张开，气流轻轻从喉咙呼出，像给玻璃哈气，声带不振动。",
+        "explainWrong": "gift 开头是 /ɡ/，insect 开头是 /ɪ/。再听一遍，找轻轻「哈气」、喉咙不震动的那个音。"
+      },
+      "practice": [
+        {
+          "type": "听音选词",
+          "prompt": "播放 /ɡ/，选出以这个音开头的单词",
+          "options": [
+            "gift",
+            "hat",
+            "insect"
+          ],
+          "answer": "gift"
+        },
+        {
+          "type": "听音选字母",
+          "prompt": "播放 /ɪ/，选出对应的字母",
+          "options": [
+            "I i",
+            "H h",
+            "E e"
+          ],
+          "answer": "I i",
+          "explain": "/ɪ/ 是字母 i 的短音，如 insect、igloo 的开头；不是字母 e 的 /ɛ/。"
+        },
+        {
+          "type": "跟读",
+          "prompt": "跟着读：/h/ → /æt/ → hat，每个读 3 遍",
+          "tip": "像给玻璃哈气一样轻轻送出 /h/，再连读 /æt/，不要读成中文「喝」那么重。"
+        }
+      ],
+      "review": [
+        "跟读 6 个例词各 3 遍：girl、gift、hat、hand、insect、igloo。",
+        "和爸妈玩「我说字母名，你说字母音」：G → /ɡ/，H → /h/，I → /ɪ/。",
+        "下次课前听音辨音小测：分得清 /ɡ/ 和 /k/，分得清 /ɪ/ 和 /ɛ/。"
+      ],
+      "reward": {
+        "stars": 3,
+        "badge": "字母小达人"
+      }
+    },
+    {
+      "id": "p06",
+      "title": "Letters J j – L l",
+      "titleZh": "字母 J j – L l：/dʒ/ /k/ /l/",
+      "accent": "美式发音（General American）",
+      "objectives": [
+        "能说出字母 J、K、L 的名称 /dʒeɪ/、/keɪ/、/ɛl/，并知道 j、k、l 在单词里通常发 /dʒ/、/k/、/l/",
+        "听辨并发出 /dʒ/、/k/、/l/：/dʒ/ 和 /l/ 声带振动，/k/ 不振动",
+        "能拼读至少 3 个含 j、k、l 的简单单词（如 jam、leg、kite）"
+      ],
+      "terminology": [
+        "字母名称：J 读作 /dʒeɪ/，K 读作 /keɪ/，L 读作 /ɛl/。",
+        "字母发音：j 在 jam、jump 里发 /dʒ/；k 在 kite、king 里发 /k/；l 在 leg、lion 里发 /l/。",
+        "音素：/dʒ/、/k/、/l/ 各是一个音素；/dʒ/ 是一个音，不要把 d 和 j 分开读。",
+        "同一个音不同字母：k 和硬音 c 都发 /k/（kite、cat），字母组合 ck 也发 /k/（duck），复习 p03。"
+      ],
+      "pronunciationGuide": {
+        "letterName": "字母名称：J 读 /dʒeɪ/，K 读 /keɪ/，L 读 /ɛl/。",
+        "letterSound": "J j 发 /dʒ/（jam）；K k 发 /k/（kite）；L l 发 /l/（leg）。",
+        "mouthTip": "发 /dʒ/：双唇稍微向前，舌前部抵住上齿龈后部，憋住再放开，声带振动。发 /k/：舌后部抵住软腭再放开，气流冲出，声带不振动（和 p03 的硬音 c 一样）。发 /l/：舌尖抵住上齿龈，气流从舌头两侧流出，声带振动。",
+        "compare": "对比 /dʒ/ 和 /tʃ/：/tʃ/ 不振动（chair），/dʒ/ 振动（jam）。对比 /k/ 和 /ɡ/：/k/ 不振动（kite），/ɡ/ 振动（girl）。对比 /l/ 和 /r/：/l/ 舌尖抵上齿龈，/r/ 舌尖不碰上齿龈（red）。",
+        "rule": "k 在 a、e、i、o、u 前都发 /k/；k 在词尾也常发 /k/（book、milk）。k 和硬音 c 读的是同一个音素 /k/。",
+        "accentNote": "美式 /dʒ/、/k/、/l/ 与英式基本一致；词尾的 l 在美式里舌头会稍微往后收，统一用美式发音即可。"
+      },
+      "examples": [
+        {
+          "word": "jam",
+          "phonetic": "/dʒæm/",
+          "cn": "果酱",
+          "spellingLetters": [
+            "j",
+            "a",
+            "m"
+          ],
+          "phonemes": [
+            "/dʒ/",
+            "/æ/",
+            "/m/"
+          ],
+          "note": "字母与音素一一对应，可以完整拼读：/dʒ/ + /æ/ + /m/ → jam，复习 p01 的 /æ/。"
+        },
+        {
+          "word": "jump",
+          "phonetic": "/dʒʌmp/",
+          "cn": "跳",
+          "spellingLetters": [
+            "j",
+            "u",
+            "m",
+            "p"
+          ],
+          "phonemes": [
+            "/dʒ/",
+            "/ʌ/",
+            "/m/",
+            "/p/"
+          ],
+          "note": "字母与音素一一对应：/dʒ/ + /ʌ/ + /m/ + /p/ → jump；u 的短音 /ʌ/ 第 11 课详学。"
+        },
+        {
+          "word": "juice",
+          "phonetic": "/dʒuːs/",
+          "cn": "果汁",
+          "spellingLetters": [
+            "j",
+            "u",
+            "i",
+            "c",
+            "e"
+          ],
+          "phonemes": [
+            "/dʒ/",
+            "/uː/",
+            "/s/"
+          ],
+          "note": "拼写 5 个字母，读音 3 个音素：ui 合发 /uː/，c 后面是 e 所以发软音 /s/（复习 p03）。本课抓开头 /dʒ/。"
+        },
+        {
+          "word": "kite",
+          "phonetic": "/kaɪt/",
+          "cn": "风筝",
+          "spellingLetters": [
+            "k",
+            "i",
+            "t",
+            "e"
+          ],
+          "phonemes": [
+            "/k/",
+            "/aɪ/",
+            "/t/"
+          ],
+          "note": "k 发 /k/；词尾的 e 不发音，让 i 读长音 /aɪ/（Magic E，第 14 课详学）。本课抓开头 /k/。"
+        },
+        {
+          "word": "leg",
+          "phonetic": "/lɛɡ/",
+          "cn": "腿",
+          "spellingLetters": [
+            "l",
+            "e",
+            "g"
+          ],
+          "phonemes": [
+            "/l/",
+            "/ɛ/",
+            "/ɡ/"
+          ],
+          "note": "字母与音素一一对应：/l/ + /ɛ/ + /ɡ/ → leg；复习 p04 的 /ɛ/ 和 p05 的 /ɡ/。"
+        },
+        {
+          "word": "lion",
+          "phonetic": "/ˈlaɪən/",
+          "cn": "狮子",
+          "spellingLetters": [
+            "l",
+            "i",
+            "o",
+            "n"
+          ],
+          "phonemes": [
+            "/l/",
+            "/aɪ/",
+            "/ə/",
+            "/n/"
+          ],
+          "note": "拼写 4 个字母，读音 4 个音素：i 发长音 /aɪ/，o 弱读成 /ə/；重音在第一音节 /ˈlaɪ/。本课抓开头 /l/。"
+        }
+      ],
+      "blending": {
+        "concept": "先读 /dʒ/，再接上 /æm/，越读越快就变成 jam。",
+        "steps": [
+          {
+            "letters": "j",
+            "sound": "/dʒ/",
+            "action": "舌前部抵住上齿龈后部再放开，声带振动，读 /dʒ/，不读字母名 /dʒeɪ/"
+          },
+          {
+            "letters": "am",
+            "sound": "/æm/",
+            "action": "/æ/ 和 /m/ 连读成 /æm/"
+          },
+          {
+            "letters": "jam",
+            "sound": "/dʒæm/",
+            "action": "/dʒ/ + /æm/ → jam"
+          }
+        ]
+      },
+      "listening": {
+        "prompt": "听一听，哪个单词以 /dʒ/ 开头？",
+        "options": [
+          "jam",
+          "leg",
+          "kite"
+        ],
+        "answer": "jam",
+        "explainRight": "jam 开头是 /dʒ/：舌前部抵住上齿龈后部再放开，声带振动，是一个完整的音。",
+        "explainWrong": "leg 开头是 /l/，kite 开头是 /k/。再听一遍，找舌前部顶住再放开的那个音。"
+      },
+      "practice": [
+        {
+          "type": "听音选词",
+          "prompt": "播放 /l/，选出以这个音开头的单词",
+          "options": [
+            "leg",
+            "jam",
+            "kite"
+          ],
+          "answer": "leg"
+        },
+        {
+          "type": "听音选字母",
+          "prompt": "播放 /dʒ/，选出对应的字母",
+          "options": [
+            "J j",
+            "K k",
+            "L l"
+          ],
+          "answer": "J j",
+          "explain": "/dʒ/ 是字母 j 的字母音，如 jam、jump 的开头。"
+        },
+        {
+          "type": "跟读",
+          "prompt": "跟着读：/dʒ/ → /æm/ → jam，每个读 3 遍",
+          "tip": "舌前部先顶住上齿龈后部，再放开，声带要振动。"
+        }
+      ],
+      "review": [
+        "跟读 6 个例词各 3 遍：jam、jump、juice、kite、leg、lion。",
+        "在家里找一找含 /dʒ/、/k/、/l/ 的东西（如 juice、kite、leg），说给家长听。",
+        "下次课前听音辨音小测：分得清 /dʒ/ 和 /tʃ/，分得清 /k/ 和 /ɡ/。"
       ],
       "reward": {
         "stars": 3,

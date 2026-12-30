@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // 地道英语口语屋 · 自然拼读数据层（阶段3 第二批）
 // 内容基准：v0.4-sample-final（phonics-curriculum.json）。
-// 仅开发 p01(Aa) / p02(Bb) / p03(Cc) 三课，逐字保留已验收的教学内容，不做改写。
+// 已开发 p01(Aa)–p06(J–L) 六课：p01–p03 为前置批次已验收内容（不改写），
+// p04–p06（D–F / G–I / J–L）为 iOS 第一批新增，逐字保留教学内容。
 // 进度仅存课程完成状态与答题结果（本地、无个人信息），复用 storage.js 机制。
 // ---------------------------------------------------------------------------
 
@@ -15,8 +16,8 @@ import {
 export const KIDS_PHONICS_ASSET = "assets/phonics-curriculum.json";
 export const KIDS_PHONICS_PROGRESS_KEY = "kids-phonics-progress";
 
-// 本批只开发这三课；其余 21 课在 JSON 里是 outline，不在本批范围。
-export const BATCH_LESSON_IDS = ["p01", "p02", "p03"];
+// 已开发 p01–p06 六课；p07–p24 在 JSON 里是 outline，不在本批范围。
+export const BATCH_LESSON_IDS = ["p01", "p02", "p03", "p04", "p05", "p06"];
 
 const EIGHT_STAGES = [
   "objectives",
@@ -101,7 +102,7 @@ export function completeLesson(id, { correct = 0, total = 0 } = {}, now = Date.n
   return ok;
 }
 
-// 归一化数据：保留原教学内容字段，只取三课，不改写任何教学文本。
+// 归一化数据：保留原教学内容字段，只取已开发的六课，不改写任何教学文本。
 function normalizeLessonData(raw) {
   if (!raw || typeof raw !== "object") return null;
   const stages = {};

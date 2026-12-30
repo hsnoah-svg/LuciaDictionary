@@ -15,6 +15,7 @@ export function createNavigationController({
   renderKidsFun,
   stopKidsFun,
   stopLearningAudio,
+  stopSpeech,
   speak,
 }) {
   let currentPage = "home";
@@ -38,6 +39,9 @@ export function createNavigationController({
 
   function navigate(page, options) {
     if (currentPage === "quiz" && page !== "quiz") cancelPendingQuiz();
+    // 切换页签时停止正在朗读的浏览器 TTS（p04–p06 等固定内容仍走 MP3，
+    // 由下方 stopLearningAudio 停止；两条链路都停，避免切页后残留人声）。
+    if (page !== currentPage) stopSpeech?.();
     // 离开玩中学页面时停止口语完整对话的后台朗读（P0 定点修复）。
     // 必须在更新 currentPage 之前判断来源页；无播放任务时调用也是幂等安全的。
     if (currentPage === "kids-fun" && page !== "kids-fun") stopKidsFun?.();

@@ -77,11 +77,12 @@ async function pickCorrect(page, questionBox) {
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(500);
   check('拼读页可见', await page.locator('#pg-phonics').isVisible());
-  check('课程列表3课', await page.locator('.ph-course-card').count() === 3, `实际 ${await page.locator('.ph-course-card').count()}`);
+  // p04–p06 已上线：列表共 6 课（p01–p06）
+  check('课程列表6课', await page.locator('.ph-course-card').count() === 6, `实际 ${await page.locator('.ph-course-card').count()}`);
   const courseIds = await page.locator('.ph-course-card').evaluateAll((els) => els.map((e) => e.dataset.lesson));
-  check('课程为p01/p02/p03', courseIds.join(',') === 'p01,p02,p03', courseIds.join(','));
+  check('课程为p01–p06', courseIds.join(',') === 'p01,p02,p03,p04,p05,p06', courseIds.join(','));
   check('初始全部未完成', await page.locator('.ph-course-state.finished').count() === 0);
-  check('显示学习进度0/3', (await page.locator('#ph-progress').innerText()).includes('0 / 3'));
+  check('显示学习进度0/6', (await page.locator('#ph-progress').innerText()).includes('0 / 6'));
   await page.screenshot({ path: OUT + '01_course_list.png', fullPage: false });
 
   // ===== 逐课验证八大环节 =====
@@ -101,12 +102,18 @@ async function pickCorrect(page, questionBox) {
       ['学习目标','名称、发音与音素','发音指导','例词','拼读过程','听音辨音','互动练习','课后复习'].every((t, i) => titles[i] && titles[i].includes(t)),
       titles.map((t) => t.replace(/\s+/g, '')).join('|'));
 
-    // 发音按钮：点击例词第一个"听单词"，记录到 TTS
+    // 发音按钮：apple 已在批次A转为固定 MP3（不走 TTS），这里改点走 TTS 的例词 ant 验证朗读请求
     await page.evaluate(() => { window.__spoken = []; });
+    const firstKey = await page.locator('#ph-stages .ph-example .ph-speak').first().getAttribute('data-speak-target');
     await page.locator('#ph-stages .ph-example .ph-speak').first().click();
     await page.waitForTimeout(100);
     const spoken = await page.evaluate(() => window.__spoken);
-    check(`${L.name}: 例词发音按钮真实调用TTS`, spoken.length >= 1, JSON.stringify(spoken));
+    if (L.appleCheck) {
+      // p01 四个例词均已接入固定 MP3（apple/ant/cat/map），首例词不再走 TTS
+      check(`${L.name}: 首例词 apple 绑定固定 MP3（不走 TTS）`, firstKey === 'phonics.p01.apple' && spoken.length === 0, `key=${firstKey} spoken=${JSON.stringify(spoken)}`);
+    } else {
+      check(`${L.name}: 例词发音按钮真实调用TTS`, spoken.length >= 1 && !spoken.some((t) => /[\/æɛɪɡ]/.test(t)), JSON.stringify(spoken));
+    }
 
     // apple 拆分（Aa）
     if (L.appleCheck) {
@@ -187,7 +194,7 @@ async function pickCorrect(page, questionBox) {
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(300);
   check('刷新后三课均已完成', await page.locator('.ph-course-state.finished').count() === 3, `实际 ${await page.locator('.ph-course-state.finished').count()}`);
-  check('刷新后进度3/3', (await page.locator('#ph-progress').innerText()).includes('3 / 3'));
+  check('刷新后进度3/6', (await page.locator('#ph-progress').innerText()).includes('3 / 6'));
 
   // ===== 答错反馈与提示（单独场景：新开无进度上下文）=====
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: WECHAT_UA });

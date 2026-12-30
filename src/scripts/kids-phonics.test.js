@@ -44,7 +44,15 @@ const stage = (id) => ({
 
 const SAMPLE = {
   meta: { version: "0.4-sample-final" },
-  detailed_lessons: [stage("p01"), stage("p02"), stage("p03"), stage("p04")],
+  detailed_lessons: [
+    stage("p01"),
+    stage("p02"),
+    stage("p03"),
+    stage("p04"),
+    stage("p05"),
+    stage("p06"),
+    stage("p07"),
+  ],
 };
 
 beforeEach(() => {
@@ -53,9 +61,16 @@ beforeEach(() => {
 });
 
 describe("kids-phonics 数据层", () => {
-  it("只保留 p01-p03 三课，排除其余大纲课", () => {
+  it("只保留 p01–p06 六课，排除 p07 及之后的大纲课", () => {
     const out = normalizePhonics(SAMPLE);
-    expect(out.lessons.map((l) => l.id)).toEqual(["p01", "p02", "p03"]);
+    expect(out.lessons.map((l) => l.id)).toEqual([
+      "p01",
+      "p02",
+      "p03",
+      "p04",
+      "p05",
+      "p06",
+    ]);
   });
 
   it("保留八大教学环节与 C 课硬软音字段", () => {
@@ -84,18 +99,20 @@ describe("kids-phonics 数据层", () => {
     const a = await loadKidsPhonics();
     const b = await loadKidsPhonics();
     expect(a).toBe(b);
-    expect(a.lessons).toHaveLength(3);
+    expect(a.lessons).toHaveLength(6);
   });
 
-  it("进度归一化只认三课，容错非法数值", () => {
+  it("进度归一化只认已开发六课，容错非法数值", () => {
     const p = normalizePhonicsProgress({
       p01: { done: true, correct: 2, total: 3, t: 100 },
       p02: { done: "yes", correct: "x", total: -1 },
-      p04: { done: true },
+      p04: { done: true, correct: 3, total: 3, t: 200 },
+      p07: { done: true },
     });
-    expect(Object.keys(p)).toEqual(["p01", "p02"]);
+    expect(Object.keys(p)).toEqual(["p01", "p02", "p04"]);
     expect(p.p01).toEqual({ done: true, correct: 2, total: 3, t: 100 });
     expect(p.p02).toEqual({ done: false, correct: 0, total: 0, t: 0 });
+    expect(p.p04).toEqual({ done: true, correct: 3, total: 3, t: 200 });
   });
 
   it("完成课程写入进度并可跨读取保留", () => {
@@ -109,17 +126,34 @@ describe("kids-phonics 数据层", () => {
   });
 
   it("完成状态汇总与课程列表", () => {
-    expect(getPhonicsSummary()).toEqual({ done: 0, total: 3, remaining: 3 });
+    expect(getPhonicsSummary()).toEqual({ done: 0, total: 6, remaining: 6 });
     completeLesson("p01");
     completeLesson("p03");
-    expect(getPhonicsSummary()).toEqual({ done: 2, total: 3, remaining: 1 });
+    expect(getPhonicsSummary()).toEqual({ done: 2, total: 6, remaining: 4 });
     const lessons = normalizePhonics(SAMPLE).lessons;
     const list = getLessonList(lessons);
-    expect(list.map((x) => x.done)).toEqual([true, false, true]);
+    expect(list.map((x) => x.done)).toEqual([
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+    ]);
   });
 
-  it("拒绝完成非本批课程", () => {
-    expect(completeLesson("p04")).toBe(false);
-    expect(BATCH_LESSON_IDS).not.toContain("p04");
+  it("新增课 p04–p06 可完成并记录进度", () => {
+    expect(completeLesson("p05", { correct: 4, total: 4 })).toBe(true);
+    expect(isLessonDone("p05")).toBe(true);
+    expect(getPhonicsProgress().p05).toMatchObject({
+      done: true,
+      correct: 4,
+      total: 4,
+    });
+  });
+
+  it("拒绝完成未开发课程", () => {
+    expect(completeLesson("p07")).toBe(false);
+    expect(BATCH_LESSON_IDS).not.toContain("p07");
   });
 });

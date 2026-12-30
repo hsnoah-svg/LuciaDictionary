@@ -73,6 +73,10 @@ const PHONEME_CUE_WORDS = {
   "/r/": { word: "red", aria: "字母音 /r/，听 red 里的 r" },
   "/f/": { word: "fish", aria: "字母音 /f/，听 fish 里的 f" },
   "/ɡ/": { word: "bag", aria: "字母音 /ɡ/，听 bag 里的 g" },
+  "/h/": { word: "hat", aria: "字母音 /h/，听 hat 里的 h" },
+  "/ɪ/": { word: "pig", aria: "短元音 /ɪ/，听 pig 里的 i" },
+  "/dʒ/": { word: "jump", aria: "字母音 /dʒ/，听 jump 里的 j" },
+  "/l/": { word: "leg", aria: "字母音 /l/，听 leg 里的 l" },
 };
 
 // 字母名称（不是字母音）只在"字母名称"教学环节使用。
@@ -88,12 +92,57 @@ const LETTER_SOUND_KEYS = {
   p03: "phonics.p03.letterSound",
 };
 
+// 多字母课（p04-p06）一课覆盖三个字母：每个字母的名称各有一个朗读目标，
+// 与 p01-p03 的「一课一个字母名称」保持同一套路由规则（TTS 兜底，不新建 MP3）。
+const LETTER_NAME_GROUPS = {
+  p04: [
+    { key: "phonics.p04.letterName.d", ttsText: "D", ariaLabel: "字母名称 D，读作 /diː/" },
+    { key: "phonics.p04.letterName.e", ttsText: "E", ariaLabel: "字母名称 E，读作 /iː/" },
+    { key: "phonics.p04.letterName.f", ttsText: "F", ariaLabel: "字母名称 F，读作 /ɛf/" },
+  ],
+  p05: [
+    { key: "phonics.p05.letterName.g", ttsText: "G", ariaLabel: "字母名称 G，读作 /dʒiː/" },
+    { key: "phonics.p05.letterName.h", ttsText: "H", ariaLabel: "字母名称 H，读作 /eɪtʃ/" },
+    { key: "phonics.p05.letterName.i", ttsText: "I", ariaLabel: "字母名称 I，读作 /aɪ/" },
+  ],
+  p06: [
+    { key: "phonics.p06.letterName.j", ttsText: "J", ariaLabel: "字母名称 J，读作 /dʒeɪ/" },
+    { key: "phonics.p06.letterName.k", ttsText: "K", ariaLabel: "字母名称 K，读作 /keɪ/" },
+    { key: "phonics.p06.letterName.l", ttsText: "L", ariaLabel: "字母名称 L，读作 /ɛl/" },
+  ],
+};
+
+// 多字母课的字母音：只列本课明确教学的字母音（IPA 指向真实单词提示，不读 IPA 字符）。
+const LETTER_SOUND_GROUPS = {
+  p04: [
+    { letter: "D", ipa: "/d/" },
+    { letter: "E", ipa: "/ɛ/" },
+    { letter: "F", ipa: "/f/" },
+  ],
+  p05: [
+    { letter: "G", ipa: "/ɡ/" },
+    { letter: "H", ipa: "/h/" },
+    { letter: "I", ipa: "/ɪ/" },
+  ],
+  p06: [
+    { letter: "J", ipa: "/dʒ/" },
+    { letter: "K", ipa: "/k/" },
+    { letter: "L", ipa: "/l/" },
+  ],
+};
+
 // 组合音（非单音素）的音频映射与 TTS 兜底文本，来自 v0.4 拼读步骤。
 const BLEND_IPA_TARGETS = {
   "/æt/": { key: "phonics.p01.at", ttsText: "at", ariaLabel: "拼读 /æt/，读作 at" },
   "/kæt/": { key: "phonics.p01.cat", ttsText: "cat", ariaLabel: "拼读 /kæt/，读作 cat" },
   "/ɛd/": { key: "phonics.p02.ed", ttsText: "ed", ariaLabel: "拼读 /ɛd/，读作 ed" },
   "/bɛd/": { key: "phonics.p02.bed", ttsText: "bed", ariaLabel: "拼读 /bɛd/，读作 bed" },
+  // p04-p06：先读部分拼读块，再读完整 CVC 词（TTS 兜底，不新增 MP3）。
+  "/æd/": { key: "phonics.p04.ad", ttsText: "ad", ariaLabel: "拼读 /æd/，读作 ad" },
+  "/dæd/": { key: "phonics.p04.dad", ttsText: "dad", ariaLabel: "拼读 /dæd/，读作 dad" },
+  "/hæt/": { key: "phonics.p05.hat", ttsText: "hat", ariaLabel: "拼读 /hæt/，读作 hat" },
+  "/æm/": { key: "phonics.p06.am", ttsText: "am", ariaLabel: "拼读 /æm/，读作 am" },
+  "/dʒæm/": { key: "phonics.p06.jam", ttsText: "jam", ariaLabel: "拼读 /dʒæm/，读作 jam" },
 };
 
 let manifest = null;
@@ -178,6 +227,26 @@ export function cueForIpa(ipa) {
 
 export function letterNameTarget(lessonId) {
   return LETTER_NAME_TARGETS[lessonId] || null;
+}
+
+// 统一的一课多字母名称目标：p01-p03 仍返回单个旧目标；p04-p06 返回本课三个字母。
+export function letterNameTargets(lessonId) {
+  const single = LETTER_NAME_TARGETS[lessonId];
+  if (single) return [single];
+  const group = LETTER_NAME_GROUPS[lessonId];
+  return group ? group.map((t) => ({ ...t, kind: "letterName", lessonId })) : [];
+}
+
+// 多字母课的字母音目标：走 phonicsTargetFromIpa 的真实单词提示，不把 IPA 字符交给 TTS。
+export function letterSoundTargets(lessonId) {
+  const group = LETTER_SOUND_GROUPS[lessonId];
+  if (!group) return [];
+  return group
+    .map(({ letter, ipa }) => {
+      const target = phonicsTargetFromIpa(ipa, lessonId);
+      return target ? { ...target, letter } : null;
+    })
+    .filter(Boolean);
 }
 
 export function phonicsTargetFromIpa(ipa, lessonId = "") {
