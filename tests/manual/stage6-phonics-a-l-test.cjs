@@ -3,7 +3,9 @@
  * 重点：检查「实际音频资源映射与调用参数」（data-speak-target / data-audio-kind /
  * data-ipa / data-audio-state、HTMLAudio 播放的 URL、SpeechSynthesisUtterance 文本），
  * 而不是只检查界面上显示的音标文字。
- * 说明：无人工听音确认的独立音素录音一律 pending，不播放、不 TTS、不用例词冒充。
+ * 本批修复后：A–L 全部 12 个字母名称与 10 个独立音素均有登记 MP3，
+ * 字母名称不再走 TTS（消除 capital），步骤5 与「听字母音」共用同一音素资源。
+ * 资源已登记 ≠ 人工听音通过：humanListening 仍为 pending-iphone-wechat。
  */
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
@@ -156,7 +158,7 @@ function buttonInfo(locator) {
     check(`${L}: Letter Sound 映射为独立音素键（${SOUND_IPA[i]}），不是例词/名称键`,
       gi[1].kind === 'letterSound' && gi[1].key === PHONEME_KEYS[i] &&
       gi[1].ipa === SOUND_IPA[i] && gi[1].key !== NAME_KEYS[i] &&
-      gi[1].state === (i === 0 ? 'ready' : 'pending'), JSON.stringify(gi[1]));
+      gi[1].state === 'ready', JSON.stringify(gi[1]));
 
     // 字母名称：只读单个字母名（大写/小写名称相同），不加 capital、不加例词
     await page.evaluate(reset);
@@ -164,29 +166,21 @@ function buttonInfo(locator) {
     await page.waitForTimeout(100);
     let sp = await page.evaluate(spoken), au = await page.evaluate(audioPlays);
     const upper = L[0];
-    if (i === 0) {
-      check(`${L}: 字母名称走已验收 MP3，不调用 TTS`,
-        au.some((u) => u.includes('letter-name-a.mp3')) && sp.length === 0, JSON.stringify({ au, sp }));
-    } else {
-      check(`${L}: 字母名称只朗读单个字母名 ${upper}`,
-        JSON.stringify(sp) === JSON.stringify([upper]) && !sp.some((t) => /capital/i.test(t)) &&
-        !sp.some((t) => IPA_CHARS.test(t)), JSON.stringify(sp));
-    }
+    const nameFile = i === 0 ? 'letter-name-a.mp3' : `letter-names/${upper.toLowerCase()}.mp3`;
+    check(`${L}: 字母名称播放独立 MP3，绝不调用 TTS（无 capital）`,
+      au.some((u) => u.includes(nameFile)) && sp.length === 0 &&
+      !sp.some((t) => /capital|uppercase|lowercase/i.test(t)), JSON.stringify({ au, sp }));
 
-    // 字母音：pending 时绝不播放例词/字母名；p01 的 /æ/ 用独立音素 MP3
+    // 字母音：全部播放独立音素 MP3，绝不用例词/字母名/IPA 字符兜底
     await page.evaluate(reset);
     await guide.nth(1).click();
     await page.waitForTimeout(120);
     sp = await page.evaluate(spoken); au = await page.evaluate(audioPlays);
-    if (i === 0) {
-      check(`${L}: 字母音 /æ/ 播放独立音素 MP3（letter-sound-ae.mp3）`,
-        au.some((u) => u.includes('letter-sound-ae.mp3')) && sp.length === 0, JSON.stringify({ au, sp }));
-    } else {
-      const banned = ['ball', 'cat', 'dog', 'fish', 'hat', 'jam', 'leg', 'dad', 'fan', 'pig', upper];
-      check(`${L}: 字母音 ${SOUND_IPA[i]} 无独立录音时明确 pending，不播放任何例词/字母名`,
-        sp.length === 0 && au.length === 0 && !banned.some((w) => sp.includes(w)),
-        JSON.stringify({ sp, au, state: gi[1].state }));
-    }
+    const soundFile = i === 0 ? 'letter-sound-ae.mp3' : `phonemes/${PHONEME_KEYS[i].split('.').pop()}.mp3`;
+    const banned = ['ball', 'cat', 'dog', 'fish', 'hat', 'jam', 'leg', 'dad', 'fan', 'pig', upper];
+    check(`${L}: 字母音 ${SOUND_IPA[i]} 实际播放独立音素 MP3，不用例词/字母名/IPA 字符`,
+      sp.length === 0 && au.length === 1 && au[0].includes(soundFile) &&
+      !banned.some((w) => sp.includes(w)), JSON.stringify({ sp, au, state: gi[1].state }));
 
     // 例词：word 映射与调用参数
     const exBtns = page.locator('#ph-stages .ph-example .ph-speak');
@@ -215,13 +209,10 @@ function buttonInfo(locator) {
     await stepBtns.first().click();
     await page.waitForTimeout(100);
     sp = await page.evaluate(spoken); au = await page.evaluate(audioPlays);
-    if (i === 0) {
-      check(`${L}: 步骤5 /æ/ 播放独立音素 MP3`,
-        au.some((u) => u.includes('letter-sound-ae.mp3')) && sp.length === 0, JSON.stringify({ au, sp }));
-    } else {
-      check(`${L}: 步骤5 音素喇叭不播放 dog/dad/ball 等例词，也不朗读音标符号`,
-        sp.length === 0 && au.length === 0 && !sp.some((t) => IPA_CHARS.test(t)), JSON.stringify({ sp, au }));
-    }
+    check(`${L}: 步骤5 喇叭实际播放与「听字母音」相同的音素 MP3，不播放例词/音标符号`,
+      sp.length === 0 && au.length === 1 && au[0].includes(soundFile) &&
+      !sp.some((t) => IPA_CHARS.test(t)) && au[0].includes('/assets/audio/'),
+      JSON.stringify({ sp, au, soundFile }));
 
     // 9. 快速连续点击：每次先停止上一条，不发生音频重叠
     await page.evaluate(() => { window.__spoken = []; window.__audioPlays = []; window.__speechCancel = 0; });
@@ -235,15 +226,16 @@ function buttonInfo(locator) {
       spoken: window.__spoken.slice(), cancel: window.__speechCancel,
       audios: window.__audioPlays.slice(),
     }));
-    if (i === 0) {
-      // p01 两个按钮均走 MP3：由 stopLearningAudio 逐次停止，不产生 TTS 重叠
-      check(`${L}: 快速连点走 MP3 逐次停止，无 TTS 重叠、无 IPA 朗读`,
-        rapid.audios.length === 3 && rapid.spoken.length === 0, JSON.stringify(rapid));
-    } else {
-      check(`${L}: 快速连点触发 cancel 且朗读文本无 IPA 字符/无例词冒充音素`,
-        rapid.cancel >= 2 && !rapid.spoken.some((t) => IPA_CHARS.test(t)) &&
-        rapid.spoken.length <= 3, JSON.stringify(rapid));
-    }
+    // 字母名称 2 次均走 MP3（逐次停止），例词 1 次走 word/TTS；
+    // 不出现 capital、不把 IPA 字符交给 TTS、不用例词冒充音素、无多段 TTS 重叠。
+    const rapidNameAu = rapid.audios.filter((u) => u.includes(nameFile));
+    check(`${L}: 快速连点逐次停止，字母名称走 MP3/例词走 word，无 capital/IPA 朗读/重叠`,
+      rapidNameAu.length === 2 &&
+      (i === 0
+        ? rapid.audios.length === 3 && rapid.spoken.length === 0 && rapid.audios.some((u) => u.includes('apple.mp3'))
+        : rapid.audios.length === 2 && rapid.cancel >= 1 && rapid.spoken.length <= 1) &&
+      !rapid.spoken.some((t) => IPA_CHARS.test(t) || /capital|uppercase|lowercase/i.test(t)),
+      JSON.stringify(rapid));
 
     if (i === 3) await page.screenshot({ path: OUT + '02_p04_dd_detail.png' });
 
@@ -322,13 +314,30 @@ function buttonInfo(locator) {
     ['apple', 'ant', 'cat', 'map'].every((w) => manifest.entries[`phonics.p01.${w}`]) &&
     aEx.every((x) => x.kind === 'word'), aEx.map((x) => x.key).join(','));
 
-  // 音频资源来源与人工试听确认情况（清单 27 条不变）
-  check('音频清单仍为 27 条已验收 MP3，仅 /æ/ 为独立音素录音',
-    Object.keys(manifest.entries).length === 27 &&
+  // 音频资源来源与人工试听确认情况：原 27 条不变 + 21 条新增，人工听音仍待真机确认
+  const nameEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterName');
+  const soundEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterSound');
+  const newEntries = Object.entries(manifest.entries).filter(([, e]) => e.humanListening);
+  check('音频清单 48 条：原 27 条已验收 MP3 全部保留，新增 21 条独立资源',
+    Object.keys(manifest.entries).length === 48 &&
     manifest.entries['phonics.p01.letterSound'].kind === 'letterSound' &&
     manifest.entries['phonics.p01.letterSound'].ipa === '/æ/' &&
-    !Object.values(manifest.entries).some((e) => e.kind === 'letterSound' && e.ipa !== '/æ/'),
-    manifest.source?.reviewStatus || '');
+    manifest.entries['phonics.p01.letterName'].file === 'phonics/p01/letter-name-a.mp3' &&
+    nameEntries.length === 12 && soundEntries.length === 11 && newEntries.length === 21,
+    `总${Object.keys(manifest.entries).length} 名称${nameEntries.length} 音素${soundEntries.length} 新增${newEntries.length}`);
+  check('10 个独立音素各有专属资源 ID、IPA、裁切来源与时长，C/K 共用 /k/',
+    PHONEME_KEYS.slice(1).every((k) => {
+      const e = manifest.entries[k];
+      return e && e.kind === 'letterSound' && e.ipa && e.file.startsWith('phonics/phonemes/') &&
+        e.durationSec > 0 && /裁/.test(e.source || '');
+    }) && new Set(PHONEME_KEYS.slice(1)).size === 10 &&
+    manifest.entries['phonics.phoneme.k'].ipa === '/k/',
+    PHONEME_KEYS.slice(1).join(','));
+  // 严格区分「资源已登记可播放」与「人工听音确认通过」
+  check('21 条新增音频人工听音状态全部为 pending-iphone-wechat（不得标记通过）',
+    newEntries.length === 21 && newEntries.every(([, e]) => e.humanListening === 'pending-iphone-wechat') &&
+    /人工听音确认/.test(manifest.source?.humanListeningNote || ''),
+    manifest.source?.humanListeningNote || '');
 
   check('无 JS 运行时错误', errors.length === 0, errors.join(' | ') || '无');
   await browser.close();

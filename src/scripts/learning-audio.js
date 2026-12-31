@@ -147,15 +147,26 @@ const PHONEME_ARIA = {
   "/ɑ/": "元音 /ɑ/",
 };
 
-// 字母名称目标：ttsText 恒为单个大写字母（大写/小写名称相同），不追加例词。
-// p01 沿用已验收 MP3 键，其余课使用独立键（清单无 MP3 时由本机 TTS 朗读字母名）。
+// 字母名称的「读音拼写」白名单：TTS 兜底文本只可能是字母名称本身，
+// 绝不是孤立大写字母（iOS 微信 TTS 会把 "B" 读成 "capital B"），
+// 也不是 ball/cat/dog 等例词或中文教学说明文字。
+// A 沿用已验收 MP3；B–L 也已在清单登记独立 MP3，以下仅作最后兜底。
+export const LETTER_NAME_SPOKEN = {
+  A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef",
+  G: "gee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el",
+};
+export function isSafeLetterNameText(text) {
+  return Object.values(LETTER_NAME_SPOKEN).includes(String(text || "").trim());
+}
+
 const LETTER_NAME_TARGETS = Object.fromEntries(
   LETTER_COURSES.map((c) => [
     c.id,
     {
       key: c.id === "p01" ? "phonics.p01.letterName" : `phonics.letterName.${c.letter.toLowerCase()}`,
       ipa: c.nameIpa,
-      ttsText: c.letter,
+      // 只朗读字母名称；不含 capital / uppercase / lowercase、不含例词、不含教学说明。
+      ttsText: LETTER_NAME_SPOKEN[c.letter],
       ariaLabel: `字母名称 ${c.letter}，读作 ${c.nameIpa}`,
       kind: AUDIO_KIND.LETTER_NAME,
       lessonId: c.id,

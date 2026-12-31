@@ -822,10 +822,12 @@ function init() {
           if (status === "tts-fallback") {
             announce("正在使用本机语音朗读，请稍候。");
           } else if (status === AUDIO_STATUS.PHONEME_PENDING) {
-            // 纯辅音/元音音素没有人工听音确认的独立录音：如实告知，不用例词冒充。
+            // 没有独立音素录音时如实告知，不用例词或字母名称冒充。
             announce("这个字母音的独立音素录音还在准备中，暂时不播放。");
           }
         },
+        // 已登记的音素/字母名称资源加载或播放失败：明确提示，不静默当成播放成功。
+        onError: () => announce("音频暂时无法播放，请再点一次或检查网络后重试。"),
       }),
   });
   kidsFunController = createKidsFunController({

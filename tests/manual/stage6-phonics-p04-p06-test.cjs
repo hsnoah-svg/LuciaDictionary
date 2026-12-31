@@ -20,7 +20,18 @@ function check(name, cond, detail = '') {
 
 const TAP = () => {
   window.__spoken = [];
+  window.__audioPlays = [];
   window.__speechCancel = 0;
+  const NativeAudio = window.Audio;
+  if (NativeAudio) {
+    const WA = function (src) {
+      const a = new NativeAudio(src);
+      window.__audioPlays.push(String(src));
+      return a;
+    };
+    WA.prototype = NativeAudio.prototype;
+    window.Audio = WA;
+  }
   const Native = window.SpeechSynthesisUtterance;
   if (Native) {
     const W = function (text) {
@@ -133,25 +144,34 @@ const STAGE_TITLES = [
     })));
     check(`${L.name}: 字母音映射到独立音素键 ${L.phonemeKey}（不是例词/名称键）`,
       keys[0].kind === 'letterName' && keys[1].kind === 'letterSound' &&
-      keys[1].key === L.phonemeKey && keys[1].ipa === L.ipa && keys[1].state === 'pending',
+      keys[1].key === L.phonemeKey && keys[1].ipa === L.ipa && keys[1].state === 'ready',
       JSON.stringify(keys));
 
-    // 3) 点击字母名称按钮：只读单个字母名
-    await page.evaluate(() => { window.__spoken = []; });
+    // 3) 字母名称播放独立 MP3，绝不调用 TTS（消除 capital）
+    await page.evaluate(() => { window.__spoken = []; window.__audioPlays = []; });
     await btns.nth(0).click();
-    await page.waitForTimeout(60);
+    await page.waitForTimeout(80);
     spoken = await page.evaluate(() => window.__spoken.slice());
-    check(`${L.name}: 字母名称按钮只朗读 ${L.names[0]}`, JSON.stringify(spoken) === JSON.stringify(L.names), JSON.stringify(spoken));
+    const nameAu = await page.evaluate(() => window.__audioPlays.slice());
+    check(`${L.name}: 字母名称播放独立 MP3 且不调用 TTS（无 capital/uppercase/lowercase）`,
+      spoken.length === 0 && nameAu.length === 1 &&
+      nameAu[0].includes(`letter-names/${L.names[0].toLowerCase()}.mp3`) &&
+      !spoken.some((t) => /capital|uppercase|lowercase/i.test(t)),
+      JSON.stringify({ spoken, nameAu }));
 
-    // 4) 点击字母音按钮：无人工确认录音时 pending，绝不播放例词/字母名/IPA
-    await page.evaluate(() => { window.__spoken = []; });
+    // 4) 字母音播放独立音素 MP3，不用例词/字母名/IPA 字符
+    await page.evaluate(() => { window.__spoken = []; window.__audioPlays = []; });
     await btns.nth(1).click();
     await page.waitForTimeout(80);
     spoken = await page.evaluate(() => window.__spoken.slice());
-    check(`${L.name}: 字母音 ${L.ipa} 无独立录音时不播放任何例词或字母名`, spoken.length === 0 && !spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify(spoken));
+    const soundAu = await page.evaluate(() => window.__audioPlays.slice());
+    check(`${L.name}: 字母音 ${L.ipa} 实际播放独立音素 MP3，不用例词/字母名/IPA`,
+      spoken.length === 0 && soundAu.length === 1 &&
+      soundAu[0].includes(`phonemes/${L.phonemeKey.split('.').pop()}.mp3`) &&
+      !spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify({ spoken, soundAu }));
 
-    // 5) 连续快速点击名称/例词按钮：每次先取消上一条，不把 IPA 交给 TTS
-    await page.evaluate(() => { window.__spoken = []; window.__speechCancel = 0; });
+    // 5) 连续快速点击名称/例词按钮：每次先停止上一条 MP3，不把 IPA 交给 TTS
+    await page.evaluate(() => { window.__spoken = []; window.__audioPlays = []; window.__speechCancel = 0; });
     const exampleBtn = page.locator('#ph-stages .ph-example .ph-speak').first();
     for (let i = 0; i < 3; i++) {
       await btns.nth(0).click();
@@ -159,8 +179,13 @@ const STAGE_TITLES = [
       await exampleBtn.click();
       await page.waitForTimeout(25);
     }
-    const rapid = await page.evaluate(() => ({ spoken: window.__spoken.slice(), cancel: window.__speechCancel }));
-    check(`${L.name}: 快速连点触发 cancel 且朗读文本均为英文单词/字母名`, rapid.cancel >= 3 && rapid.spoken.length >= 3 && !rapid.spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify(rapid));
+    const rapid = await page.evaluate(() => ({ spoken: window.__spoken.slice(), audios: window.__audioPlays.slice(), cancel: window.__speechCancel }));
+    check(`${L.name}: 快速连点：名称 3 次走 MP3、例词 3 次走 word/TTS，无 IPA 朗读/capital`,
+      rapid.audios.length === 3 &&
+      rapid.audios.every((u) => u.includes(`letter-names/${L.names[0].toLowerCase()}.mp3`)) &&
+      rapid.cancel >= 3 && rapid.spoken.length === 3 &&
+      !rapid.spoken.some((t) => IPA_CHARS.test(t) || /capital|uppercase|lowercase/i.test(t) || t === L.names[0]),
+      JSON.stringify(rapid));
 
     // 6) 例词：数量、拼写拆分、音素、释义、备注与数据一致
     const exDom = await page.locator('#ph-stages .ph-example').count();

@@ -22,6 +22,9 @@ export const KIDS_PHONICS_ASSET_VERSION = "20261231-al12";
 // 不能冒充 D/E/F 三个独立字母课；Aa/Bb/Cc 的完成状态一次性迁移过来。
 export const KIDS_PHONICS_PROGRESS_KEY = "kids-phonics-progress-al";
 const LEGACY_PHONICS_PROGRESS_KEY = "kids-phonics-progress";
+// 旧版合并课完整记录归档键：迁移只把 Aa/Bb/Cc 带进新键，
+// 但旧键的全部原始记录（含 p04–p06 合并课）另存一份，绝不丢弃。
+export const LEGACY_PHONICS_ARCHIVE_KEY = "kids-phonics-progress-legacy-archive";
 
 // 带版本参数的课程 JSON 地址；cacheBuster 非空时追加唯一参数用于强制穿透缓存。
 export function phonicsAssetUrl(cacheBuster = "") {
@@ -87,10 +90,16 @@ export function invalidatePhonicsProgressCache() {
 }
 
 // 旧版合并课进度迁移：只带过 p01–p03 的完成状态，绝不把 D–F/G–I/J–L
-// 三个合并课的 done 记到 D/E/F 等独立字母课上；旧键本身不删除。
+// 三个合并课的 done 记到 D/E/F 等独立字母课上；旧键本身不删除，
+// 且旧键全部原始记录另存归档，保证「不因迁移丢失原有学习记录」。
 function migrateLegacyProgress() {
+  const legacy = readStoredJson(LEGACY_PHONICS_PROGRESS_KEY, null);
+  if (legacy && typeof legacy === "object" && !Array.isArray(legacy)) {
+    if (readStoredJson(LEGACY_PHONICS_ARCHIVE_KEY, null) === null) {
+      writeStoredJson(LEGACY_PHONICS_ARCHIVE_KEY, legacy);
+    }
+  }
   if (readStoredJson(KIDS_PHONICS_PROGRESS_KEY, null) !== null) return;
-  const legacy = readStoredJson(LEGACY_PHONICS_PROGRESS_KEY, {});
   const carried = {};
   for (const id of ["p01", "p02", "p03"]) {
     if (legacy?.[id]) carried[id] = normalizeLesson(legacy[id]);
@@ -98,13 +107,17 @@ function migrateLegacyProgress() {
   writeStoredJson(KIDS_PHONICS_PROGRESS_KEY, carried);
 }
 
+// 从持久层读取最新进度（不读内存缓存），用于写入前合并，
+// 避免 A–L 十二课在快速连续完成或跨标签场景下彼此覆盖。
+function readPersistedProgress() {
+  migrateLegacyProgress();
+  return normalizePhonicsProgress(
+    readStoredJson(KIDS_PHONICS_PROGRESS_KEY, {}),
+  );
+}
+
 export function getPhonicsProgress() {
-  if (!progressCache) {
-    migrateLegacyProgress();
-    progressCache = normalizePhonicsProgress(
-      readStoredJson(KIDS_PHONICS_PROGRESS_KEY, {}),
-    );
-  }
+  if (!progressCache) progressCache = readPersistedProgress();
   return progressCache;
 }
 
@@ -122,11 +135,11 @@ export function getPhonicsSummary() {
   };
 }
 
-// 完成一课：记录答题正确数与总数。correct/total 由控制器在练习结束时汇总。
+// 完成一课：只更新该字母的进度。写入前从持久层读取最新值合并（十二课互不覆盖），
+// 写入后回读校验该课完成状态与其他课状态均已落盘，避免「界面显示完成但重开丢失」。
 export function completeLesson(id, { correct = 0, total = 0 } = {}, now = Date.now()) {
   if (!BATCH_LESSON_IDS.includes(id)) return false;
-  const all = getPhonicsProgress();
-  const prev = all[id] || normalizeLesson(null);
+  const all = readPersistedProgress();
   all[id] = {
     done: true,
     correct: Number.isFinite(Number(correct)) ? Math.max(0, Number(correct)) : 0,
@@ -134,8 +147,22 @@ export function completeLesson(id, { correct = 0, total = 0 } = {}, now = Date.n
     t: now,
   };
   const ok = writeStoredJson(KIDS_PHONICS_PROGRESS_KEY, all);
-  if (!ok) progressCache = null;
-  return ok;
+  if (!ok) {
+    progressCache = null;
+    return false;
+  }
+  // 真实持久化校验：回读 localStorage，确认该课 done 且其余课未被改动。
+  const persisted = normalizePhonicsProgress(
+    readStoredJson(KIDS_PHONICS_PROGRESS_KEY, {}),
+  );
+  const verified = persisted[id]?.done === true &&
+    BATCH_LESSON_IDS.every((other) =>
+      other === id
+        ? true
+        : (persisted[other]?.done === true) === (all[other]?.done === true),
+    );
+  progressCache = verified ? persisted : null;
+  return verified;
 }
 
 // 归一化数据：保留原教学内容字段，只取已开发的六课，不改写任何教学文本。

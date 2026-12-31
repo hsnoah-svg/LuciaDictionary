@@ -9,7 +9,10 @@
     "licenseNote": "本机离线合成，无付费 API、无调用费用、无音频输出限制；引擎不随项目分发。",
     "reviewStatus": "待人工听审（尤其 /æ/ 与 /eɪ/ 区分）",
     "appleNote": "apple 由 Windows SAPI Zira 直接朗读完整单词 'apple' 合成；非音素拼接、非 /æ/ 片段、非字母名称 A。",
-    "conversationNote": "t01/t05 20 句由 Windows SAPI Zira 逐句朗读 v0.4 冻结原句合成，每句一个独立 MP3；原句逐字取自 conversation-curriculum.json。"
+    "conversationNote": "t01/t05 20 句由 Windows SAPI Zira 逐句朗读 v0.4 冻结原句合成，每句一个独立 MP3；原句逐字取自 conversation-curriculum.json。",
+    "letterNameNote": "A 沿用已验收 letter-name-a.mp3；B–L 由同一离线 SAPI Zira 朗读单个大写字母合成，输入不含 capital/uppercase/lowercase，不追加例词。",
+    "phonemeNote": "10 个独立音素沿用 /æ/ 的裁切法，从离线合成真实单词中裁出音素段；纯辅音在元音起始前截止，不额外添加 /ə/ 等元音；C /k/ 与 K /k/ 共用 phonics.phoneme.k。",
+    "humanListeningNote": "以上新增 21 条音频的 humanListening 均为 pending-iphone-wechat：尚未由 iPhone 微信真机人工听音确认，不得标记为通过。"
   },
   "entries": {
     "phonics.p01.letterName": {
@@ -240,6 +243,195 @@
       "topicId": "t05",
       "lineIndex": 10,
       "durationSec": 0.89
+    },
+    "phonics.phoneme.b": {
+      "file": "phonics/phonemes/b.mp3",
+      "label": "字母音 /b/（纯辅音，无 /ə/）",
+      "ipa": "/b/",
+      "kind": "letterSound",
+      "durationSec": 0.05,
+      "source": "Windows SAPI Zira 离线合成真实单词 'bed' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.k": {
+      "file": "phonics/phonemes/k.mp3",
+      "label": "字母音 /k/（纯辅音，无 /ə/）",
+      "ipa": "/k/",
+      "kind": "letterSound",
+      "durationSec": 0.1,
+      "source": "Windows SAPI Zira 离线合成真实单词 'cat' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.d": {
+      "file": "phonics/phonemes/d.mp3",
+      "label": "字母音 /d/（纯辅音，无 /ə/）",
+      "ipa": "/d/",
+      "kind": "letterSound",
+      "durationSec": 0.05,
+      "source": "Windows SAPI Zira 离线合成真实单词 'dad' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.e-short": {
+      "file": "phonics/phonemes/e-short.mp3",
+      "label": "短元音 /ɛ/",
+      "ipa": "/ɛ/",
+      "kind": "letterSound",
+      "durationSec": 0.579,
+      "source": "Windows SAPI Zira 离线合成真实单词 'egg' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.f": {
+      "file": "phonics/phonemes/f.mp3",
+      "label": "字母音 /f/（纯辅音，无 /ə/）",
+      "ipa": "/f/",
+      "kind": "letterSound",
+      "durationSec": 0.14,
+      "source": "Windows SAPI Zira 离线合成真实单词 'fish' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.g": {
+      "file": "phonics/phonemes/g.mp3",
+      "label": "字母音 /ɡ/（纯辅音，无 /ə/）",
+      "ipa": "/ɡ/",
+      "kind": "letterSound",
+      "durationSec": 0.04,
+      "source": "Windows SAPI Zira 离线合成真实单词 'gum' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.h": {
+      "file": "phonics/phonemes/h.mp3",
+      "label": "字母音 /h/（纯辅音，无 /ə/）",
+      "ipa": "/h/",
+      "kind": "letterSound",
+      "durationSec": 0.07,
+      "source": "Windows SAPI Zira 离线合成真实单词 'hat' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.i-short": {
+      "file": "phonics/phonemes/i-short.mp3",
+      "label": "短元音 /ɪ/",
+      "ipa": "/ɪ/",
+      "kind": "letterSound",
+      "durationSec": 0.44,
+      "source": "Windows SAPI Zira 离线合成真实单词 'igloo' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.j-sound": {
+      "file": "phonics/phonemes/j-sound.mp3",
+      "label": "字母音 /dʒ/（纯辅音，无 /ə/）",
+      "ipa": "/dʒ/",
+      "kind": "letterSound",
+      "durationSec": 0.09,
+      "source": "Windows SAPI Zira 离线合成真实单词 'jam' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.phoneme.l": {
+      "file": "phonics/phonemes/l.mp3",
+      "label": "字母音 /l/（纯辅音，无 /ə/）",
+      "ipa": "/l/",
+      "kind": "letterSound",
+      "durationSec": 0.09,
+      "source": "Windows SAPI Zira 离线合成真实单词 'leg' 后裁出音素段（非 TTS 读 IPA、非字母名称、非例词整词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.b": {
+      "file": "phonics/letter-names/b.mp3",
+      "label": "字母名称 B",
+      "ipa": "/biː/",
+      "kind": "letterName",
+      "durationSec": 0.303,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.c": {
+      "file": "phonics/letter-names/c.mp3",
+      "label": "字母名称 C",
+      "ipa": "/siː/",
+      "kind": "letterName",
+      "durationSec": 0.415,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.d": {
+      "file": "phonics/letter-names/d.mp3",
+      "label": "字母名称 D",
+      "ipa": "/diː/",
+      "kind": "letterName",
+      "durationSec": 0.347,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.e": {
+      "file": "phonics/letter-names/e.mp3",
+      "label": "字母名称 E",
+      "ipa": "/iː/",
+      "kind": "letterName",
+      "durationSec": 0.274,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.f": {
+      "file": "phonics/letter-names/f.mp3",
+      "label": "字母名称 F",
+      "ipa": "/ɛf/",
+      "kind": "letterName",
+      "durationSec": 0.431,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.g": {
+      "file": "phonics/letter-names/g.mp3",
+      "label": "字母名称 G",
+      "ipa": "/dʒiː/",
+      "kind": "letterName",
+      "durationSec": 0.381,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.h": {
+      "file": "phonics/letter-names/h.mp3",
+      "label": "字母名称 H",
+      "ipa": "/eɪtʃ/",
+      "kind": "letterName",
+      "durationSec": 0.48,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.i": {
+      "file": "phonics/letter-names/i.mp3",
+      "label": "字母名称 I",
+      "ipa": "/aɪ/",
+      "kind": "letterName",
+      "durationSec": 0.271,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.j": {
+      "file": "phonics/letter-names/j.mp3",
+      "label": "字母名称 J",
+      "ipa": "/dʒeɪ/",
+      "kind": "letterName",
+      "durationSec": 0.372,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.k": {
+      "file": "phonics/letter-names/k.mp3",
+      "label": "字母名称 K",
+      "ipa": "/keɪ/",
+      "kind": "letterName",
+      "durationSec": 0.345,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.letterName.l": {
+      "file": "phonics/letter-names/l.mp3",
+      "label": "字母名称 L",
+      "ipa": "/ɛl/",
+      "kind": "letterName",
+      "durationSec": 0.395,
+      "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
     }
   }
 }

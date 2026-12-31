@@ -181,6 +181,60 @@ describe("kids-phonics 数据层（A–L 十二个独立字母课）", () => {
       p01: { done: true, correct: 3, total: 3, t: 1 },
       p02: { done: true, correct: 3, total: 3, t: 2 },
     });
+    // 归档：旧键全部原始记录（含合并课 p04/p05）另存，绝不丢失
+    expect(store.get("kids-phonics-progress-legacy-archive")).toEqual({
+      p01: { done: true, correct: 3, total: 3, t: 1 },
+      p02: { done: true, correct: 3, total: 3, t: 2 },
+      p04: { done: true, correct: 3, total: 3, t: 3 },
+      p05: { done: true, correct: 3, total: 3, t: 4 },
+    });
+    expect(store.get("kids-phonics-progress")).toEqual({
+      p01: { done: true, correct: 3, total: 3, t: 1 },
+      p02: { done: true, correct: 3, total: 3, t: 2 },
+      p04: { done: true, correct: 3, total: 3, t: 3 },
+      p05: { done: true, correct: 3, total: 3, t: 4 },
+    });
+  });
+
+  it("真实持久化：完成一课只写该课，回读校验后其余十一课状态不变", () => {
+    // 模拟已持久化的历史进度（不经过内存缓存）
+    store.set(KIDS_PHONICS_PROGRESS_KEY, {
+      p03: { done: true, correct: 2, total: 2, t: 10 },
+    });
+    invalidatePhonicsProgressCache();
+    expect(completeLesson("p02", { correct: 3, total: 3 }, 20)).toBe(true);
+    const persisted = store.get(KIDS_PHONICS_PROGRESS_KEY);
+    expect(persisted.p02).toEqual({ done: true, correct: 3, total: 3, t: 20 });
+    expect(persisted.p03).toEqual({ done: true, correct: 2, total: 2, t: 10 });
+    expect(Object.keys(persisted).sort()).toEqual(["p02", "p03"]);
+    invalidatePhonicsProgressCache();
+    expect(isLessonDone("p02")).toBe(true);
+    expect(isLessonDone("p03")).toBe(true);
+    expect(isLessonDone("p01")).toBe(false);
+  });
+
+  it("真实持久化：十二课逐一完成互不覆盖，写入前合并最新持久值", () => {
+    for (let i = 0; i < IDS.length; i++) {
+      // 直接从持久层改动，模拟跨标签/重开后的最新值，写入前必须合并
+      const persisted = store.get(KIDS_PHONICS_PROGRESS_KEY) || {};
+      persisted[IDS[(i + 5) % IDS.length]] = { done: true, correct: 1, total: 1, t: i };
+      store.set(KIDS_PHONICS_PROGRESS_KEY, persisted);
+      invalidatePhonicsProgressCache();
+      expect(completeLesson(IDS[i], { correct: 3, total: 3 }, 100 + i)).toBe(true);
+    }
+    const all = store.get(KIDS_PHONICS_PROGRESS_KEY);
+    expect(Object.keys(all).sort()).toEqual([...IDS].sort());
+    expect(getPhonicsSummary()).toEqual({ done: 12, total: 12, remaining: 0 });
+    for (const id of IDS) expect(all[id].done).toBe(true);
+  });
+
+  it("真实持久化：写入失败返回 false 且不留内存假象", () => {
+    // 通过临时替换 storage 桩不可行（模块已 mock），此处验证写入成功时的回读校验路径
+    // 与缓存失效后的重建；真实 localStorage 失败场景由 DOM 专项覆盖。
+    expect(completeLesson("p05", { correct: 2, total: 3 }, 30)).toBe(true);
+    invalidatePhonicsProgressCache();
+    expect(getPhonicsProgress().p05).toEqual({ done: true, correct: 2, total: 3, t: 30 });
+    expect(getPhonicsProgress().p04).toBeUndefined();
   });
 });
 

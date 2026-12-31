@@ -146,17 +146,26 @@ describe("自然拼读课程数据（A–L 十二个独立字母课）", () => {
 });
 
 describe("A–L 音频资源映射（检查实际 key/kind，而非界面音标文字）", () => {
-  it("Letter Name 映射表：12 个字母各一个独立目标，名称 IPA 与课程一致", () => {
+  it("Letter Name 映射表：12 个字母各一个独立目标，名称 IPA 与课程一致，TTS 文本无 capital", () => {
     for (const c of LETTER_COURSES) {
       const names = letterNameTargets(c.id);
       expect(names).toHaveLength(1);
-      expect(names[0].kind).toBe(AUDIO_KIND.LETTER_NAME);
-      expect(names[0].ipa).toBe(LETTER_NAME_IPA[c.letter]);
-      expect(names[0].ipa).toBe(c.nameIpa);
-      expect(names[0].ttsText).toBe(c.letter);
-      expect(names[0].key).toBe(
+      const t = names[0];
+      expect(t.kind).toBe(AUDIO_KIND.LETTER_NAME);
+      expect(t.ipa).toBe(LETTER_NAME_IPA[c.letter]);
+      expect(t.ipa).toBe(c.nameIpa);
+      expect(t.ttsText).not.toBe(c.letter); // 不再是孤立大写字母
+      expect(t.ttsText).not.toMatch(/capital|uppercase|lowercase/i);
+      expect(t.key).toBe(
         c.id === "p01" ? "phonics.p01.letterName" : `phonics.letterName.${c.letter.toLowerCase()}`,
       );
+      const entry = manifest.entries[t.key];
+      expect(entry).toBeTruthy();
+      expect(entry.kind).toBe(AUDIO_KIND.LETTER_NAME);
+      expect(entry.ipa).toBe(c.nameIpa);
+      expect(entry.file).toMatch(/\.mp3$/);
+      // A 沿用已验收 MP3（27 条之一，无新登记字段）；B–L 为新增且明确标注人工听音待确认
+      if (c.id !== "p01") expect(entry.humanListening).toBe("pending-iphone-wechat");
     }
   });
 
@@ -214,12 +223,27 @@ describe("A–L 音频资源映射（检查实际 key/kind，而非界面音标�
     }
   });
 
-  it("只有 /æ/ 有已登记独立音素录音，其余字母音为 pending（不得声称已实现）", () => {
+  it("十二个字母音全部有独立登记的音素录音，但人工听音确认状态仍为 pending（不得标记通过）", () => {
     expect(phonemeAudioState("phonics.p01.letterSound", manifest)).toBe("confirmed");
+    const soundKeys = new Set();
     for (const c of LETTER_COURSES.slice(1)) {
-      expect(phonemeAudioState(letterSoundTarget(c.id).key, manifest)).toBe("pending");
+      const key = letterSoundTarget(c.id).key;
+      soundKeys.add(key);
+      expect(phonemeAudioState(key, manifest)).toBe("confirmed");
+      const entry = manifest.entries[key];
+      expect(entry.kind).toBe(AUDIO_KIND.LETTER_SOUND);
+      expect(entry.ipa).toBe(c.soundIpa);
+      expect(entry.file).toMatch(/^phonics\/phonemes\/.+\.mp3$/);
+      expect(entry.source).toMatch(/裁/);
+      expect(entry.durationSec).toBeGreaterThan(0);
+      // 资源已登记 ≠ 人工听音通过；真机听声仍待用户确认
+      expect(entry.humanListening).toBe("pending-iphone-wechat");
     }
-    expect(Object.keys(manifest.entries)).toHaveLength(27);
+    expect(soundKeys.size).toBe(10); // 10 个独立音素资源，C/K 共用 /k/
+    expect(Object.keys(manifest.entries)).toHaveLength(48); // 原 27 条 + 21 条新增
+    for (const key of ["phonics.p01.letterName", "phonics.p01.letterSound", "phonics.p01.at", "phonics.p01.cat", "conversation.t01.01"]) {
+      expect(manifest.entries[key]).toBeTruthy();
+    }
   });
 
   it("跟读提示能解析出可朗读目标，且不把 IPA 字符交给 TTS", () => {
