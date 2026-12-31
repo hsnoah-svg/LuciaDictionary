@@ -1,9 +1,9 @@
 // ---------------------------------------------------------------------------
 // 地道英语口语屋 · 自然拼读数据层（阶段3 第二批）
 // 内容基准：v0.4-sample-final（phonics-curriculum.json）。
-// 已开发 p01(Aa)–p06(J–L) 六课：p01–p03 为前置批次已验收内容（不改写），
-// p04–p06（D–F / G–I / J–L）为 iOS 第一批新增，逐字保留教学内容。
-// 进度仅存课程完成状态与答题结果（本地、无个人信息），复用 storage.js 机制。
+// A–L 十二个独立字母课（p01–p12）：p01–p03（Aa/Bb/Cc）为前置批次已验收内容（不改写），
+// p04–p12（D d–L l）由原 D–F / G–I / J–L 三个合并课合理拆分而来，一字母一课。
+// 进度按课程 ID 独立保存，仅存完成状态与答题结果（本地、无个人信息）。
 // ---------------------------------------------------------------------------
 
 import {
@@ -17,8 +17,11 @@ export const KIDS_PHONICS_ASSET = "assets/phonics-curriculum.json";
 // 课程资源内容版本号：课程 JSON 变更时同步递增。
 // 旧版资源地址（无查询参数）会被 /assets/* 的缓存策略命中，iPhone 微信在部署后
 // 仍可能拿到上一版 3 课 JSON，导致六课列表整体校验失败而空白。
-export const KIDS_PHONICS_ASSET_VERSION = "20261230-p06";
-export const KIDS_PHONICS_PROGRESS_KEY = "kids-phonics-progress";
+export const KIDS_PHONICS_ASSET_VERSION = "20261231-al12";
+// 独立字母课使用新进度键：旧键里 p04–p06 属于「合并课」完成状态，
+// 不能冒充 D/E/F 三个独立字母课；Aa/Bb/Cc 的完成状态一次性迁移过来。
+export const KIDS_PHONICS_PROGRESS_KEY = "kids-phonics-progress-al";
+const LEGACY_PHONICS_PROGRESS_KEY = "kids-phonics-progress";
 
 // 带版本参数的课程 JSON 地址；cacheBuster 非空时追加唯一参数用于强制穿透缓存。
 export function phonicsAssetUrl(cacheBuster = "") {
@@ -26,8 +29,18 @@ export function phonicsAssetUrl(cacheBuster = "") {
   return cacheBuster ? `${base}&_=${cacheBuster}` : base;
 }
 
-// 已开发 p01–p06 六课；p07–p24 在 JSON 里是 outline，不在本批范围。
-export const BATCH_LESSON_IDS = ["p01", "p02", "p03", "p04", "p05", "p06"];
+// A–L 十二个独立字母课，顺序恒为 A→L；p13–p30 为未开发大纲，不在本批范围。
+export const BATCH_LESSON_IDS = [
+  "p01", "p02", "p03", "p04", "p05", "p06",
+  "p07", "p08", "p09", "p10", "p11", "p12",
+];
+export const PHONICS_LETTER_BADGES = [
+  "Aa", "Bb", "Cc", "Dd", "Ee", "Ff",
+  "Gg", "Hh", "Ii", "Jj", "Kk", "Ll",
+];
+export const PHONICS_LESSON_LETTERS = Object.fromEntries(
+  BATCH_LESSON_IDS.map((id, i) => [id, PHONICS_LETTER_BADGES[i]]),
+);
 
 const EIGHT_STAGES = [
   "objectives",
@@ -73,8 +86,21 @@ export function invalidatePhonicsProgressCache() {
   progressCache = null;
 }
 
+// 旧版合并课进度迁移：只带过 p01–p03 的完成状态，绝不把 D–F/G–I/J–L
+// 三个合并课的 done 记到 D/E/F 等独立字母课上；旧键本身不删除。
+function migrateLegacyProgress() {
+  if (readStoredJson(KIDS_PHONICS_PROGRESS_KEY, null) !== null) return;
+  const legacy = readStoredJson(LEGACY_PHONICS_PROGRESS_KEY, {});
+  const carried = {};
+  for (const id of ["p01", "p02", "p03"]) {
+    if (legacy?.[id]) carried[id] = normalizeLesson(legacy[id]);
+  }
+  writeStoredJson(KIDS_PHONICS_PROGRESS_KEY, carried);
+}
+
 export function getPhonicsProgress() {
   if (!progressCache) {
+    migrateLegacyProgress();
     progressCache = normalizePhonicsProgress(
       readStoredJson(KIDS_PHONICS_PROGRESS_KEY, {}),
     );
@@ -195,6 +221,7 @@ export function getLessonList(lessons = []) {
   const progress = getPhonicsProgress();
   return lessons.map((lesson) => ({
     id: lesson.id,
+    letter: PHONICS_LESSON_LETTERS[lesson.id] || lesson.id,
     title: lesson.title,
     titleZh: lesson.titleZh,
     done: progress[lesson.id]?.done === true,

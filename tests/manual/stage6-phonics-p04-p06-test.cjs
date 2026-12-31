@@ -1,4 +1,4 @@
-/* iOS 第一批 · 自然拼读 p04–p06（D–F / G–I / J–L）真实 DOM 交互测试
+/* A–L 结构修正 · 自然拼读 D–L 九课（p04–p12）真实 DOM 交互回归
  * 真实点击 + DOM / localStorage 断言；微信内置浏览器 UA（iPhone）+ 390x844 视口。
  * 说明：TTS 使用桩记录「实际发起的朗读请求」，不等同于真机扬声器出声。
  */
@@ -49,30 +49,15 @@ const TAP = () => {
 const IPA_CHARS = /[æɛɪɡɑʌɒɜːʃʒŋθð]/;
 
 const LESSONS = [
-  {
-    id: 'p04',
-    name: 'D–F',
-    badge: 'D–F',
-    names: ['D', 'E', 'F'],
-    cues: ['dog', 'pen', 'fish'],
-    title: '字母 D d – F f',
-  },
-  {
-    id: 'p05',
-    name: 'G–I',
-    badge: 'G–I',
-    names: ['G', 'H', 'I'],
-    cues: ['bag', 'hat', 'pig'],
-    title: '字母 G g – I i',
-  },
-  {
-    id: 'p06',
-    name: 'J–L',
-    badge: 'J–L',
-    names: ['J', 'K', 'L'],
-    cues: ['jump', 'cat', 'leg'],
-    title: '字母 J j – L l',
-  },
+  { id: 'p04', name: 'Dd', names: ['D'], ipa: '/d/', phonemeKey: 'phonics.phoneme.d', title: '字母 D d：音 /d/' },
+  { id: 'p05', name: 'Ee', names: ['E'], ipa: '/ɛ/', phonemeKey: 'phonics.phoneme.e-short', title: '字母 E e：短音 /ɛ/' },
+  { id: 'p06', name: 'Ff', names: ['F'], ipa: '/f/', phonemeKey: 'phonics.phoneme.f', title: '字母 F f：音 /f/' },
+  { id: 'p07', name: 'Gg', names: ['G'], ipa: '/ɡ/', phonemeKey: 'phonics.phoneme.g', title: '字母 G g：硬音 /ɡ/' },
+  { id: 'p08', name: 'Hh', names: ['H'], ipa: '/h/', phonemeKey: 'phonics.phoneme.h', title: '字母 H h：音 /h/' },
+  { id: 'p09', name: 'Ii', names: ['I'], ipa: '/ɪ/', phonemeKey: 'phonics.phoneme.i-short', title: '字母 I i：短音 /ɪ/' },
+  { id: 'p10', name: 'Jj', names: ['J'], ipa: '/dʒ/', phonemeKey: 'phonics.phoneme.j-sound', title: '字母 J j：音 /dʒ/' },
+  { id: 'p11', name: 'Kk', names: ['K'], ipa: '/k/', phonemeKey: 'phonics.phoneme.k', title: '字母 K k：音 /k/' },
+  { id: 'p12', name: 'Ll', names: ['L'], ipa: '/l/', phonemeKey: 'phonics.phoneme.l', title: '字母 L l：音 /l/' },
 ];
 
 const STAGE_TITLES = [
@@ -107,12 +92,12 @@ const STAGE_TITLES = [
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(400);
   check('拼读页可见', await page.locator('#pg-phonics').isVisible());
-  check('课程列表 6 课', (await page.locator('.ph-course-card').count()) === 6, `实际 ${await page.locator('.ph-course-card').count()}`);
+  check('课程列表 12 课', (await page.locator('.ph-course-card').count()) === 12, `实际 ${await page.locator('.ph-course-card').count()}`);
   const ids = await page.locator('.ph-course-card').evaluateAll((els) => els.map((e) => e.dataset.lesson));
-  check('课程顺序 p01–p06', ids.join(',') === 'p01,p02,p03,p04,p05,p06', ids.join(','));
+  check('课程顺序 p01–p12', ids.join(',') === Array.from({length:12},(_,i)=>`p${String(i+1).padStart(2,'0')}`).join(','), ids.join(','));
   const badges = await page.locator('.ph-course-letter').allInnerTexts();
-  check('徽章文案 Aa/Bb/Cc/D–F/G–I/J–L', badges.join('|') === 'Aa|Bb|Cc|D–F|G–I|J–L', badges.join('|'));
-  check('进度显示 0 / 6', (await page.locator('#ph-progress').innerText()).includes('已完成 0 / 6'), (await page.locator('#ph-progress').innerText()).replace(/\n/g, ' '));
+  check('徽章文案 Aa–Ll 十二个独立字母', badges.join('|') === 'Aa|Bb|Cc|Dd|Ee|Ff|Gg|Hh|Ii|Jj|Kk|Ll', badges.join('|'));
+  check('进度显示 0 / 12', (await page.locator('#ph-progress').innerText()).includes('已完成 0 / 12'), (await page.locator('#ph-progress').innerText()).replace(/\n/g, ' '));
   await page.screenshot({ path: OUT + '01_course_list.png' });
 
   // ===== 旧课 p01–p03 发音按钮不退化 =====
@@ -138,38 +123,44 @@ const STAGE_TITLES = [
     const titles = (await page.locator('#ph-stages .ph-stage-title').allInnerTexts()).map((t) => t.replace(/\s+/g, ''));
     check(`${L.name}: 八大环节齐全`, stageCount === 8 && STAGE_TITLES.every((t, i) => titles[i] && titles[i].includes(t)), titles.join('|'));
 
-    // 2) 发音指导：3 个字母名称 + 3 个字母音按钮
+    // 2) 发音指导：1 个字母名称 + 1 个字母音按钮（一字母一课）
     const btns = page.locator('#ph-stages .ph-guide-speak .ph-speak');
     const btnLabels = await btns.allInnerTexts();
-    check(`${L.name}: 发音指导 6 个按钮（3 名称 + 3 字母音）`, btnLabels.length === 6, btnLabels.join(' / '));
+    check(`${L.name}: 发音指导 2 个按钮（名称 / 字母音）`, btnLabels.length === 2, btnLabels.join(' / '));
+    const keys = await btns.evaluateAll((els) => els.map((e) => ({
+      key: e.dataset.speakTarget, kind: e.dataset.audioKind,
+      ipa: e.dataset.ipa, state: e.dataset.audioState,
+    })));
+    check(`${L.name}: 字母音映射到独立音素键 ${L.phonemeKey}（不是例词/名称键）`,
+      keys[0].kind === 'letterName' && keys[1].kind === 'letterSound' &&
+      keys[1].key === L.phonemeKey && keys[1].ipa === L.ipa && keys[1].state === 'pending',
+      JSON.stringify(keys));
 
-    // 3) 逐个点击字母名称按钮
+    // 3) 点击字母名称按钮：只读单个字母名
     await page.evaluate(() => { window.__spoken = []; });
-    for (let i = 0; i < 3; i++) {
-      await btns.nth(i).click();
-      await page.waitForTimeout(60);
-    }
+    await btns.nth(0).click();
+    await page.waitForTimeout(60);
     spoken = await page.evaluate(() => window.__spoken.slice());
-    check(`${L.name}: 三个字母名称按钮依次朗读 ${L.names.join('/')}`, JSON.stringify(spoken) === JSON.stringify(L.names), JSON.stringify(spoken));
+    check(`${L.name}: 字母名称按钮只朗读 ${L.names[0]}`, JSON.stringify(spoken) === JSON.stringify(L.names), JSON.stringify(spoken));
 
-    // 4) 逐个点击字母音按钮：应读真实单词提示，不读 IPA、不用字母名称冒充
+    // 4) 点击字母音按钮：无人工确认录音时 pending，绝不播放例词/字母名/IPA
     await page.evaluate(() => { window.__spoken = []; });
-    for (let i = 3; i < 6; i++) {
-      await btns.nth(i).click();
-      await page.waitForTimeout(60);
-    }
+    await btns.nth(1).click();
+    await page.waitForTimeout(80);
     spoken = await page.evaluate(() => window.__spoken.slice());
-    check(`${L.name}: 三个字母音按钮朗读提示词 ${L.cues.join('/')}`, JSON.stringify(spoken) === JSON.stringify(L.cues), JSON.stringify(spoken));
-    check(`${L.name}: 字母音朗读文本不含 IPA 字符`, !spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify(spoken));
+    check(`${L.name}: 字母音 ${L.ipa} 无独立录音时不播放任何例词或字母名`, spoken.length === 0 && !spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify(spoken));
 
-    // 5) 连续快速点击：每次先取消上一条，不把 IPA 交给 TTS
+    // 5) 连续快速点击名称/例词按钮：每次先取消上一条，不把 IPA 交给 TTS
     await page.evaluate(() => { window.__spoken = []; window.__speechCancel = 0; });
-    for (let i = 3; i < 6; i++) {
-      await btns.nth(i).click();
+    const exampleBtn = page.locator('#ph-stages .ph-example .ph-speak').first();
+    for (let i = 0; i < 3; i++) {
+      await btns.nth(0).click();
+      await page.waitForTimeout(25);
+      await exampleBtn.click();
       await page.waitForTimeout(25);
     }
     const rapid = await page.evaluate(() => ({ spoken: window.__spoken.slice(), cancel: window.__speechCancel }));
-    check(`${L.name}: 快速连点 6 次发音触发 cancel 且最后一次为 ${L.cues[2]}`, rapid.cancel >= 3 && rapid.spoken[rapid.spoken.length - 1] === L.cues[2], JSON.stringify(rapid));
+    check(`${L.name}: 快速连点触发 cancel 且朗读文本均为英文单词/字母名`, rapid.cancel >= 3 && rapid.spoken.length >= 3 && !rapid.spoken.some((t) => IPA_CHARS.test(t)), JSON.stringify(rapid));
 
     // 6) 例词：数量、拼写拆分、音素、释义、备注与数据一致
     const exDom = await page.locator('#ph-stages .ph-example').count();
@@ -231,7 +222,8 @@ const STAGE_TITLES = [
     const readBtn = page.locator('#ph-stages .ph-readalong .ph-speak').first();
     await readBtn.scrollIntoViewIfNeeded();
     await readBtn.click();
-    await page.waitForTimeout(300);
+    // p08 的跟读链含 /æt/ 的已验收 MP3，需等其 onended 后再检查后续朗读请求
+    await page.waitForTimeout(900);
     const readSpoken = await page.evaluate(() => window.__spoken.slice());
     check(`${L.name}: 跟读按钮发起朗读且文本均为英文单词`, readSpoken.length >= 1 && readSpoken.every((t) => /^[a-z' -]+$/i.test(t)), JSON.stringify(readSpoken));
 
@@ -240,7 +232,7 @@ const STAGE_TITLES = [
     const finishVisible = await page.locator('.ph-finish-card').isVisible();
     const finishText = finishVisible ? await page.locator('.ph-finish-card').innerText() : '';
     check(`${L.name}: 完成奖励卡 + 得分 + 星星`, finishVisible && finishText.includes('答对') && finishText.includes('⭐'), finishText.replace(/\n/g, ' ').slice(0, 60));
-    const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress') || '{}'));
+    const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress-al') || '{}'));
     check(`${L.name}: 进度写入 localStorage（done + 分数）`, prog[L.id] && prog[L.id].done === true && prog[L.id].correct === qa.length && prog[L.id].total === qa.length, JSON.stringify(prog[L.id]));
     await page.screenshot({ path: OUT + `02_${L.id}_finish.png` });
 
@@ -257,7 +249,7 @@ const STAGE_TITLES = [
   await page.waitForTimeout(350);
   const finished = await page.locator('.ph-course-state.finished').count();
   const progText = (await page.locator('#ph-progress').innerText()).replace(/\n/g, ' ');
-  check('刷新后已完成 3 课且显示 3 / 6', finished === 3 && progText.includes('3 / 6'), `${finished} | ${progText}`);
+  check('刷新后已完成 9 课且显示 9 / 12', finished === 9 && progText.includes('9 / 12'), `${finished} | ${progText}`);
   check('已完成的 p01–p03 仍为未完成（互不影响）', await page.locator('.ph-course-card[data-lesson="p01"]').getAttribute('class').then((c) => !c.includes('done')));
 
   // ===== 切页停止：在 p04 点击发音后切换页签，应调用 cancel =====
@@ -284,10 +276,10 @@ const STAGE_TITLES = [
   await page.waitForTimeout(250);
   const afterBack = await page.evaluate(() => window.__speechCancel);
   check('返回课程列表时停止朗读（cancel 增加）且列表可见', afterBack > beforeBack && (await page.locator('#ph-home').isVisible()), `cancel ${beforeBack}→${afterBack}`);
-  await page.locator('.ph-course-card[data-lesson="p06"]').click();
+  await page.locator('.ph-course-card[data-lesson="p12"]').click();
   await page.waitForTimeout(250);
   const againText = await page.locator('.ph-detail-title').innerText();
-  check('切换课程后进入 p06 标题正确', againText.includes('字母 J j – L l'), againText.replace(/\n/g, ' '));
+  check('切换课程后进入 p12 标题正确', againText.includes('字母 L l：音 /l/'), againText.replace(/\n/g, ' '));
   check('重新进入后答题区未保留上一课已锁定状态（可重新作答）', (await page.locator('#ph-stages .ph-feedback.ok').count()) === 0);
 
   // ===== 横向溢出 =====
@@ -301,24 +293,24 @@ const STAGE_TITLES = [
   await p2.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p2.locator('#nav-phonics').click();
   await p2.waitForTimeout(350);
-  await p2.locator('.ph-course-card[data-lesson="p05"]').click();
+  await p2.locator('.ph-course-card[data-lesson="p08"]').click();
   await p2.waitForTimeout(250);
   const q0 = p2.locator('.ph-question').first();
-  // p05 听音辨音答案是 hat，故意选 gift
+  // p08 听音辨音答案是 hat，故意选 gift
   await q0.locator('.ph-option', { hasText: 'gift' }).first().click();
   await q0.locator('.ph-check').click();
   await p2.waitForTimeout(80);
   const fb = await q0.locator('.ph-feedback').getAttribute('class');
   const fbText = await q0.locator('.ph-feedback').innerText();
   check('答错显示重试提示并给出正确答案 hat', fb.includes('retry') && fbText.includes('正确答案是 hat'), fbText.slice(0, 60));
-  check('答错不写入完成进度', !(await p2.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress') || '{}').p05)));
+  check('答错不写入完成进度', !(await p2.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress-al') || '{}').p08)));
   await ctx2.close();
 
   check('无 JS 运行错误', errors.length === 0, errors.join(' | ') || '无');
 
   await browser.close();
   const failed = results.filter((r) => !r.ok);
-  console.log('\n==== 汇总（p04–p06）====');
+  console.log('\n==== 汇总（D–L 九课回归）====');
   console.log(`总检查 ${results.length} | 通过 ${results.length - failed.length} | 失败 ${failed.length}`);
   if (failed.length) {
     console.log('失败项:', failed.map((f) => f.name).join(', '));

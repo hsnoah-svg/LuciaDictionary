@@ -77,12 +77,12 @@ async function pickCorrect(page, questionBox) {
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(500);
   check('拼读页可见', await page.locator('#pg-phonics').isVisible());
-  // p04–p06 已上线：列表共 6 课（p01–p06）
-  check('课程列表6课', await page.locator('.ph-course-card').count() === 6, `实际 ${await page.locator('.ph-course-card').count()}`);
+  // A–L 十二个独立字母课（p01–p12）
+  check('课程列表12课', await page.locator('.ph-course-card').count() === 12, `实际 ${await page.locator('.ph-course-card').count()}`);
   const courseIds = await page.locator('.ph-course-card').evaluateAll((els) => els.map((e) => e.dataset.lesson));
-  check('课程为p01–p06', courseIds.join(',') === 'p01,p02,p03,p04,p05,p06', courseIds.join(','));
+  check('课程为 p01–p12 顺序 A→L', courseIds.join(',') === Array.from({length:12},(_,i)=>`p${String(i+1).padStart(2,'0')}`).join(','), courseIds.join(','));
   check('初始全部未完成', await page.locator('.ph-course-state.finished').count() === 0);
-  check('显示学习进度0/6', (await page.locator('#ph-progress').innerText()).includes('0 / 6'));
+  check('显示学习进度0/12', (await page.locator('#ph-progress').innerText()).includes('0 / 12'));
   await page.screenshot({ path: OUT + '01_course_list.png', fullPage: false });
 
   // ===== 逐课验证八大环节 =====
@@ -179,7 +179,7 @@ async function pickCorrect(page, questionBox) {
     check(`${L.name}: 显示得分与星星`, finishText.includes('答对') && finishText.includes('⭐'), finishText.replace(/\n/g, ' ').slice(0, 80));
 
     // 进度保存
-    const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress') || '{}'));
+    const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('kids-phonics-progress-al') || '{}'));
     check(`${L.name}: 完成状态写入localStorage`, prog[L.id] && prog[L.id].done === true, JSON.stringify(prog[L.id]));
 
     // 返回列表
@@ -194,7 +194,7 @@ async function pickCorrect(page, questionBox) {
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(300);
   check('刷新后三课均已完成', await page.locator('.ph-course-state.finished').count() === 3, `实际 ${await page.locator('.ph-course-state.finished').count()}`);
-  check('刷新后进度3/6', (await page.locator('#ph-progress').innerText()).includes('3 / 6'));
+  check('刷新后进度3/12', (await page.locator('#ph-progress').innerText()).includes('3 / 12'));
 
   // ===== 答错反馈与提示（单独场景：新开无进度上下文）=====
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: WECHAT_UA });

@@ -1,8 +1,9 @@
 // ---------------------------------------------------------------------------
 // 地道英语口语屋 · 自然拼读课程控制器（阶段3 第二批）
-// 已开发 p01(Aa)–p06(J–L) 六课：p01–p03 逐字渲染已验收内容（不改写），
-// p04–p06 为 iOS 第一批新增（D–F / G–I / J–L），同样按八大环节渲染。
-// 真实交互：发音(speak)、听音辨音/选择题作答、对错反馈、完成奖励、进度本地保存。
+// A–L 十二个独立字母课：p01–p03 逐字渲染已验收内容（不改写），
+// p04–p12 由原合并课拆分，同样按八大环节渲染，一字母一课、独立进度。
+// 真实交互：字母名称/字母音/例词/拼读四类发音严格分离、听音辨音与选择题作答、
+// 对错反馈、完成奖励、进度本地保存。
 // ---------------------------------------------------------------------------
 
 import {
@@ -15,8 +16,8 @@ import {
 import {
   letterNameTargets,
   letterSoundTargets,
+  phonemeAudioState,
   phonicsStepTarget,
-  phonicsTargetFromIpa,
   phonicsWordTarget,
   readalongTargetsFromPrompt,
 } from "../learning-audio.js";
@@ -35,6 +36,8 @@ function el(tag, className, text) {
 }
 
 // 按钮只接受已解析的发音目标，不接受裸 IPA 字符串或课程编号。
+// data-speak-target / data-audio-kind / data-ipa / data-audio-state 供自动化与真机
+// 检查真实音频资源映射，而不是只检查界面上的音标文字。
 function speakButton(speakTarget, target, label) {
   const targets = (Array.isArray(target) ? target : [target]).filter(Boolean);
   const btn = el("button", "ph-speak", `🔊 ${label || "听发音"}`);
@@ -44,6 +47,16 @@ function speakButton(speakTarget, target, label) {
     : "暂无发音";
   btn.setAttribute("aria-label", aria);
   btn.dataset.speakTarget = targets.map((t) => t.key || t.ttsText).join("|");
+  btn.dataset.audioKind = targets.map((t) => t.kind || "").join("|");
+  btn.dataset.ipa = targets.map((t) => t.ipa || "").join("|");
+  const pending = targets.some(
+    (t) => t.kind === "letterSound" && phonemeAudioState(t.key) === "pending",
+  );
+  btn.dataset.audioState = pending ? "pending" : "ready";
+  if (pending) {
+    btn.classList.add("is-pending");
+    btn.title = "该字母音的独立音素录音待人工听音确认，暂不播放";
+  }
   btn.addEventListener("click", () => {
     if (!targets.length) return;
     speakTarget(targets.length === 1 ? targets[0] : targets);
@@ -57,8 +70,10 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
   const emitTarget = (target) => {
     if (typeof speakTarget === "function") speakTarget(target);
     else if (Array.isArray(target)) {
-      target.forEach((t, i) => setTimeout(() => speak?.(t.ttsText), i * 900));
-    } else if (target) speak?.(target.ttsText);
+      target
+        .filter((t) => t?.ttsText && !(t.kind === "letterSound" && phonemeAudioState(t.key) === "pending"))
+        .forEach((t, i) => setTimeout(() => speak?.(t.ttsText), i * 900));
+    } else if (target?.ttsText) speak?.(target.ttsText);
   };
   let data = null;
   let activeLesson = null;
@@ -91,19 +106,12 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
     if (!list || !data) return;
     list.replaceChildren();
     const items = getLessonList(data.lessons);
-    const letters = {
-      p01: "Aa",
-      p02: "Bb",
-      p03: "Cc",
-      p04: "D–F",
-      p05: "G–I",
-      p06: "J–L",
-    };
     for (const item of items) {
       const card = el("button", "ph-course-card" + (item.done ? " done" : ""));
       card.type = "button";
       card.dataset.lesson = item.id;
-      const badgeText = letters[item.id] || item.id;
+      card.dataset.letter = item.letter;
+      const badgeText = item.letter || item.id;
       const badge = el(
         "span",
         "ph-course-letter" + (badgeText.length > 2 ? " is-wide" : ""),
@@ -489,37 +497,30 @@ export function createKidsPhonicsController({ announce, speak, speakTarget, stop
         }
       }
       box.appendChild(dl);
-      const singleStep = (lesson.blending?.steps || []).find(
-        (s) => String(s.letters || "").length === 1,
-      );
-      // p01–p03：一课一个字母名称 + 一个字母音（沿用原按钮与文案）；
-      // p04–p06：一课三个字母名称 + 三个字母音，全部走 learning-audio 统一目标。
+      // 一字母一课：恰好两个独立教学功能——「听字母名称」与「听字母音」。
+      // 字母名称只读单个字母名；字母音只指向独立音素录音，绝不播放例词或字母名。
       const nameTargets = letterNameTargets(lesson.id);
-      const groupSounds = letterSoundTargets(lesson.id);
-      const soundTargets = groupSounds.length
-        ? groupSounds
-        : [singleStep ? phonicsStepTarget(singleStep, lesson.id) : null].filter(Boolean);
+      const soundTargets = letterSoundTargets(lesson.id);
       if (nameTargets.length || soundTargets.length) {
         const row = el("div", "ph-guide-speak");
         for (const t of nameTargets) {
           row.appendChild(
-            speakButton(
-              emitTarget,
-              t,
-              nameTargets.length === 1 ? "听字母名称" : `听 ${t.ttsText}`,
-            ),
+            speakButton(emitTarget, t, `听字母名称 ${t.letter} ${t.ipa}`),
           );
         }
         for (const t of soundTargets) {
-          row.appendChild(
-            speakButton(
-              emitTarget,
-              t,
-              soundTargets.length === 1 ? "听字母音" : `听 ${t.letter} ${t.ipa}`,
+          row.appendChild(speakButton(emitTarget, t, `听字母音 ${t.ipa}`));
+        }
+        box.appendChild(row);
+        if (soundTargets.some((t) => phonemeAudioState(t.key) === "pending")) {
+          box.appendChild(
+            el(
+              "div",
+              "ph-phoneme-note",
+              "ℹ️ 纯音素需要人工听音确认的独立录音，暂时不播放；不会用 ball、dog、jam 等例词或字母名称代替。",
             ),
           );
         }
-        box.appendChild(row);
       }
     });
 

@@ -14,6 +14,8 @@ export const AUDIO_STATUS = {
   LOAD_FAILED: "load-failed",
   STOPPED: "stopped",
   TTS_FALLBACK: "tts-fallback",
+  // 纯辅音/元音音素没有人工听音确认的独立录音：明确不播放，不伪装成成功。
+  PHONEME_PENDING: "phoneme-pending",
 };
 
 // 播放可观测性：细粒度事件，用于把「JS 调用 play()」「play() Promise 成功」
@@ -30,6 +32,7 @@ export const AUDIO_EVENT = {
   ENDED: "ended",
   ERROR: "error",
   TTS_FALLBACK: "tts-fallback",
+  PHONEME_PENDING: "phoneme-pending",
 };
 
 // 区分资源加载失败、播放被拒绝、解码失败、格式不支持、播放超时。
@@ -55,94 +58,128 @@ export function classifyAudioError(error, mediaErrorCode) {
   return AUDIO_ERROR_KIND.LOAD_FAILED;
 }
 
-// 字母音的 TTS 兜底提示词：只使用含该音素的真实单词，绝不使用 IPA 字符或字母名称。
-// 例：/æ/ 用 cat 提示，不用 "A"（/eɪ/）也不用 "æ"。
-const PHONEME_CUE_WORDS = {
-  "/æ/": { word: "cat", aria: "短元音 /æ/，听 cat 里的 a" },
-  "/b/": { word: "ball", aria: "字母音 /b/，听 ball 里的 b" },
-  "/k/": { word: "cat", aria: "字母音 /k/，听 cat 里的 c" },
-  "/s/": { word: "sun", aria: "字母音 /s/，听 sun 里的 s" },
-  "/t/": { word: "top", aria: "字母音 /t/，听 top 里的 t" },
-  "/p/": { word: "pen", aria: "字母音 /p/，听 pen 里的 p" },
-  "/ɛ/": { word: "pen", aria: "短元音 /ɛ/，听 pen 里的 e" },
-  "/ʌ/": { word: "sun", aria: "短元音 /ʌ/，听 sun 里的 u" },
-  "/ɑ/": { word: "car", aria: "元音 /ɑ/，听 car 里的 a" },
-  "/d/": { word: "dog", aria: "字母音 /d/，听 dog 里的 d" },
-  "/m/": { word: "map", aria: "字母音 /m/，听 map 里的 m" },
-  "/n/": { word: "net", aria: "字母音 /n/，听 net 里的 n" },
-  "/r/": { word: "red", aria: "字母音 /r/，听 red 里的 r" },
-  "/f/": { word: "fish", aria: "字母音 /f/，听 fish 里的 f" },
-  "/ɡ/": { word: "bag", aria: "字母音 /ɡ/，听 bag 里的 g" },
-  "/h/": { word: "hat", aria: "字母音 /h/，听 hat 里的 h" },
-  "/ɪ/": { word: "pig", aria: "短元音 /ɪ/，听 pig 里的 i" },
-  "/dʒ/": { word: "jump", aria: "字母音 /dʒ/，听 jump 里的 j" },
-  "/l/": { word: "leg", aria: "字母音 /l/，听 leg 里的 l" },
+// ---------------------------------------------------------------------------
+// A–L 十二个独立字母课：四类音频目标严格分离
+//   letterName  : 只朗读单个字母名称（A /eɪ/、B /biː/ …），不加 "capital"、不加例词
+//   letterSound : 只播放「独立音素录音」；无经人工听音确认的录音时标记 pending 且不播放，
+//                 绝不退化成 exampleWord 或 letterName，也不把 IPA 字符串交给 TTS
+//   word        : 例词整词发音（apple、dog、jam …）
+//   blend       : 拼读块 / 完整拼读词（at、ad、dad …）
+// 现有 27 个已验收 MP3 的键与映射逐项保留（见 audio-manifest.json）。
+// ---------------------------------------------------------------------------
+
+export const AUDIO_KIND = {
+  LETTER_NAME: "letterName",
+  LETTER_SOUND: "letterSound",
+  WORD: "word",
+  BLEND: "blend",
 };
 
-// 字母名称（不是字母音）只在"字母名称"教学环节使用。
-const LETTER_NAME_TARGETS = {
-  p01: { key: "phonics.p01.letterName", ttsText: "A", ariaLabel: "字母名称 A，读作 /eɪ/" },
-  p02: { key: "phonics.p02.letterName", ttsText: "B", ariaLabel: "字母名称 B，读作 /biː/" },
-  p03: { key: "phonics.p03.letterName", ttsText: "C", ariaLabel: "字母名称 C，读作 /siː/" },
+// 一字母一课，顺序恒为 A→L。
+export const LETTER_COURSES = [
+  { id: "p01", letter: "A", nameIpa: "/eɪ/", soundIpa: "/æ/" },
+  { id: "p02", letter: "B", nameIpa: "/biː/", soundIpa: "/b/" },
+  { id: "p03", letter: "C", nameIpa: "/siː/", soundIpa: "/k/" },
+  { id: "p04", letter: "D", nameIpa: "/diː/", soundIpa: "/d/" },
+  { id: "p05", letter: "E", nameIpa: "/iː/", soundIpa: "/ɛ/" },
+  { id: "p06", letter: "F", nameIpa: "/ɛf/", soundIpa: "/f/" },
+  { id: "p07", letter: "G", nameIpa: "/dʒiː/", soundIpa: "/ɡ/" },
+  { id: "p08", letter: "H", nameIpa: "/eɪtʃ/", soundIpa: "/h/" },
+  { id: "p09", letter: "I", nameIpa: "/aɪ/", soundIpa: "/ɪ/" },
+  { id: "p10", letter: "J", nameIpa: "/dʒeɪ/", soundIpa: "/dʒ/" },
+  { id: "p11", letter: "K", nameIpa: "/keɪ/", soundIpa: "/k/" },
+  { id: "p12", letter: "L", nameIpa: "/ɛl/", soundIpa: "/l/" },
+];
+export const LESSON_LETTERS = Object.fromEntries(
+  LETTER_COURSES.map((c) => [c.id, c.letter]),
+);
+export const LETTER_NAME_IPA = Object.fromEntries(
+  LETTER_COURSES.map((c) => [c.letter, c.nameIpa]),
+);
+export const LETTER_SOUND_IPA = Object.fromEntries(
+  LETTER_COURSES.map((c) => [c.letter, c.soundIpa]),
+);
+
+// 独立音素录音的音频键。/æ/ 复用已验收 MP3 键；其余键目前清单中没有对应录音，
+// 在人工听音确认并登记前一律 pending，不允许用 TTS 提示词或例词顶替。
+const PHONEME_AUDIO_KEYS = {
+  "/æ/": "phonics.p01.letterSound",
+  "/b/": "phonics.phoneme.b",
+  "/k/": "phonics.phoneme.k",
+  "/d/": "phonics.phoneme.d",
+  "/ɛ/": "phonics.phoneme.e-short",
+  "/f/": "phonics.phoneme.f",
+  "/ɡ/": "phonics.phoneme.g",
+  "/h/": "phonics.phoneme.h",
+  "/ɪ/": "phonics.phoneme.i-short",
+  "/dʒ/": "phonics.phoneme.j-sound",
+  "/l/": "phonics.phoneme.l",
+  "/s/": "phonics.phoneme.s",
+  "/t/": "phonics.phoneme.t",
+  "/p/": "phonics.phoneme.p",
+  "/m/": "phonics.phoneme.m",
+  "/n/": "phonics.phoneme.n",
+  "/r/": "phonics.phoneme.r",
+  "/ʌ/": "phonics.phoneme.u-short",
+  "/ɑ/": "phonics.phoneme.o-short",
 };
 
-const LETTER_SOUND_KEYS = {
-  p01: "phonics.p01.letterSound",
-  p02: "phonics.p02.letterSound",
-  p03: "phonics.p03.letterSound",
+// 仅供无障碍标签使用的音素说明（绝不再作为 TTS 朗读文本）。
+const PHONEME_ARIA = {
+  "/æ/": "短元音 /æ/",
+  "/b/": "字母音 /b/",
+  "/k/": "字母音 /k/",
+  "/d/": "字母音 /d/",
+  "/ɛ/": "短元音 /ɛ/",
+  "/f/": "字母音 /f/",
+  "/ɡ/": "字母音 /ɡ/",
+  "/h/": "字母音 /h/",
+  "/ɪ/": "短元音 /ɪ/",
+  "/dʒ/": "字母音 /dʒ/",
+  "/l/": "字母音 /l/",
+  "/s/": "字母音 /s/",
+  "/t/": "字母音 /t/",
+  "/p/": "字母音 /p/",
+  "/m/": "字母音 /m/",
+  "/n/": "字母音 /n/",
+  "/r/": "字母音 /r/",
+  "/ʌ/": "短元音 /ʌ/",
+  "/ɑ/": "元音 /ɑ/",
 };
 
-// 多字母课（p04-p06）一课覆盖三个字母：每个字母的名称各有一个朗读目标，
-// 与 p01-p03 的「一课一个字母名称」保持同一套路由规则（TTS 兜底，不新建 MP3）。
-const LETTER_NAME_GROUPS = {
-  p04: [
-    { key: "phonics.p04.letterName.d", ttsText: "D", ariaLabel: "字母名称 D，读作 /diː/" },
-    { key: "phonics.p04.letterName.e", ttsText: "E", ariaLabel: "字母名称 E，读作 /iː/" },
-    { key: "phonics.p04.letterName.f", ttsText: "F", ariaLabel: "字母名称 F，读作 /ɛf/" },
-  ],
-  p05: [
-    { key: "phonics.p05.letterName.g", ttsText: "G", ariaLabel: "字母名称 G，读作 /dʒiː/" },
-    { key: "phonics.p05.letterName.h", ttsText: "H", ariaLabel: "字母名称 H，读作 /eɪtʃ/" },
-    { key: "phonics.p05.letterName.i", ttsText: "I", ariaLabel: "字母名称 I，读作 /aɪ/" },
-  ],
-  p06: [
-    { key: "phonics.p06.letterName.j", ttsText: "J", ariaLabel: "字母名称 J，读作 /dʒeɪ/" },
-    { key: "phonics.p06.letterName.k", ttsText: "K", ariaLabel: "字母名称 K，读作 /keɪ/" },
-    { key: "phonics.p06.letterName.l", ttsText: "L", ariaLabel: "字母名称 L，读作 /ɛl/" },
-  ],
-};
-
-// 多字母课的字母音：只列本课明确教学的字母音（IPA 指向真实单词提示，不读 IPA 字符）。
-const LETTER_SOUND_GROUPS = {
-  p04: [
-    { letter: "D", ipa: "/d/" },
-    { letter: "E", ipa: "/ɛ/" },
-    { letter: "F", ipa: "/f/" },
-  ],
-  p05: [
-    { letter: "G", ipa: "/ɡ/" },
-    { letter: "H", ipa: "/h/" },
-    { letter: "I", ipa: "/ɪ/" },
-  ],
-  p06: [
-    { letter: "J", ipa: "/dʒ/" },
-    { letter: "K", ipa: "/k/" },
-    { letter: "L", ipa: "/l/" },
-  ],
-};
+// 字母名称目标：ttsText 恒为单个大写字母（大写/小写名称相同），不追加例词。
+// p01 沿用已验收 MP3 键，其余课使用独立键（清单无 MP3 时由本机 TTS 朗读字母名）。
+const LETTER_NAME_TARGETS = Object.fromEntries(
+  LETTER_COURSES.map((c) => [
+    c.id,
+    {
+      key: c.id === "p01" ? "phonics.p01.letterName" : `phonics.letterName.${c.letter.toLowerCase()}`,
+      ipa: c.nameIpa,
+      ttsText: c.letter,
+      ariaLabel: `字母名称 ${c.letter}，读作 ${c.nameIpa}`,
+      kind: AUDIO_KIND.LETTER_NAME,
+      lessonId: c.id,
+      letter: c.letter,
+    },
+  ]),
+);
 
 // 组合音（非单音素）的音频映射与 TTS 兜底文本，来自 v0.4 拼读步骤。
+// p01/p02 的既有键原样保留；其余按「课 + 拼读块」生成稳定键。
 const BLEND_IPA_TARGETS = {
   "/æt/": { key: "phonics.p01.at", ttsText: "at", ariaLabel: "拼读 /æt/，读作 at" },
   "/kæt/": { key: "phonics.p01.cat", ttsText: "cat", ariaLabel: "拼读 /kæt/，读作 cat" },
   "/ɛd/": { key: "phonics.p02.ed", ttsText: "ed", ariaLabel: "拼读 /ɛd/，读作 ed" },
   "/bɛd/": { key: "phonics.p02.bed", ttsText: "bed", ariaLabel: "拼读 /bɛd/，读作 bed" },
-  // p04-p06：先读部分拼读块，再读完整 CVC 词（TTS 兜底，不新增 MP3）。
-  "/æd/": { key: "phonics.p04.ad", ttsText: "ad", ariaLabel: "拼读 /æd/，读作 ad" },
-  "/dæd/": { key: "phonics.p04.dad", ttsText: "dad", ariaLabel: "拼读 /dæd/，读作 dad" },
-  "/hæt/": { key: "phonics.p05.hat", ttsText: "hat", ariaLabel: "拼读 /hæt/，读作 hat" },
-  "/æm/": { key: "phonics.p06.am", ttsText: "am", ariaLabel: "拼读 /æm/，读作 am" },
-  "/dʒæm/": { key: "phonics.p06.jam", ttsText: "jam", ariaLabel: "拼读 /dʒæm/，读作 jam" },
+  // A–L 各课步骤2的拼读块：按课程 JSON 的 letters 一一登记，键与 phonicsStepTarget 一致。
+  "/æd/": { key: "phonics.blend.p04.ad", ttsText: "ad", ariaLabel: "拼读 /æd/，读作 ad" },
+  "/ɛn/": { key: "phonics.blend.p05.en", ttsText: "en", ariaLabel: "拼读 /ɛn/，读作 en" },
+  "/æn/": { key: "phonics.blend.p06.an", ttsText: "an", ariaLabel: "拼读 /æn/，读作 an" },
+  "/ʌm/": { key: "phonics.blend.p07.um", ttsText: "um", ariaLabel: "拼读 /ʌm/，读作 um" },
+  "/ɪɡ/": { key: "phonics.blend.p09.ig", ttsText: "ig", ariaLabel: "拼读 /ɪɡ/，读作 ig" },
+  "/æm/": { key: "phonics.blend.p10.am", ttsText: "am", ariaLabel: "拼读 /æm/，读作 am" },
+  "/ɪd/": { key: "phonics.blend.p11.id", ttsText: "id", ariaLabel: "拼读 /ɪd/，读作 id" },
+  "/ɪp/": { key: "phonics.blend.p12.ip", ttsText: "ip", ariaLabel: "拼读 /ɪp/，读作 ip" },
 };
 
 let manifest = null;
@@ -220,52 +257,66 @@ export function isIpaOnly(text) {
   return Boolean(cleaned) && !/[A-Za-z0-9]/.test(cleaned);
 }
 
+// 纯音素是否存在「独立音素录音」：以清单中登记的 letterSound 条目为唯一依据。
+// 未登记时返回 pending，调用方必须停止播放，不得用 TTS 或例词冒充。
+export function phonemeAudioState(key, source = manifest) {
+  const entry = getAudioEntry(key, source);
+  return entry?.kind === AUDIO_KIND.LETTER_SOUND ? "confirmed" : "pending";
+}
+
 export function cueForIpa(ipa) {
   const key = String(ipa || "").trim();
-  return PHONEME_CUE_WORDS[key] || null;
+  return PHONEME_AUDIO_KEYS[key]
+    ? { aria: PHONEME_ARIA[key] || `字母音 ${key}` }
+    : null;
 }
 
 export function letterNameTarget(lessonId) {
   return LETTER_NAME_TARGETS[lessonId] || null;
 }
 
-// 统一的一课多字母名称目标：p01-p03 仍返回单个旧目标；p04-p06 返回本课三个字母。
+// 一字母一课：每课恰好一个「听字母名称」目标。
 export function letterNameTargets(lessonId) {
-  const single = LETTER_NAME_TARGETS[lessonId];
-  if (single) return [single];
-  const group = LETTER_NAME_GROUPS[lessonId];
-  return group ? group.map((t) => ({ ...t, kind: "letterName", lessonId })) : [];
+  const target = LETTER_NAME_TARGETS[lessonId];
+  return target ? [{ ...target }] : [];
 }
 
-// 多字母课的字母音目标：走 phonicsTargetFromIpa 的真实单词提示，不把 IPA 字符交给 TTS。
+// 一字母一课：每课恰好一个「听字母音」目标（只对应独立音素录音）。
+export function letterSoundTarget(lessonId) {
+  const course = LETTER_COURSES.find((c) => c.id === lessonId);
+  if (!course) return null;
+  return phonemeTarget(course.soundIpa, lessonId);
+}
+
 export function letterSoundTargets(lessonId) {
-  const group = LETTER_SOUND_GROUPS[lessonId];
-  if (!group) return [];
-  return group
-    .map(({ letter, ipa }) => {
-      const target = phonicsTargetFromIpa(ipa, lessonId);
-      return target ? { ...target, letter } : null;
-    })
-    .filter(Boolean);
+  const target = letterSoundTarget(lessonId);
+  return target ? [target] : [];
 }
 
+// 音素目标：key 指向独立音素录音；ttsText 恒为空，保证任何兜底都不会朗读例词或字母名。
+export function phonemeTarget(ipa, lessonId = "") {
+  const key = String(ipa || "").trim();
+  const audioKey = PHONEME_AUDIO_KEYS[key];
+  if (!audioKey) return null;
+  return {
+    key: audioKey,
+    ipa: key,
+    kind: AUDIO_KIND.LETTER_SOUND,
+    lessonId,
+    letter: LESSON_LETTERS[lessonId] || "",
+    ttsText: "",
+    ariaLabel: `${PHONEME_ARIA[key] || `字母音 ${key}`}（独立音素录音）`,
+  };
+}
+
+// IPA -> 目标：组合音走 blend（可朗读拼读块），纯音素走 letterSound（独立录音或 pending）。
 export function phonicsTargetFromIpa(ipa, lessonId = "") {
   const key = String(ipa || "").trim();
   const blend = BLEND_IPA_TARGETS[key];
   if (blend) {
-    return { ...blend, ipa: key, kind: "blend", lessonId };
+    return { ...blend, ipa: key, kind: AUDIO_KIND.BLEND, lessonId };
   }
-  const cue = cueForIpa(key);
-  if (!cue) return null;
-  const norm = key.replace(/^\/|\/$/g, "");
-  return {
-    key: LETTER_SOUND_KEYS[lessonId] || `phonics.ipa.${norm}`,
-    ipa: key,
-    kind: "letterSound",
-    lessonId,
-    ttsText: cue.word,
-    ariaLabel: cue.aria,
-  };
+  return phonemeTarget(key, lessonId);
 }
 
 export function phonicsWordTarget(word, lessonId = "", keySuffix = "") {
@@ -277,7 +328,7 @@ export function phonicsWordTarget(word, lessonId = "", keySuffix = "") {
   return {
     key,
     ipa: "",
-    kind: "word",
+    kind: AUDIO_KIND.WORD,
     lessonId,
     ttsText: w,
     ariaLabel: `朗读 ${w}`,
@@ -301,28 +352,22 @@ export function conversationLineTarget(topicId, lineIndex, text) {
   };
 }
 
+// 步骤5「拼读过程」：单字母步骤显示的音标是什么，喇叭就指向同一音素的独立录音；
+// 绝不播放例词（dog/dad/ball…）、字母名称或 IPA 字符串。
 export function phonicsStepTarget(step, lessonId = "") {
   if (!step) return null;
   const letters = String(step.letters || "").trim();
   const sound = String(step.sound || "").trim();
-  const ipaCue = cueForIpa(sound);
-  if (letters.length === 1 && ipaCue) {
-    return {
-      key: LETTER_SOUND_KEYS[lessonId] || `phonics.ipa.${sound.replace(/^\/|\/$/g, "")}`,
-      ipa: sound,
-      kind: "letterSound",
-      lessonId,
-      // 关键修复：绝不把 IPA 去斜杠后的字符（æ/b/k）交给 TTS。
-      ttsText: ipaCue.word,
-      ariaLabel: ipaCue.aria,
-    };
+  const phoneme = phonemeTarget(sound, lessonId);
+  if (letters.length === 1 && phoneme) {
+    return phoneme;
   }
   if (letters) {
     const blend = BLEND_IPA_TARGETS[sound];
     return {
-      key: blend?.key || `phonics.${lessonId}.${letters.toLowerCase()}`,
+      key: blend?.key || `phonics.blend.${lessonId || "common"}.${letters.toLowerCase()}`,
       ipa: sound,
-      kind: "blend",
+      kind: AUDIO_KIND.BLEND,
       lessonId,
       ttsText: letters,
       ariaLabel: `朗读 ${letters}${sound ? `，${sound}` : ""}`,
@@ -506,10 +551,47 @@ export function playLearningTarget(target, options = {}) {
     onError,
     onStatus,
     onPlayEvent,
+    onPending,
     AudioImpl,
   } = options;
   if (!target) return false;
   const entry = getAudioEntry(target.key, source);
+  // 纯音素只认「独立音素录音」。清单没有登记 => 明确 pending，不播放、不 TTS、
+  // 不朗读例词或字母名称；已登记但加载失败时同样不允许降级到 TTS 词。
+  if (target.kind === AUDIO_KIND.LETTER_SOUND) {
+    if (!entry || entry.kind !== AUDIO_KIND.LETTER_SOUND) {
+      onStatus?.(AUDIO_STATUS.PHONEME_PENDING);
+      emitAudioEvent(options, AUDIO_EVENT.PHONEME_PENDING, {
+        key: target.key,
+        ipa: target.ipa || "",
+      });
+      onPending?.(target);
+      onError?.(new Error("phoneme recording pending human listening review"));
+      return false;
+    }
+    const started = playLearningAudio({ ...entry, key: target.key }, {
+      AudioImpl,
+      onPlayEvent,
+      onEnd,
+      onError: (error) => {
+        onStatus?.(AUDIO_STATUS.PHONEME_PENDING);
+        emitAudioEvent(options, AUDIO_EVENT.PHONEME_PENDING, {
+          key: target.key,
+          ipa: target.ipa || "",
+        });
+        onPending?.(target);
+        onError?.(error);
+      },
+    });
+    if (started) {
+      onStatus?.(AUDIO_STATUS.PLAYING);
+      return true;
+    }
+    onStatus?.(AUDIO_STATUS.PHONEME_PENDING);
+    onPending?.(target);
+    onError?.(new Error("phoneme recording unavailable"));
+    return false;
+  }
   if (entry) {
     const started = playLearningAudio({ ...entry, key: target.key }, {
       AudioImpl,
@@ -527,6 +609,11 @@ export function playLearningTarget(target, options = {}) {
       return true;
     }
   }
+  if (!target.ttsText) {
+    onStatus?.(AUDIO_STATUS.PHONEME_PENDING);
+    onPending?.(target);
+    return false;
+  }
   onStatus?.(AUDIO_STATUS.TTS_FALLBACK);
   return typeof speak === "function" ? speak(target.ttsText, onEnd) : false;
 }
@@ -534,6 +621,7 @@ export function playLearningTarget(target, options = {}) {
 export function playLearningTargets(targets, options = {}) {
   const list = (Array.isArray(targets) ? targets : [targets]).filter(Boolean);
   if (!list.length) return false;
+  const source = options.manifest ?? manifest;
   let index = 0;
   const next = () => {
     if (index >= list.length) {
@@ -541,6 +629,20 @@ export function playLearningTargets(targets, options = {}) {
       return;
     }
     const target = list[index++];
+    // 序列里的 pending 音素直接跳过并继续后续目标，避免整条跟读链停住。
+    if (
+      target.kind === AUDIO_KIND.LETTER_SOUND &&
+      phonemeAudioState(target.key, source) === "pending"
+    ) {
+      options.onStatus?.(AUDIO_STATUS.PHONEME_PENDING);
+      emitAudioEvent(options, AUDIO_EVENT.PHONEME_PENDING, {
+        key: target.key,
+        ipa: target.ipa || "",
+      });
+      options.onPending?.(target);
+      next();
+      return;
+    }
     playLearningTarget(target, { ...options, onEnd: next });
   };
   next();

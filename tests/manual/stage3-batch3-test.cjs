@@ -254,7 +254,7 @@ async function playLevel(page, levelId, { wrongFirst = false } = {}) {
   check('回归:词库仍渲染100词', await page.locator('#kv-list .kv-card').count() === 100, `实际 ${await page.locator('#kv-list .kv-card').count()}`);
   await page.locator('#nav-phonics').click();
   await page.waitForTimeout(350);
-  check('回归:拼读六课仍在', await page.locator('.ph-course-card').count() === 6);
+  check('回归:拼读十二课仍在', await page.locator('.ph-course-card').count() === 12);
   await page.locator('.ph-course-card[data-lesson="p01"]').click();
   await page.waitForTimeout(200);
   check('回归:Aa八大环节仍在', await page.locator('#ph-stages .ph-stage').count() === 8);

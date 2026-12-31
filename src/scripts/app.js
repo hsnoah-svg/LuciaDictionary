@@ -26,6 +26,7 @@ import {
   toggleSentenceSpeech,
 } from "./speech.js";
 import {
+  AUDIO_STATUS,
   getAudioEntry,
   getAudioPlaybackReport,
   loadAudioManifest,
@@ -820,6 +821,9 @@ function init() {
         onStatus: (status) => {
           if (status === "tts-fallback") {
             announce("正在使用本机语音朗读，请稍候。");
+          } else if (status === AUDIO_STATUS.PHONEME_PENDING) {
+            // 纯辅音/元音音素没有人工听音确认的独立录音：如实告知，不用例词冒充。
+            announce("这个字母音的独立音素录音还在准备中，暂时不播放。");
           }
         },
       }),

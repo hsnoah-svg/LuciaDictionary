@@ -1,5 +1,5 @@
 /* iOS 修复批 · 自然拼读课程列表「真实渲染」专项回归
- * 关注点：不是课程 JSON 里有没有数据，而是拼读页 DOM 里是否真的生成六张卡片、
+ * 关注点：不是课程 JSON 里有没有数据，而是拼读页 DOM 里是否真的生成十二张卡片、
  * 卡片可见可点、每课详情八个环节齐全、返回/切页签/刷新后仍正常；
  * 并覆盖本次故障的两个触发条件：旧缓存三课 JSON、课程 JSON 请求失败。
  * 微信内置浏览器 UA（iPhone）+ 390x844 真实点击。
@@ -18,9 +18,15 @@ const LESSONS = [
   { id: 'p01', badge: 'Aa', title: '字母 A a：短音 /æ/' },
   { id: 'p02', badge: 'Bb', title: '字母 B b：音 /b/' },
   { id: 'p03', badge: 'Cc', title: '字母 C c：硬音 /k/ 与软音 /s/' },
-  { id: 'p04', badge: 'D–F', title: '字母 D d – F f：/d/ /ɛ/ /f/' },
-  { id: 'p05', badge: 'G–I', title: '字母 G g – I i：/ɡ/ /h/ /ɪ/' },
-  { id: 'p06', badge: 'J–L', title: '字母 J j – L l：/dʒ/ /k/ /l/' },
+  { id: 'p04', badge: 'Dd', title: '字母 D d：音 /d/' },
+  { id: 'p05', badge: 'Ee', title: '字母 E e：短音 /ɛ/' },
+  { id: 'p06', badge: 'Ff', title: '字母 F f：音 /f/' },
+  { id: 'p07', badge: 'Gg', title: '字母 G g：硬音 /ɡ/' },
+  { id: 'p08', badge: 'Hh', title: '字母 H h：音 /h/' },
+  { id: 'p09', badge: 'Ii', title: '字母 I i：短音 /ɪ/' },
+  { id: 'p10', badge: 'Jj', title: '字母 J j：音 /dʒ/' },
+  { id: 'p11', badge: 'Kk', title: '字母 K k：音 /k/' },
+  { id: 'p12', badge: 'Ll', title: '字母 L l：音 /l/' },
 ];
 
 const results = [];
@@ -97,8 +103,8 @@ async function cardSnapshot(page) {
 
 function assertSixCards(label, snap) {
   check(`${label}：课程列表容器为 flex 且可见`, snap.listDisplay === 'flex', String(snap.listDisplay));
-  check(`${label}：DOM 中真实生成 6 张课程卡片`, snap.cards.length === 6, `实际 ${snap.cards.length}`);
-  check(`${label}：进度区已渲染「已完成 x / 6 课」`, /已完成 \d \/ 6 课/.test(snap.progress), snap.progress);
+  check(`${label}：DOM 中真实生成 12 张课程卡片`, snap.cards.length === 12, `实际 ${snap.cards.length}`);
+  check(`${label}：进度区已渲染「已完成 x / 12 课」`, /已完成 \d+ \/ 12 课/.test(snap.progress), snap.progress);
   for (const L of LESSONS) {
     const c = snap.cards.find((x) => x.id === L.id);
     check(
@@ -140,8 +146,8 @@ const EXPECTED_STAGES = [
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
 
-  // ===== A. 正常网络：六张卡片真实渲染、逐课进入详情、返回、切页签、刷新 =====
-  console.log('\n--- A. 六张课程卡片渲染与交互 ---');
+  // ===== A. 正常网络：十二张卡片真实渲染、逐课进入详情、返回、切页签、刷新 =====
+  console.log('\n--- A. 十二张课程卡片渲染与交互 ---');
   const A = await newPage(browser);
   const page = A.page;
   await page.locator('#nav-phonics').click();
@@ -182,7 +188,7 @@ const EXPECTED_STAGES = [
     await page.waitForTimeout(180);
     check(
       `${L.id} 返回课程列表后首页可见`,
-      (await page.locator('#ph-home').isVisible()) && (await page.locator('.ph-course-card').count()) === 6,
+      (await page.locator('#ph-home').isVisible()) && (await page.locator('.ph-course-card').count()) === 12,
     );
   }
 
@@ -229,11 +235,11 @@ const EXPECTED_STAGES = [
   await C.page.waitForSelector('.ph-course-card', { timeout: 8000 });
   const diagText = await C.page.locator('#audio-diagnostics').innerText().catch(() => '');
   check('?audioDiag=1 时诊断面板出现且包含四状态', diagText.includes('音频诊断') && diagText.includes('手机实际出声'));
-  check('?audioDiag=1 时六张卡片照常渲染', (await C.page.locator('.ph-course-card').count()) === 6);
+  check('?audioDiag=1 时十二张卡片照常渲染', (await C.page.locator('.ph-course-card').count()) === 12);
   await C.page.screenshot({ path: OUT + '05_dev_audio_diag.png', fullPage: false });
   await C.context.close();
 
-  // ===== D. 旧缓存三课 JSON：自动穿透重试后仍渲染六张卡片 =====
+  // ===== D. 旧缓存三课 JSON：自动穿透重试后仍渲染十二张卡片 =====
   console.log('\n--- D. 模拟旧缓存（仅 p01–p03）JSON ---');
   const OLD = (() => {
     const cur = JSON.parse(fs.readFileSync('public/assets/phonics-curriculum.json', 'utf8'));

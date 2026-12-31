@@ -4244,6 +4244,17 @@ textarea#sentence-input::placeholder {
   white-space: nowrap;
 }
 .ph-speak.speaking { background: var(--honey); color: #fff; }
+/* 无人工听音确认的独立音素录音：按钮仍可见可点，但明确标注待接入，不伪装成可播放 */
+.ph-speak.is-pending { border: 1px dashed var(--mute); opacity: 0.78; }
+.ph-phoneme-note {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--mute);
+  background: var(--paper-deep);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+}
 .ph-split { display: flex; gap: 8px; margin-top: 9px; font-size: 0.84rem; align-items: baseline; }
 .ph-split-label { flex: 0 0 62px; font-weight: 700; color: var(--mute); }
 .ph-split-val { color: var(--ink-text); font-weight: 700; letter-spacing: 0.5px; }

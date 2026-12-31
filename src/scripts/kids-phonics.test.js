@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const store = new Map();
-// 可由单个用例替换的课程 JSON 加载实现（默认返回完整六课样例）。
+// 可由单个用例替换的课程 JSON 加载实现（默认返回完整十二课样例）。
 let mockAssetHandler = async () => SAMPLE;
 vi.mock("./storage.js", () => ({
   readStoredJson: (key, fallback) =>
@@ -17,6 +17,8 @@ vi.mock("./storage.js", () => ({
 import {
   KIDS_PHONICS_PROGRESS_KEY,
   BATCH_LESSON_IDS,
+  PHONICS_LETTER_BADGES,
+  PHONICS_LESSON_LETTERS,
   normalizePhonics,
   normalizePhonicsProgress,
   getPhonicsProgress,
@@ -44,22 +46,14 @@ const stage = (id) => ({
   reward: { stars: 3, badge: "字母小达人" },
 });
 
+const IDS = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12"];
 const SAMPLE = {
   meta: { version: "0.4-sample-final" },
-  detailed_lessons: [
-    stage("p01"),
-    stage("p02"),
-    stage("p03"),
-    stage("p04"),
-    stage("p05"),
-    stage("p06"),
-    stage("p07"),
-  ],
+  detailed_lessons: [...IDS, "p13"].map(stage),
 };
-
 const OLD_SAMPLE = {
   meta: { version: "0.4-sample-final" },
-  detailed_lessons: [stage("p01"), stage("p02"), stage("p03")],
+  detailed_lessons: ["p01", "p02", "p03"].map(stage),
 };
 
 beforeEach(() => {
@@ -68,16 +62,30 @@ beforeEach(() => {
   mockAssetHandler = async () => SAMPLE;
 });
 
-describe("kids-phonics 数据层", () => {
-  it("只保留 p01–p06 六课，排除 p07 及之后的大纲课", () => {
+describe("kids-phonics 数据层（A–L 十二个独立字母课）", () => {
+  it("十二课 ID 与 Aa–Ll 徽章顺序恒为 A→L", () => {
+    expect(BATCH_LESSON_IDS).toEqual(IDS);
+    expect(PHONICS_LETTER_BADGES).toEqual([
+      "Aa", "Bb", "Cc", "Dd", "Ee", "Ff",
+      "Gg", "Hh", "Ii", "Jj", "Kk", "Ll",
+    ]);
+    expect(PHONICS_LESSON_LETTERS.p04).toBe("Dd");
+    expect(PHONICS_LESSON_LETTERS.p12).toBe("Ll");
+  });
+
+  it("只保留 p01–p12 十二课，排除 p13 及之后的大纲课", () => {
     const out = normalizePhonics(SAMPLE);
-    expect(out.lessons.map((l) => l.id)).toEqual([
-      "p01",
-      "p02",
-      "p03",
-      "p04",
-      "p05",
-      "p06",
+    expect(out.lessons.map((l) => l.id)).toEqual(IDS);
+  });
+
+  it("课程列表视图按 ID 带出各自字母徽章，且完成状态互不影响", () => {
+    completeLesson("p04");
+    const list = getLessonList(normalizePhonics(SAMPLE).lessons);
+    expect(list).toHaveLength(12);
+    expect(list.map((x) => x.letter)).toEqual(PHONICS_LETTER_BADGES);
+    expect(list.map((x) => x.done)).toEqual([
+      false, false, false, true, false, false,
+      false, false, false, false, false, false,
     ]);
   });
 
@@ -107,20 +115,20 @@ describe("kids-phonics 数据层", () => {
     const a = await loadKidsPhonics();
     const b = await loadKidsPhonics();
     expect(a).toBe(b);
-    expect(a.lessons).toHaveLength(6);
+    expect(a.lessons).toHaveLength(12);
   });
 
-  it("进度归一化只认已开发六课，容错非法数值", () => {
+  it("进度归一化只认十二课，容错非法数值", () => {
     const p = normalizePhonicsProgress({
       p01: { done: true, correct: 2, total: 3, t: 100 },
       p02: { done: "yes", correct: "x", total: -1 },
-      p04: { done: true, correct: 3, total: 3, t: 200 },
-      p07: { done: true },
+      p12: { done: true, correct: 3, total: 3, t: 200 },
+      p13: { done: true },
     });
-    expect(Object.keys(p)).toEqual(["p01", "p02", "p04"]);
+    expect(Object.keys(p)).toEqual(["p01", "p02", "p12"]);
     expect(p.p01).toEqual({ done: true, correct: 2, total: 3, t: 100 });
     expect(p.p02).toEqual({ done: false, correct: 0, total: 0, t: 0 });
-    expect(p.p04).toEqual({ done: true, correct: 3, total: 3, t: 200 });
+    expect(p.p12).toEqual({ done: true, correct: 3, total: 3, t: 200 });
   });
 
   it("完成课程写入进度并可跨读取保留", () => {
@@ -134,35 +142,45 @@ describe("kids-phonics 数据层", () => {
   });
 
   it("完成状态汇总与课程列表", () => {
-    expect(getPhonicsSummary()).toEqual({ done: 0, total: 6, remaining: 6 });
+    expect(getPhonicsSummary()).toEqual({ done: 0, total: 12, remaining: 12 });
     completeLesson("p01");
     completeLesson("p03");
-    expect(getPhonicsSummary()).toEqual({ done: 2, total: 6, remaining: 4 });
-    const lessons = normalizePhonics(SAMPLE).lessons;
-    const list = getLessonList(lessons);
-    expect(list.map((x) => x.done)).toEqual([
-      true,
-      false,
-      true,
-      false,
-      false,
-      false,
-    ]);
+    expect(getPhonicsSummary()).toEqual({ done: 2, total: 12, remaining: 10 });
   });
 
-  it("新增课 p04–p06 可完成并记录进度", () => {
-    expect(completeLesson("p05", { correct: 4, total: 4 })).toBe(true);
-    expect(isLessonDone("p05")).toBe(true);
-    expect(getPhonicsProgress().p05).toMatchObject({
-      done: true,
-      correct: 4,
-      total: 4,
-    });
+  it("D–L 九课各自独立记录进度", () => {
+    for (const id of IDS.slice(3)) {
+      expect(completeLesson(id, { correct: 3, total: 3 })).toBe(true);
+      expect(isLessonDone(id)).toBe(true);
+    }
+    expect(getPhonicsSummary()).toEqual({ done: 9, total: 12, remaining: 3 });
+    expect(isLessonDone("p01")).toBe(false);
+    expect(isLessonDone("p02")).toBe(false);
+    expect(isLessonDone("p03")).toBe(false);
   });
 
   it("拒绝完成未开发课程", () => {
-    expect(completeLesson("p07")).toBe(false);
-    expect(BATCH_LESSON_IDS).not.toContain("p07");
+    expect(completeLesson("p13")).toBe(false);
+    expect(BATCH_LESSON_IDS).not.toContain("p13");
+  });
+
+  it("旧版合并课进度迁移：只带过 Aa/Bb/Cc，不冒充 D/E/F 已完成", () => {
+    store.set("kids-phonics-progress", {
+      p01: { done: true, correct: 3, total: 3, t: 1 },
+      p02: { done: true, correct: 3, total: 3, t: 2 },
+      p04: { done: true, correct: 3, total: 3, t: 3 },
+      p05: { done: true, correct: 3, total: 3, t: 4 },
+    });
+    invalidatePhonicsProgressCache();
+    const p = getPhonicsProgress();
+    expect(p.p01.done).toBe(true);
+    expect(p.p02.done).toBe(true);
+    expect(p.p04).toBeUndefined();
+    expect(p.p05).toBeUndefined();
+    expect(store.get(KIDS_PHONICS_PROGRESS_KEY)).toEqual({
+      p01: { done: true, correct: 3, total: 3, t: 1 },
+      p02: { done: true, correct: 3, total: 3, t: 2 },
+    });
   });
 });
 
@@ -170,14 +188,14 @@ describe("kids-phonics 课程资源加载容错（旧缓存 / 请求失败）", 
   it("课程地址带内容版本号，避免命中旧版无参数缓存", async () => {
     vi.resetModules();
     const mod = await import("./kids-phonics.js");
-    expect(mod.KIDS_PHONICS_ASSET_VERSION).toBeTruthy();
+    expect(mod.KIDS_PHONICS_ASSET_VERSION).toBe("20261231-al12");
     expect(mod.phonicsAssetUrl()).toBe(
       `assets/phonics-curriculum.json?v=${mod.KIDS_PHONICS_ASSET_VERSION}`,
     );
     expect(mod.phonicsAssetUrl("123")).toContain("&_=123");
   });
 
-  it("首次拿到旧版三课 JSON 时自动穿透缓存重试，最终返回完整六课", async () => {
+  it("首次拿到旧版三课 JSON 时自动穿透缓存重试，最终返回完整十二课", async () => {
     vi.resetModules();
     const calls = [];
     mockAssetHandler = async (url, fallback, options) => {
@@ -203,7 +221,7 @@ describe("kids-phonics 课程资源加载容错（旧缓存 / 请求失败）", 
     const mod = await import("./kids-phonics.js");
     expect(await mod.loadKidsPhonics()).toBeNull();
     const d = await mod.loadKidsPhonics();
-    expect(d.lessons).toHaveLength(6);
+    expect(d.lessons).toHaveLength(12);
   });
 
   it("始终只有旧版三课数据时返回部分课程（供页面提示重试），不返回 null", async () => {
