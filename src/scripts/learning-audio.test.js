@@ -55,7 +55,8 @@ const byId = Object.fromEntries(phonicsData.detailed_lessons.map((l) => [l.id, l
 // 精简清单：只保留已验收的 27 条，用于验证「无独立音素录音」时的 pending 保护
 // 与失败提示仍然有效（完整清单已补齐 10 个音素与 11 个字母名称）。
 const LEGACY_KEYS = Object.keys(pilotManifest.entries).filter(
-  (k) => !/^phonics\.phoneme\./.test(k) && !/^phonics\.letterName\./.test(k),
+  (k) => !/^phonics\.phoneme\./.test(k) && !/^phonics\.letterName\./.test(k)
+    && !/^phonics\.blend\./.test(k),
 );
 const legacyManifest = {
   ...pilotManifest,
@@ -136,7 +137,10 @@ describe("A–L 字母名称、字母音与例词音频严格分离", () => {
     for (const k of sounds) expect(names.has(k)).toBe(false);
     expect(LEGACY_KEYS).toHaveLength(27);
     for (const k of LEGACY_KEYS) expect(pilotManifest.entries[k]).toEqual(legacyManifest.entries[k]);
-    expect(Object.keys(pilotManifest.entries)).toHaveLength(48);
+    // 原 48 条（27 已验收 + 21 条 A–L 新增）完整保留；K/L 组合音修复再追加 2 条。
+    expect(Object.keys(pilotManifest.entries)).toHaveLength(50);
+    expect(getAudioEntry("phonics.blend.p11.id", pilotManifest).ipa).toBe("/ɪd/");
+    expect(getAudioEntry("phonics.blend.p12.ip", pilotManifest).ipa).toBe("/ɪp/");
   });
 
   it("禁止例词/字母名冒充字母音：/b/ 不是 ball、/k/ 不是 cat、/d/ 不是 dog", () => {
@@ -397,5 +401,130 @@ describe("方案C 音频优先、pending 保护与降级", () => {
     expect(audioUrl(getAudioEntry("phonics.p01.at", pilotManifest), pilotManifest)).toBe(
       "/assets/audio/phonics/p01/at.mp3",
     );
+  });
+});
+
+// ── K/L 短元音 /ɪ/ 组合音定点修复专项（方案 A）──────────────────────────────
+// 重点：在代码层验证「字母名称 / 字母音素 / 拼读组合音」三层使用不同映射，
+// 不只检查按钮文字或页面显示。
+describe("K/L 组合音修复：三层映射在代码层严格分离", () => {
+  const K_ID = "phonics.blend.p11.id";
+  const L_ID = "phonics.blend.p12.ip";
+  const K_FILE = "/assets/audio/phonics/blends/id.mp3";
+  const L_FILE = "/assets/audio/phonics/blends/ip.mp3";
+
+  it("清单新增两条 blend 组合音：独立资源 ID、IPA、路径、待真机听音状态", () => {
+    for (const [key, ipa, file] of [
+      [K_ID, "/ɪd/", "phonics/blends/id.mp3"],
+      [L_ID, "/ɪp/", "phonics/blends/ip.mp3"],
+    ]) {
+      const e = getAudioEntry(key, pilotManifest);
+      expect(e).toBeTruthy();
+      expect(e.kind).toBe(AUDIO_KIND.BLEND);
+      expect(e.ipa).toBe(ipa);
+      expect(e.file).toBe(file);
+      expect(e.durationSec).toBeGreaterThan(0);
+      expect(e.source).toMatch(/SAPI Zira/);
+      expect(e.source).toMatch(/裁出 .* 组合音段/);
+      expect(e.source).toMatch(/短元音 \/ɪ\//);
+      expect(e.source).toMatch(/非 TTS 读 IPA、非字母名称 I \/aɪ\/、非例词整词/);
+      expect(e.humanListening).toBe("pending-iphone-wechat");
+    }
+    // 原 48 条一条不少；新增恰好两条。
+    expect(Object.keys(pilotManifest.entries)).toHaveLength(50);
+    expect(Object.keys(pilotManifest.entries).filter((k) => k.endsWith(".id") || k.endsWith(".ip")))
+      .toEqual([K_ID, L_ID]);
+  });
+
+  it("K 步骤5 与 L 步骤5：phonicsStepTarget 解析出同一 blend 资源 ID（代码层）", () => {
+    for (const [lessonId, ipa, key] of [["p11", "/ɪd/", K_ID], ["p12", "/ɪp/", L_ID]]) {
+      const l = byId[lessonId];
+      const steps = l.blending.steps;
+      const hit = steps.find((s) => s.sound === ipa);
+      expect(hit, `${lessonId} 课程数据应含 ${ipa} 拼读步骤`).toBeTruthy();
+      const t = phonicsStepTarget(hit, lessonId);
+      expect(t.key).toBe(key);
+      expect(t.kind).toBe(AUDIO_KIND.BLEND);
+      expect(t.ipa).toBe(ipa);
+      // 目标是组合音，绝不是字母名称 I /aɪ/，也不是单音素 letterSound。
+      expect(t.kind).not.toBe(AUDIO_KIND.LETTER_NAME);
+      expect(t.kind).not.toBe(AUDIO_KIND.LETTER_SOUND);
+      expect(t.key).not.toBe(letterNameTarget("p09").key);
+      expect(t.key).not.toBe(letterSoundTarget("p09").key);
+    }
+  });
+
+  it("K/L 步骤7 跟读：readalongTargetsFromPrompt 与步骤5 命中同一资源 ID（代码层）", () => {
+    for (const [lessonId, ipa, key] of [["p11", "/ɪd/", K_ID], ["p12", "/ɪp/", L_ID]]) {
+      const q = byId[lessonId].practice.find((x) => x.type === "跟读");
+      const targets = readalongTargetsFromPrompt(q.prompt, lessonId);
+      const hit = targets.find((t) => t.ipa === ipa);
+      expect(hit, `${lessonId} 跟读提示应含 ${ipa}`).toBeTruthy();
+      expect(hit.key).toBe(key);
+      expect(hit.kind).toBe(AUDIO_KIND.BLEND);
+      expect(hit.key).toBe(phonicsTargetFromIpa(ipa, lessonId).key);
+      expect(targets.some((t) => t.kind === AUDIO_KIND.LETTER_NAME)).toBe(false);
+    }
+  });
+
+  it("修复后实际播放组合音 MP3，绝不调用 TTS 读出 id / ip（字母名称 /aɪ/ 根因）", () => {
+    for (const [key, url] of [[K_ID, K_FILE], [L_ID, L_FILE]]) {
+      const { FakeAudio, instances } = makeAudioImpl("ok");
+      const speak = vi.fn(() => true);
+      const onStatus = vi.fn();
+      const t = { ...phonicsTargetFromIpa(key === K_ID ? "/ɪd/" : "/ɪp/"), key };
+      const started = playLearningTarget(t, {
+        manifest: pilotManifest, speak, onStatus, AudioImpl: FakeAudio,
+      });
+      expect(started).toBe(true);
+      expect(instances).toHaveLength(1);
+      expect(instances[0].url).toBe(url);
+      expect(onStatus).toHaveBeenCalledWith(AUDIO_STATUS.PLAYING);
+      expect(speak).not.toHaveBeenCalled();
+      stopLearningAudio();
+    }
+  });
+
+  it("I 字母名称 /aɪ/ 与 I 短元音 /ɪ/ 在代码层是两个不同映射，未被修复波及", () => {
+    const name = letterNameTarget("p09");
+    const sound = letterSoundTarget("p09");
+    expect(name.kind).toBe(AUDIO_KIND.LETTER_NAME);
+    expect(name.ipa).toBe("/aɪ/");
+    expect(name.key).toBe("phonics.letterName.i");
+    expect(sound.kind).toBe(AUDIO_KIND.LETTER_SOUND);
+    expect(sound.ipa).toBe("/ɪ/");
+    expect(sound.key).toBe("phonics.phoneme.i-short");
+    expect(name.key).not.toBe(sound.key);
+    expect(phonicsTargetFromIpa("/ɪ/").key).toBe(sound.key);
+    expect(phonicsTargetFromIpa("/ɪ/").kind).toBe(AUDIO_KIND.LETTER_SOUND);
+    expect(LETTER_NAME_SPOKEN.I).toBe("eye");
+    expect(isSafeLetterNameText("eye")).toBe(true);
+  });
+
+  it("原有 B–L 字母名称与字母音映射、Aa /æ/、ed / bed 均未改动", () => {
+    expect(getAudioEntry("phonics.p01.letterSound", pilotManifest).ipa).toBe("/æ/");
+    expect(getAudioEntry("phonics.p01.letterName", pilotManifest).file)
+      .toBe("phonics/p01/letter-name-a.mp3");
+    for (const id of ["p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12"]) {
+      expect(phonemeAudioState(letterSoundTarget(id).key, pilotManifest)).toBe("confirmed");
+      expect(getAudioEntry(letterNameTarget(id).key, pilotManifest).kind).toBe(AUDIO_KIND.LETTER_NAME);
+    }
+    // ed / bed 仍是原 TTS 兜底 blend：key 不变、清单仍无 MP3，播放路径不受本次修复影响。
+    for (const [ipa, key, tts] of [["/ɛd/", "phonics.p02.ed", "ed"], ["/bɛd/", "phonics.p02.bed", "bed"]]) {
+      const t = phonicsTargetFromIpa(ipa, "p02");
+      expect(t.key).toBe(key);
+      expect(t.kind).toBe(AUDIO_KIND.BLEND);
+      expect(t.ttsText).toBe(tts);
+      expect(getAudioEntry(key, pilotManifest)).toBeNull();
+    }
+  });
+
+  it("如实记录：/p/ 音素仍为 pending 资源，本次范围不补，且不会误用字母名称", () => {
+    const t = phonicsTargetFromIpa("/p/");
+    expect(t.kind).toBe(AUDIO_KIND.LETTER_SOUND);
+    expect(t.key).toBe("phonics.phoneme.p");
+    expect(phonemeAudioState(t.key, pilotManifest)).toBe("pending");
+    expect(t.ttsText).toBe("");
+    expect(t.key).not.toBe(letterNameTarget("p10").key);
   });
 });

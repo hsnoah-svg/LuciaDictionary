@@ -372,17 +372,21 @@ async function finishLesson(page, byId, id) {
   const nameEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterName');
   const soundEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterSound');
   const newEntries = Object.entries(manifest.entries).filter(([, e]) => e.humanListening);
-  check('清单 48 条：原 27 条已验收 MP3 完整保留，新增 21 条独立资源',
-    Object.keys(manifest.entries).length === 48 && nameEntries.length === 12 &&
-    soundEntries.length === 11 && newEntries.length === 21 &&
+  check('清单 50 条：原 48 条完整保留，新增 2 条 K/L 组合音（共 23 条新增待听音）',
+    Object.keys(manifest.entries).length === 50 && nameEntries.length === 12 &&
+    soundEntries.length === 11 && newEntries.length === 23 &&
+    manifest.entries['phonics.blend.p11.id'].kind === 'blend' &&
+    manifest.entries['phonics.blend.p11.id'].ipa === '/ɪd/' &&
+    manifest.entries['phonics.blend.p12.ip'].kind === 'blend' &&
+    manifest.entries['phonics.blend.p12.ip'].ipa === '/ɪp/' &&
     ['phonics.p01.letterName','phonics.p01.letterSound','phonics.p01.at','phonics.p01.cat','phonics.p01.apple','conversation.t01.01']
       .every((k) => manifest.entries[k]),
     `总${Object.keys(manifest.entries).length} 名称${nameEntries.length} 音素${soundEntries.length} 新增${newEntries.length}`);
   check('C /k/ 与 K /k/ 共用同一音素资源且映射清晰',
     manifest.entries['phonics.phoneme.k'].ipa === '/k/' &&
     PHONEME_KEYS[2] === PHONEME_KEYS[10] && PHONEME_KEYS[2] === 'phonics.phoneme.k');
-  check('21 条新增音频人工听音全部 pending-iphone-wechat（不得标记通过）',
-    newEntries.every(([, e]) => e.humanListening === 'pending-iphone-wechat') &&
+  check('23 条新增音频人工听音全部 pending-iphone-wechat（不得标记通过）',
+    newEntries.length === 23 && newEntries.every(([, e]) => e.humanListening === 'pending-iphone-wechat') &&
     /人工听音确认/.test(manifest.source?.humanListeningNote || ''),
     manifest.source?.humanListeningNote || '');
   check('清单无任何「已人工听音确认/通过」标记',

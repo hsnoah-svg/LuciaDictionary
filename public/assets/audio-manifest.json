@@ -12,7 +12,8 @@
     "conversationNote": "t01/t05 20 句由 Windows SAPI Zira 逐句朗读 v0.4 冻结原句合成，每句一个独立 MP3；原句逐字取自 conversation-curriculum.json。",
     "letterNameNote": "A 沿用已验收 letter-name-a.mp3；B–L 由同一离线 SAPI Zira 朗读单个大写字母合成，输入不含 capital/uppercase/lowercase，不追加例词。",
     "phonemeNote": "10 个独立音素沿用 /æ/ 的裁切法，从离线合成真实单词中裁出音素段；纯辅音在元音起始前截止，不额外添加 /ə/ 等元音；C /k/ 与 K /k/ 共用 phonics.phoneme.k。",
-    "humanListeningNote": "以上新增 21 条音频的 humanListening 均为 pending-iphone-wechat：尚未由 iPhone 微信真机人工听音确认，不得标记为通过。"
+    "humanListeningNote": "以上新增 21 条音频的 humanListening 均为 pending-iphone-wechat：尚未由 iPhone 微信真机人工听音确认，不得标记为通过。",
+    "klBlendNote": "K/L 组合音修复：/ɪd/ 与 /ɪp/ 沿用 /æ/ 与已验收音素的同源同法，从离线 SAPI Zira 合成真实单词 'kid'、'lip' 中裁出短元音 /ɪ/ + 尾辅音的连续段，音源本身不含字母名称 /aɪ/；两条 humanListening 均为 pending-iphone-wechat，尚未经 iPhone 微信真机人工听音确认，不得标记为通过。"
   },
   "entries": {
     "phonics.p01.letterName": {
@@ -431,6 +432,24 @@
       "kind": "letterName",
       "durationSec": 0.395,
       "source": "Windows SAPI Zira 离线朗读单个大写字母（与已验收 letter-name-a.mp3 同源同法，无 capital、无例词）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.blend.p11.id": {
+      "file": "phonics/blends/id.mp3",
+      "label": "拼读 id（短元音 /ɪ/ + /d/）",
+      "ipa": "/ɪd/",
+      "kind": "blend",
+      "durationSec": 0.339,
+      "source": "Windows SAPI Zira 离线合成真实单词 'kid' 后裁出 /ɪd/ 组合音段（短元音 /ɪ/ + 尾辅音，裁掉首辅音；非 TTS 读 IPA、非字母名称 I /aɪ/、非例词整词、不额外添加 /ə/ 等元音）",
+      "humanListening": "pending-iphone-wechat"
+    },
+    "phonics.blend.p12.ip": {
+      "file": "phonics/blends/ip.mp3",
+      "label": "拼读 ip（短元音 /ɪ/ + /p/）",
+      "ipa": "/ɪp/",
+      "kind": "blend",
+      "durationSec": 0.409,
+      "source": "Windows SAPI Zira 离线合成真实单词 'lip' 后裁出 /ɪp/ 组合音段（短元音 /ɪ/ + 尾辅音，裁掉首辅音；非 TTS 读 IPA、非字母名称 I /aɪ/、非例词整词、不额外添加 /ə/ 等元音）",
       "humanListening": "pending-iphone-wechat"
     }
   }

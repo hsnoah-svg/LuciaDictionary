@@ -314,16 +314,20 @@ function buttonInfo(locator) {
     ['apple', 'ant', 'cat', 'map'].every((w) => manifest.entries[`phonics.p01.${w}`]) &&
     aEx.every((x) => x.kind === 'word'), aEx.map((x) => x.key).join(','));
 
-  // 音频资源来源与人工试听确认情况：原 27 条不变 + 21 条新增，人工听音仍待真机确认
+  // 音频资源来源与人工试听确认情况：原 27 条 + 21 条 A–L 新增 + 2 条 K/L 组合音，人工听音仍待真机确认
   const nameEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterName');
   const soundEntries = Object.entries(manifest.entries).filter(([, e]) => e.kind === 'letterSound');
   const newEntries = Object.entries(manifest.entries).filter(([, e]) => e.humanListening);
-  check('音频清单 48 条：原 27 条已验收 MP3 全部保留，新增 21 条独立资源',
-    Object.keys(manifest.entries).length === 48 &&
+  check('音频清单 50 条：原 48 条完整保留，新增 2 条 K/L 组合音（共 23 条新增待听音）',
+    Object.keys(manifest.entries).length === 50 &&
     manifest.entries['phonics.p01.letterSound'].kind === 'letterSound' &&
     manifest.entries['phonics.p01.letterSound'].ipa === '/æ/' &&
     manifest.entries['phonics.p01.letterName'].file === 'phonics/p01/letter-name-a.mp3' &&
-    nameEntries.length === 12 && soundEntries.length === 11 && newEntries.length === 21,
+    nameEntries.length === 12 && soundEntries.length === 11 && newEntries.length === 23 &&
+    manifest.entries['phonics.blend.p11.id'].kind === 'blend' &&
+    manifest.entries['phonics.blend.p11.id'].ipa === '/ɪd/' &&
+    manifest.entries['phonics.blend.p12.ip'].kind === 'blend' &&
+    manifest.entries['phonics.blend.p12.ip'].ipa === '/ɪp/',
     `总${Object.keys(manifest.entries).length} 名称${nameEntries.length} 音素${soundEntries.length} 新增${newEntries.length}`);
   check('10 个独立音素各有专属资源 ID、IPA、裁切来源与时长，C/K 共用 /k/',
     PHONEME_KEYS.slice(1).every((k) => {
@@ -334,8 +338,8 @@ function buttonInfo(locator) {
     manifest.entries['phonics.phoneme.k'].ipa === '/k/',
     PHONEME_KEYS.slice(1).join(','));
   // 严格区分「资源已登记可播放」与「人工听音确认通过」
-  check('21 条新增音频人工听音状态全部为 pending-iphone-wechat（不得标记通过）',
-    newEntries.length === 21 && newEntries.every(([, e]) => e.humanListening === 'pending-iphone-wechat') &&
+  check('23 条新增音频人工听音状态全部为 pending-iphone-wechat（不得标记通过）',
+    newEntries.length === 23 && newEntries.every(([, e]) => e.humanListening === 'pending-iphone-wechat') &&
     /人工听音确认/.test(manifest.source?.humanListeningNote || ''),
     manifest.source?.humanListeningNote || '');
 

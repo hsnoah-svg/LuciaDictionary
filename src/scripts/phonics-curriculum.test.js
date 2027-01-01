@@ -240,7 +240,9 @@ describe("A–L 音频资源映射（检查实际 key/kind，而非界面音标�
       expect(entry.humanListening).toBe("pending-iphone-wechat");
     }
     expect(soundKeys.size).toBe(10); // 10 个独立音素资源，C/K 共用 /k/
-    expect(Object.keys(manifest.entries)).toHaveLength(48); // 原 27 条 + 21 条新增
+    expect(Object.keys(manifest.entries)).toHaveLength(50); // 原 27 条 + 21 条 A–L 新增 + 2 条 K/L 组合音
+    expect(manifest.entries["phonics.blend.p11.id"].kind).toBe("blend");
+    expect(manifest.entries["phonics.blend.p12.ip"].kind).toBe("blend");
     for (const key of ["phonics.p01.letterName", "phonics.p01.letterSound", "phonics.p01.at", "phonics.p01.cat", "conversation.t01.01"]) {
       expect(manifest.entries[key]).toBeTruthy();
     }
