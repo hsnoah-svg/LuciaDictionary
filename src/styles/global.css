@@ -4681,3 +4681,177 @@ textarea#sentence-input::placeholder {
   .kc-key-actions { justify-content: flex-end; }
   .kc-line-btn, .kc-nav-btn, .kc-mark-btn { font-size: 0.8rem; padding: 8px 10px; }
 }
+
+/* ============================================================
+   A 批 · 儿童中文首页 · 学习入口中枢
+   目标：iPhone 微信内首屏就能看懂「学什么 / 从哪开始 / 怎么继续 / 怎么进模块 / 怎么看进度」。
+   复用现有 design system 变量；只新增样式，不改动任何既有选择器。
+   所有入口触摸目标 >= 44px，文本可换行不溢出，底部安全区沿用 .app 既有 padding。
+   ============================================================ */
+.home-entry {
+  margin: 4px 0 22px;
+  box-sizing: border-box;
+}
+.home-entry *,
+.home-entry *::before,
+.home-entry *::after { box-sizing: border-box; }
+
+.he-welcome {
+  background: var(--ink-soft);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.he-hi { margin: 0 0 5px; font-size: 1.02rem; font-weight: 800; color: var(--ink-deep); line-height: 1.45; }
+.he-hi strong { color: var(--ink); }
+.he-lead { margin: 0; font-size: 0.84rem; color: var(--mute); line-height: 1.6; overflow-wrap: anywhere; }
+
+.he-continue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 66px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--ink), var(--ink-deep));
+  color: var(--cream);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-purple-soft);
+  transition: transform 0.16s var(--bounce);
+  -webkit-tap-highlight-color: transparent;
+}
+.he-continue:active { transform: scale(0.985); }
+.he-continue-play {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white-72);
+  color: var(--ink-deep);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+}
+.he-continue-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.he-continue-copy strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.he-continue-copy small { font-size: 0.74rem; opacity: 0.86; line-height: 1.4; overflow-wrap: anywhere; }
+.he-continue-arrow { flex: 0 0 auto; font-size: 1.5rem; line-height: 1; opacity: 0.85; }
+
+.he-section-title {
+  margin: 20px 0 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-deep);
+}
+.he-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.he-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 12px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--cream);
+  box-shadow: var(--card-shadow);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s var(--bounce), box-shadow 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.he-card:active { transform: scale(0.97); box-shadow: var(--card-shadow-hover); }
+.he-card-icon { font-size: 1.5rem; line-height: 1.15; }
+.he-card-name { font-size: 0.92rem; font-weight: 800; color: var(--ink-text); line-height: 1.35; overflow-wrap: anywhere; }
+.he-card-desc { font-size: 0.72rem; color: var(--mute); line-height: 1.4; overflow-wrap: anywhere; }
+
+.he-building {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--cream-2);
+  color: var(--mute);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.he-building em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--honey-text);
+  background: var(--tangerine-soft);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+
+.he-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 6px;
+}
+.he-progress-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 66px;
+  padding: 9px 4px;
+  border: 1.5px solid var(--moss-border);
+  border-radius: var(--r-md);
+  background: var(--moss-soft);
+  text-align: center;
+}
+.he-progress-item strong { font-size: 0.92rem; font-weight: 800; color: var(--moss-text-strong); line-height: 1.3; overflow-wrap: anywhere; }
+.he-progress-item span { font-size: 0.7rem; color: var(--moss-text); line-height: 1.3; }
+
+.home-classic-title {
+  margin: 24px 0 10px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--whisper);
+}
+
+@media (max-width: 380px) {
+  .he-welcome { padding: 12px 13px; }
+  .he-hi { font-size: 0.94rem; }
+  .he-lead { font-size: 0.78rem; }
+  .he-continue { gap: 9px; padding: 10px 11px; }
+  .he-continue-play { flex-basis: 36px; height: 36px; }
+  .he-continue-copy strong { font-size: 0.83rem; }
+  .he-grid { gap: 8px; }
+  .he-card { min-height: 84px; padding: 10px; }
+  .he-card-icon { font-size: 1.35rem; }
+  .he-card-name { font-size: 0.86rem; }
+  .he-card-desc { font-size: 0.68rem; }
+  .he-progress { gap: 6px; }
+  .he-progress-item { min-height: 60px; padding: 8px 2px; }
+  .he-progress-item strong { font-size: 0.82rem; }
+  .he-progress-item span { font-size: 0.66rem; }
+}

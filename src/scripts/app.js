@@ -50,6 +50,7 @@ import { createMissionController } from "./controllers/mission-controller.js";
 import { createKidsVocabController } from "./controllers/kids-vocab-controller.js";
 import { createKidsPhonicsController } from "./controllers/kids-phonics-controller.js";
 import { createKidsFunController } from "./controllers/kids-fun-controller.js";
+import { createHomeController } from "./controllers/home-controller.js";
 import { createNavigationController } from "./controllers/navigation-controller.js";
 import { createSettingsController } from "./controllers/settings-controller.js";
 import { createWordbookController } from "./controllers/wordbook-controller.js";
@@ -77,6 +78,7 @@ let missionCandidates = new Map();
 let missionRefreshTimer = null;
 let missionController = null;
 let navigationController = null;
+let homeController = null;
 let settingsController = null;
 let wordbookController = null;
 let kidsVocabController = null;
@@ -856,6 +858,11 @@ function init() {
     stopSpeech,
     speak,
   });
+  // A 批：首页学习入口中枢，复用既有 navigate 与玩中学子视图切换。
+  homeController = createHomeController({
+    navigate: (page) => navigationController.navigate(page),
+    setKidsFunView: (view) => kidsFunController.setView(view),
+  });
 
   settingsController.setup();
   wordbookController.setup();
@@ -863,6 +870,7 @@ function init() {
   kidsPhonicsController.setup();
   kidsFunController.setup();
   navigationController.setup();
+  homeController.setup();
   subscribeAppState((state, change) => {
     wordbookController.onStateChange(state, change);
     kidsVocabController.onStateChange(state, change);

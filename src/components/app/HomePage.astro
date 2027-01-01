@@ -35,6 +35,91 @@ import {
     </div>
   </section>
 
+  <!--
+    A 批：儿童中文首页 · 学习入口中枢
+    这里只新增「看得到、点得开」的入口区；下方原有的句子输入、拍照识别、
+    单词卡、原句朗读、课堂小练习、学习提示等 DOM 与 id 全部原样保留，
+    以确保既有课程 / 音频 / 测验 / 学习数据 / 页面跳转与自动化测试不回退。
+    所有 data-goto 只指向已经存在且有真实内容的页面；听力训练尚未具备可用入口，
+    因此只标「建设中」，不设置点击后无功能的假入口。
+  -->
+  <section class="home-entry" id="home-entry" aria-label="学习入口">
+    <div class="he-welcome">
+      <p class="he-hi">嗨！欢迎来到 <strong>地道英语口语屋</strong></p>
+      <p class="he-lead">这里可以学发音、认单词、练口语。想学哪个，点一下就开始～</p>
+    </div>
+
+    <button
+      class="he-continue"
+      id="he-continue"
+      data-goto="phonics"
+      type="button"
+    >
+      <span class="he-continue-play" aria-hidden="true">▶</span>
+      <span class="he-continue-copy">
+        <strong id="he-continue-title">还没有学习记录，从自然拼读 Aa 开始吧</strong>
+        <small id="he-continue-sub">跟着字母一课一课学，听一听、读一读</small>
+      </span>
+      <span class="he-continue-arrow" aria-hidden="true">›</span>
+    </button>
+
+    <h2 class="he-section-title">选一个开始学</h2>
+    <div class="he-grid">
+      <button class="he-card" data-goto="phonics" type="button">
+        <span class="he-card-icon" aria-hidden="true">🔤</span>
+        <span class="he-card-name">自然拼读</span>
+        <span class="he-card-desc">Aa–Ll 12 课</span>
+      </button>
+      <button class="he-card" data-goto="vocab" type="button">
+        <span class="he-card-icon" aria-hidden="true">📖</span>
+        <span class="he-card-name">高频词</span>
+        <span class="he-card-desc">100 个小学词</span>
+      </button>
+      <button class="he-card" data-goto="kids-fun" data-sub="conversation" type="button">
+        <span class="he-card-icon" aria-hidden="true">💬</span>
+        <span class="he-card-name">情景口语</span>
+        <span class="he-card-desc">生活里说英语</span>
+      </button>
+      <button class="he-card" data-goto="kids-fun" data-sub="game" type="button">
+        <span class="he-card-icon" aria-hidden="true">🎮</span>
+        <span class="he-card-name">趣味闯关</span>
+        <span class="he-card-desc">一关一关玩</span>
+      </button>
+      <button class="he-card" data-goto="quiz" type="button">
+        <span class="he-card-icon" aria-hidden="true">✏️</span>
+        <span class="he-card-name">单词测验</span>
+        <span class="he-card-desc">用生词本出题</span>
+      </button>
+      <button class="he-card" data-goto="wordbook" type="button">
+        <span class="he-card-icon" aria-hidden="true">⭐</span>
+        <span class="he-card-name">我的生词本</span>
+        <span class="he-card-desc">收藏的词在这</span>
+      </button>
+      <button class="he-card" data-goto="templates" type="button">
+        <span class="he-card-icon" aria-hidden="true">🏫</span>
+        <span class="he-card-name">课堂用语</span>
+        <span class="he-card-desc">老师常说的话</span>
+      </button>
+      <button class="he-card" data-goto="settings" type="button">
+        <span class="he-card-icon" aria-hidden="true">📊</span>
+        <span class="he-card-name">学习记录</span>
+        <span class="he-card-desc">看看学了什么</span>
+      </button>
+    </div>
+
+    <!-- 听力训练：当前没有可用入口，如实标注建设中，不伪装成已完成功能 -->
+    <div class="he-building">
+      <span aria-hidden="true">🎧</span> 听力训练 <em>建设中</em>
+    </div>
+
+    <h2 class="he-section-title">我的学习进度</h2>
+    <div class="he-progress" id="he-progress" aria-label="我的学习进度"></div>
+  </section>
+
+  <div class="home-classic-title" id="home-classic-title">
+    进阶：把课本句子变成单词卡
+  </div>
+
   <div class="input-card">
     <label class="sr-only" for="sentence-input">输入英文句子</label>
     <div class="input-row">

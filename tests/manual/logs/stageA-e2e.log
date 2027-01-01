@@ -1,0 +1,610 @@
+
+> lucia-dictionary@3.1.0 test:e2e
+> playwright test
+
+
+Running 25 tests using 1 worker
+
+  x   1 [chromium-mobile] › tests\e2e\app.spec.js:3:1 › creates local word cards and completes the review loop (4ms)
+  x   2 [chromium-mobile] › tests\e2e\app.spec.js:45:1 › turns a classroom sentence into a contextual learning mission (4ms)
+  x   3 [chromium-mobile] › tests\e2e\app.spec.js:100:1 › exposes accessible navigation and announces dynamic results (4ms)
+  x   4 [chromium-mobile] › tests\e2e\app.spec.js:149:1 › handles OCR through the same-origin endpoint (4ms)
+  x   5 [chromium-mobile] › tests\e2e\app.spec.js:165:1 › keeps uncertain OCR tokens compact until individually confirmed (4ms)
+  x   6 [chromium-mobile] › tests\e2e\app.spec.js:186:1 › starts and analyzes a local sentence while offline (4ms)
+  x   7 [chromium-mobile] › tests\e2e\app.spec.js:216:1 › documents every optional network data flow (4ms)
+  x   8 [chromium-mobile] › tests\e2e\app.spec.js:229:1 › does not load client analytics or set analytics cookies (4ms)
+  x   9 [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /how-to/ remains retired without redirecting (6ms)
+  x  10 [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /accessibility/ remains retired without redirecting (4ms)
+  x  11 [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /search remains retired without redirecting (4ms)
+  x  12 [chromium-mobile] › tests\e2e\app.spec.js:262:1 › never sends a classroom sentence straight to a third party (4ms)
+  x  13 [chromium-mobile] › tests\e2e\app.spec.js:283:1 › labels a template substitution instead of silently rewriting the input (4ms)
+  x  14 [chromium-mobile] › tests\e2e\app.spec.js:296:1 › refuses to replace a long sentence with a partial template match (4ms)
+  x  15 [chromium-mobile] › tests\e2e\app.spec.js:312:1 › keeps a classroom phrase as one card instead of splitting it (9ms)
+  x  16 [chromium-mobile] › tests\e2e\app.spec.js:329:1 › offline-only mode stops offering network lookups (9ms)
+  x  17 [chromium-mobile] › tests\e2e\app.spec.js:350:1 › marking a review answer updates the card in place (9ms)
+  x  18 [chromium-mobile] › tests\e2e\app.spec.js:369:1 › classroom phrase cards expose the authored practice details (8ms)
+  x  19 [chromium-mobile] › tests\e2e\app.spec.js:382:1 › the tab bar is one tab stop with arrow-key navigation (4ms)
+  x  20 [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with Web Locks (5ms)
+  x  21 [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with IndexedDB (4ms)
+  x  22 [chromium-mobile] › tests\e2e\app.spec.js:442:1 › accepts only one answer to a quiz question (4ms)
+  x  23 [chromium-mobile] › tests\e2e\app.spec.js:477:1 › allows IME confirmation before submitting the completed sentence (4ms)
+  x  24 [chromium-mobile] › tests\e2e\app.spec.js:503:1 › keeps a previously visited guide available on offline reload (4ms)
+  x  25 [chromium-mobile] › tests\e2e\app.spec.js:521:1 › revokes an OCR upload while its photo is being compressed (4ms)
+
+
+  1) [chromium-mobile] › tests\e2e\app.spec.js:3:1 › creates local word cards and completes the review loop 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-creates-local-word-cards-and-completes-the-review-loop-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-creates-local-word-cards-and-completes-the-review-loop-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-creates-local-word-cards-and-completes-the-review-loop-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-mobile] › tests\e2e\app.spec.js:45:1 › turns a classroom sentence into a contextual learning mission 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-turns-a-classroom-sent-b56ad-contextual-learning-mission-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-turns-a-classroom-sent-b56ad-contextual-learning-mission-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-turns-a-classroom-sent-b56ad-contextual-learning-mission-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-mobile] › tests\e2e\app.spec.js:100:1 › exposes accessible navigation and announces dynamic results 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-exposes-accessible-nav-7ee83-d-announces-dynamic-results-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-exposes-accessible-nav-7ee83-d-announces-dynamic-results-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-exposes-accessible-nav-7ee83-d-announces-dynamic-results-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-mobile] › tests\e2e\app.spec.js:149:1 › handles OCR through the same-origin endpoint 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-handles-OCR-through-the-same-origin-endpoint-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-handles-OCR-through-the-same-origin-endpoint-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-handles-OCR-through-the-same-origin-endpoint-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-mobile] › tests\e2e\app.spec.js:165:1 › keeps uncertain OCR tokens compact until individually confirmed 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-keeps-uncertain-OCR-to-a40e0-ntil-individually-confirmed-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-keeps-uncertain-OCR-to-a40e0-ntil-individually-confirmed-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-keeps-uncertain-OCR-to-a40e0-ntil-individually-confirmed-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium-mobile] › tests\e2e\app.spec.js:186:1 › starts and analyzes a local sentence while offline 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-starts-and-analyzes-a-local-sentence-while-offline-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-starts-and-analyzes-a-local-sentence-while-offline-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-starts-and-analyzes-a-local-sentence-while-offline-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium-mobile] › tests\e2e\app.spec.js:216:1 › documents every optional network data flow ──
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-documents-every-optional-network-data-flow-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-documents-every-optional-network-data-flow-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-documents-every-optional-network-data-flow-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium-mobile] › tests\e2e\app.spec.js:229:1 › does not load client analytics or set analytics cookies 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-does-not-load-client-analytics-or-set-analytics-cookies-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-does-not-load-client-analytics-or-set-analytics-cookies-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-does-not-load-client-analytics-or-set-analytics-cookies-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /how-to/ remains retired without redirecting 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app--how-to-remains-retired-without-redirecting-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app--how-to-remains-retired-without-redirecting-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app--how-to-remains-retired-without-redirecting-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /accessibility/ remains retired without redirecting 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app--accessibility-remains-retired-without-redirecting-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app--accessibility-remains-retired-without-redirecting-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app--accessibility-remains-retired-without-redirecting-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /search remains retired without redirecting 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app--search-remains-retired-without-redirecting-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app--search-remains-retired-without-redirecting-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app--search-remains-retired-without-redirecting-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium-mobile] › tests\e2e\app.spec.js:262:1 › never sends a classroom sentence straight to a third party 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-never-sends-a-classroo-55e33-e-straight-to-a-third-party-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-never-sends-a-classroo-55e33-e-straight-to-a-third-party-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-never-sends-a-classroo-55e33-e-straight-to-a-third-party-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium-mobile] › tests\e2e\app.spec.js:283:1 › labels a template substitution instead of silently rewriting the input 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-labels-a-template-subs-71d64-ilently-rewriting-the-input-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-labels-a-template-subs-71d64-ilently-rewriting-the-input-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-labels-a-template-subs-71d64-ilently-rewriting-the-input-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [chromium-mobile] › tests\e2e\app.spec.js:296:1 › refuses to replace a long sentence with a partial template match 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-refuses-to-replace-a-l-b6f50-th-a-partial-template-match-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-refuses-to-replace-a-l-b6f50-th-a-partial-template-match-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-refuses-to-replace-a-l-b6f50-th-a-partial-template-match-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [chromium-mobile] › tests\e2e\app.spec.js:312:1 › keeps a classroom phrase as one card instead of splitting it 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-keeps-a-classroom-phra-a614b-ard-instead-of-splitting-it-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-keeps-a-classroom-phra-a614b-ard-instead-of-splitting-it-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-keeps-a-classroom-phra-a614b-ard-instead-of-splitting-it-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [chromium-mobile] › tests\e2e\app.spec.js:329:1 › offline-only mode stops offering network lookups 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-offline-only-mode-stops-offering-network-lookups-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-offline-only-mode-stops-offering-network-lookups-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-offline-only-mode-stops-offering-network-lookups-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [chromium-mobile] › tests\e2e\app.spec.js:350:1 › marking a review answer updates the card in place 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-marking-a-review-answer-updates-the-card-in-place-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-marking-a-review-answer-updates-the-card-in-place-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-marking-a-review-answer-updates-the-card-in-place-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [chromium-mobile] › tests\e2e\app.spec.js:369:1 › classroom phrase cards expose the authored practice details 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-classroom-phrase-cards-014a7-e-authored-practice-details-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-classroom-phrase-cards-014a7-e-authored-practice-details-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-classroom-phrase-cards-014a7-e-authored-practice-details-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [chromium-mobile] › tests\e2e\app.spec.js:382:1 › the tab bar is one tab stop with arrow-key navigation 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-the-tab-bar-is-one-tab-stop-with-arrow-key-navigation-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-the-tab-bar-is-one-tab-stop-with-arrow-key-navigation-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-the-tab-bar-is-one-tab-stop-with-arrow-key-navigation-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with Web Locks 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-preserves-simultaneous-wordbook-edits-with-Web-Locks-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-preserves-simultaneous-wordbook-edits-with-Web-Locks-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-preserves-simultaneous-wordbook-edits-with-Web-Locks-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with IndexedDB 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-preserves-simultaneous-wordbook-edits-with-IndexedDB-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-preserves-simultaneous-wordbook-edits-with-IndexedDB-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-preserves-simultaneous-wordbook-edits-with-IndexedDB-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [chromium-mobile] › tests\e2e\app.spec.js:442:1 › accepts only one answer to a quiz question ─
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-accepts-only-one-answer-to-a-quiz-question-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-accepts-only-one-answer-to-a-quiz-question-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-accepts-only-one-answer-to-a-quiz-question-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [chromium-mobile] › tests\e2e\app.spec.js:477:1 › allows IME confirmation before submitting the completed sentence 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-allows-IME-confirmatio-59728-ting-the-completed-sentence-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-allows-IME-confirmatio-59728-ting-the-completed-sentence-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-allows-IME-confirmatio-59728-ting-the-completed-sentence-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [chromium-mobile] › tests\e2e\app.spec.js:503:1 › keeps a previously visited guide available on offline reload 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-keeps-a-previously-vis-6c8e1-available-on-offline-reload-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-keeps-a-previously-vis-6c8e1-available-on-offline-reload-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-keeps-a-previously-vis-6c8e1-available-on-offline-reload-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [chromium-mobile] › tests\e2e\app.spec.js:521:1 › revokes an OCR upload while its photo is being compressed 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\app-revokes-an-OCR-upload--76e84-s-photo-is-being-compressed-chromium-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-revokes-an-OCR-upload--76e84-s-photo-is-being-compressed-chromium-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-revokes-an-OCR-upload--76e84-s-photo-is-being-compressed-chromium-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25 failed
+    [chromium-mobile] › tests\e2e\app.spec.js:3:1 › creates local word cards and completes the review loop 
+    [chromium-mobile] › tests\e2e\app.spec.js:45:1 › turns a classroom sentence into a contextual learning mission 
+    [chromium-mobile] › tests\e2e\app.spec.js:100:1 › exposes accessible navigation and announces dynamic results 
+    [chromium-mobile] › tests\e2e\app.spec.js:149:1 › handles OCR through the same-origin endpoint ─
+    [chromium-mobile] › tests\e2e\app.spec.js:165:1 › keeps uncertain OCR tokens compact until individually confirmed 
+    [chromium-mobile] › tests\e2e\app.spec.js:186:1 › starts and analyzes a local sentence while offline 
+    [chromium-mobile] › tests\e2e\app.spec.js:216:1 › documents every optional network data flow ───
+    [chromium-mobile] › tests\e2e\app.spec.js:229:1 › does not load client analytics or set analytics cookies 
+    [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /how-to/ remains retired without redirecting ─
+    [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /accessibility/ remains retired without redirecting 
+    [chromium-mobile] › tests\e2e\app.spec.js:250:3 › /search remains retired without redirecting ──
+    [chromium-mobile] › tests\e2e\app.spec.js:262:1 › never sends a classroom sentence straight to a third party 
+    [chromium-mobile] › tests\e2e\app.spec.js:283:1 › labels a template substitution instead of silently rewriting the input 
+    [chromium-mobile] › tests\e2e\app.spec.js:296:1 › refuses to replace a long sentence with a partial template match 
+    [chromium-mobile] › tests\e2e\app.spec.js:312:1 › keeps a classroom phrase as one card instead of splitting it 
+    [chromium-mobile] › tests\e2e\app.spec.js:329:1 › offline-only mode stops offering network lookups 
+    [chromium-mobile] › tests\e2e\app.spec.js:350:1 › marking a review answer updates the card in place 
+    [chromium-mobile] › tests\e2e\app.spec.js:369:1 › classroom phrase cards expose the authored practice details 
+    [chromium-mobile] › tests\e2e\app.spec.js:382:1 › the tab bar is one tab stop with arrow-key navigation 
+    [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with Web Locks 
+    [chromium-mobile] › tests\e2e\app.spec.js:396:3 › preserves simultaneous wordbook edits with IndexedDB 
+    [chromium-mobile] › tests\e2e\app.spec.js:442:1 › accepts only one answer to a quiz question ───
+    [chromium-mobile] › tests\e2e\app.spec.js:477:1 › allows IME confirmation before submitting the completed sentence 
+    [chromium-mobile] › tests\e2e\app.spec.js:503:1 › keeps a previously visited guide available on offline reload 
+    [chromium-mobile] › tests\e2e\app.spec.js:521:1 › revokes an OCR upload while its photo is being compressed 

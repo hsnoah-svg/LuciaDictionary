@@ -1,0 +1,194 @@
+
+--- 1. 12 入口与 8 环节回归 ---
+PASS | 12 张卡片顺序恒为 Aa→Ll | p01:Aa,p02:Bb,p03:Cc,p04:Dd,p05:Ee,p06:Ff,p07:Gg,p08:Hh,p09:Ii,p10:Jj,p11:Kk,p12:Ll
+PASS | 进度初始 0 / 12
+PASS | p01: 详情可打开且八环节齐全 | 环节 8
+PASS | p02: 详情可打开且八环节齐全 | 环节 8
+PASS | p03: 详情可打开且八环节齐全 | 环节 8
+PASS | p04: 详情可打开且八环节齐全 | 环节 8
+PASS | p05: 详情可打开且八环节齐全 | 环节 8
+PASS | p06: 详情可打开且八环节齐全 | 环节 8
+PASS | p07: 详情可打开且八环节齐全 | 环节 8
+PASS | p08: 详情可打开且八环节齐全 | 环节 8
+PASS | p09: 详情可打开且八环节齐全 | 环节 8
+PASS | p10: 详情可打开且八环节齐全 | 环节 8
+PASS | p11: 详情可打开且八环节齐全 | 环节 8
+PASS | p12: 详情可打开且八环节齐全 | 环节 8
+
+--- 2. 十二字母独立进度真实持久化 ---
+PASS | Aa: 完成只写入该课，其余 0 课状态不变（真实 localStorage） | p01
+PASS | Aa: 返回列表后仅已完成课显示 ✅（1 张） | p01
+PASS | Bb: 完成只写入该课，其余 1 课状态不变（真实 localStorage） | p01,p02
+PASS | Bb: 返回列表后仅已完成课显示 ✅（2 张） | p01,p02
+PASS | Cc: 完成只写入该课，其余 2 课状态不变（真实 localStorage） | p01,p02,p03
+PASS | Cc: 返回列表后仅已完成课显示 ✅（3 张） | p01,p02,p03
+PASS | Dd: 完成只写入该课，其余 3 课状态不变（真实 localStorage） | p01,p02,p03,p04
+PASS | Dd: 返回列表后仅已完成课显示 ✅（4 张） | p01,p02,p03,p04
+PASS | Ee: 完成只写入该课，其余 4 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05
+PASS | Ee: 返回列表后仅已完成课显示 ✅（5 张） | p01,p02,p03,p04,p05
+PASS | Ff: 完成只写入该课，其余 5 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06
+PASS | Ff: 返回列表后仅已完成课显示 ✅（6 张） | p01,p02,p03,p04,p05,p06
+PASS | Gg: 完成只写入该课，其余 6 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07
+PASS | Gg: 返回列表后仅已完成课显示 ✅（7 张） | p01,p02,p03,p04,p05,p06,p07
+PASS | Hh: 完成只写入该课，其余 7 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07,p08
+PASS | Hh: 返回列表后仅已完成课显示 ✅（8 张） | p01,p02,p03,p04,p05,p06,p07,p08
+PASS | Ii: 完成只写入该课，其余 8 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07,p08,p09
+PASS | Ii: 返回列表后仅已完成课显示 ✅（9 张） | p01,p02,p03,p04,p05,p06,p07,p08,p09
+PASS | Jj: 完成只写入该课，其余 9 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10
+PASS | Jj: 返回列表后仅已完成课显示 ✅（10 张） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10
+PASS | Kk: 完成只写入该课，其余 10 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11
+PASS | Kk: 返回列表后仅已完成课显示 ✅（11 张） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11
+PASS | Ll: 完成只写入该课，其余 11 课状态不变（真实 localStorage） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12
+PASS | Ll: 返回列表后仅已完成课显示 ✅（12 张） | p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12
+PASS | 十二课全部完成后进度 12 / 12
+PASS | 重新进入 Bb 不重置完成状态（仍显示 ✅ 已完成）
+PASS | 退出课程后 localStorage 12 课完成状态仍在 | 12 课
+PASS | 刷新页面后 12 课完成状态全部保留 | 12 课
+PASS | 刷新后 12 张卡片均为已完成
+PASS | 关闭微信页面重新打开后 12 课完成状态仍存在 | 12 课
+PASS | 重开后进度显示 12 / 12
+PASS | 旧版合并课 ID 兼容：只带过 Aa/Bb/Cc，不冒充 D/E/F 独立课完成 | {"p01":{"done":true,"correct":3,"total":3,"t":1},"p02":{"done":true,"correct":3,"total":3,"t":2}}
+PASS | 迁移不丢失原有学习记录：旧键保留 + 完整归档 | {"p01":{"done":true,"correct":3,"total":3,"t":1},"p02":{"done":true,"correct":3,"total":3,"t":2},"p04":{"done":true,"correct":3,"total":3,"t":3},"p05":{"done":true,"correct":3,"total":3,"t":4}}
+
+--- 3. 十二字母名称映射与实际调用 ---
+PASS | Aa: 字母名称按钮映射独立 letterName 资源（/eɪ/） | {"key":"phonics.p01.letterName","kind":"letterName","ipa":"/eɪ/","state":"ready","label":"🔊 听字母名称 A /eɪ/"}
+PASS | Aa: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/p01/letter-name-a.mp3
+PASS | Aa: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/p01/letter-name-a.mp3"]}
+PASS | Aa: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.p01.letterName
+PASS | Bb: 字母名称按钮映射独立 letterName 资源（/biː/） | {"key":"phonics.letterName.b","kind":"letterName","ipa":"/biː/","state":"ready","label":"🔊 听字母名称 B /biː/"}
+PASS | Bb: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/b.mp3
+PASS | Bb: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/b.mp3"]}
+PASS | Bb: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.b
+PASS | Cc: 字母名称按钮映射独立 letterName 资源（/siː/） | {"key":"phonics.letterName.c","kind":"letterName","ipa":"/siː/","state":"ready","label":"🔊 听字母名称 C /siː/"}
+PASS | Cc: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/c.mp3
+PASS | Cc: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/c.mp3"]}
+PASS | Cc: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.c
+PASS | Dd: 字母名称按钮映射独立 letterName 资源（/diː/） | {"key":"phonics.letterName.d","kind":"letterName","ipa":"/diː/","state":"ready","label":"🔊 听字母名称 D /diː/"}
+PASS | Dd: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/d.mp3
+PASS | Dd: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/d.mp3"]}
+PASS | Dd: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.d
+PASS | Ee: 字母名称按钮映射独立 letterName 资源（/iː/） | {"key":"phonics.letterName.e","kind":"letterName","ipa":"/iː/","state":"ready","label":"🔊 听字母名称 E /iː/"}
+PASS | Ee: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/e.mp3
+PASS | Ee: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/e.mp3"]}
+PASS | Ee: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.e
+PASS | Ff: 字母名称按钮映射独立 letterName 资源（/ɛf/） | {"key":"phonics.letterName.f","kind":"letterName","ipa":"/ɛf/","state":"ready","label":"🔊 听字母名称 F /ɛf/"}
+PASS | Ff: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/f.mp3
+PASS | Ff: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/f.mp3"]}
+PASS | Ff: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.f
+PASS | Gg: 字母名称按钮映射独立 letterName 资源（/dʒiː/） | {"key":"phonics.letterName.g","kind":"letterName","ipa":"/dʒiː/","state":"ready","label":"🔊 听字母名称 G /dʒiː/"}
+PASS | Gg: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/g.mp3
+PASS | Gg: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/g.mp3"]}
+PASS | Gg: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.g
+PASS | Hh: 字母名称按钮映射独立 letterName 资源（/eɪtʃ/） | {"key":"phonics.letterName.h","kind":"letterName","ipa":"/eɪtʃ/","state":"ready","label":"🔊 听字母名称 H /eɪtʃ/"}
+PASS | Hh: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/h.mp3
+PASS | Hh: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/h.mp3"]}
+PASS | Hh: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.h
+PASS | Ii: 字母名称按钮映射独立 letterName 资源（/aɪ/） | {"key":"phonics.letterName.i","kind":"letterName","ipa":"/aɪ/","state":"ready","label":"🔊 听字母名称 I /aɪ/"}
+PASS | Ii: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/i.mp3
+PASS | Ii: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/i.mp3"]}
+PASS | Ii: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.i
+PASS | Jj: 字母名称按钮映射独立 letterName 资源（/dʒeɪ/） | {"key":"phonics.letterName.j","kind":"letterName","ipa":"/dʒeɪ/","state":"ready","label":"🔊 听字母名称 J /dʒeɪ/"}
+PASS | Jj: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/j.mp3
+PASS | Jj: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/j.mp3"]}
+PASS | Jj: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.j
+PASS | Kk: 字母名称按钮映射独立 letterName 资源（/keɪ/） | {"key":"phonics.letterName.k","kind":"letterName","ipa":"/keɪ/","state":"ready","label":"🔊 听字母名称 K /keɪ/"}
+PASS | Kk: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/k.mp3
+PASS | Kk: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/k.mp3"]}
+PASS | Kk: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.k
+PASS | Ll: 字母名称按钮映射独立 letterName 资源（/ɛl/） | {"key":"phonics.letterName.l","kind":"letterName","ipa":"/ɛl/","state":"ready","label":"🔊 听字母名称 L /ɛl/"}
+PASS | Ll: 清单存在同名独立 MP3（非音素/非例词资源） | phonics/letter-names/l.mp3
+PASS | Ll: 点击字母名称实际播放该 MP3，TTS 文本不为孤立大写字母/capital/例词/说明 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/l.mp3"]}
+PASS | Ll: Letter Name 按钮未把教学说明文字传入播放参数 | phonics.letterName.l
+
+--- 4. 十二字母音 / 步骤5 / 组合音回归 ---
+PASS | Aa: 字母音映射独立音素键 phonics.p01.letterSound（/æ/） | {"key":"phonics.p01.letterSound","kind":"letterSound","ipa":"/æ/","state":"ready","label":"🔊 听字母音 /æ/"}
+PASS | Aa: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.p01.letterSound","kind":"letterSound","ipa":"/æ/","state":"ready","label":"🔊 读"}
+PASS | Aa: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/p01/letter-sound-ae.mp3 0.58s
+PASS | Aa: 点击「听字母音」实际播放 letter-sound-ae.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/p01/letter-sound-ae.mp3"]}
+PASS | Aa: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/p01/letter-sound-ae.mp3"]}
+PASS | Aa: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.p01.at | blend:phonics.p01.cat
+PASS | Bb: 字母音映射独立音素键 phonics.phoneme.b（/b/） | {"key":"phonics.phoneme.b","kind":"letterSound","ipa":"/b/","state":"ready","label":"🔊 听字母音 /b/"}
+PASS | Bb: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.b","kind":"letterSound","ipa":"/b/","state":"ready","label":"🔊 读"}
+PASS | Bb: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/b.mp3 0.05s
+PASS | Bb: 点击「听字母音」实际播放 phonemes/b.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/b.mp3"]}
+PASS | Bb: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/b.mp3"]}
+PASS | Bb: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.p02.ed | blend:phonics.p02.bed
+PASS | Cc: 字母音映射独立音素键 phonics.phoneme.k（/k/） | {"key":"phonics.phoneme.k","kind":"letterSound","ipa":"/k/","state":"ready","label":"🔊 听字母音 /k/"}
+PASS | Cc: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.k","kind":"letterSound","ipa":"/k/","state":"ready","label":"🔊 读"}
+PASS | Cc: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/k.mp3 0.1s
+PASS | Cc: 点击「听字母音」实际播放 phonemes/k.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/k.mp3"]}
+PASS | Cc: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/k.mp3"]}
+PASS | Cc: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.p01.at | blend:phonics.p01.cat
+PASS | Dd: 字母音映射独立音素键 phonics.phoneme.d（/d/） | {"key":"phonics.phoneme.d","kind":"letterSound","ipa":"/d/","state":"ready","label":"🔊 听字母音 /d/"}
+PASS | Dd: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.d","kind":"letterSound","ipa":"/d/","state":"ready","label":"🔊 读"}
+PASS | Dd: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/d.mp3 0.05s
+PASS | Dd: 点击「听字母音」实际播放 phonemes/d.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/d.mp3"]}
+PASS | Dd: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/d.mp3"]}
+PASS | Dd: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p04.ad | blend:phonics.blend.p04.dad
+PASS | Ee: 字母音映射独立音素键 phonics.phoneme.e-short（/ɛ/） | {"key":"phonics.phoneme.e-short","kind":"letterSound","ipa":"/ɛ/","state":"ready","label":"🔊 听字母音 /ɛ/"}
+PASS | Ee: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.e-short","kind":"letterSound","ipa":"/ɛ/","state":"ready","label":"🔊 读"}
+PASS | Ee: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/e-short.mp3 0.579s
+PASS | Ee: 点击「听字母音」实际播放 phonemes/e-short.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/e-short.mp3"]}
+PASS | Ee: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/e-short.mp3"]}
+PASS | Ee: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p05.en | blend:phonics.blend.p05.end
+PASS | Ff: 字母音映射独立音素键 phonics.phoneme.f（/f/） | {"key":"phonics.phoneme.f","kind":"letterSound","ipa":"/f/","state":"ready","label":"🔊 听字母音 /f/"}
+PASS | Ff: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.f","kind":"letterSound","ipa":"/f/","state":"ready","label":"🔊 读"}
+PASS | Ff: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/f.mp3 0.14s
+PASS | Ff: 点击「听字母音」实际播放 phonemes/f.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/f.mp3"]}
+PASS | Ff: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/f.mp3"]}
+PASS | Ff: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p06.an | blend:phonics.blend.p06.fan
+PASS | Gg: 字母音映射独立音素键 phonics.phoneme.g（/ɡ/） | {"key":"phonics.phoneme.g","kind":"letterSound","ipa":"/ɡ/","state":"ready","label":"🔊 听字母音 /ɡ/"}
+PASS | Gg: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.g","kind":"letterSound","ipa":"/ɡ/","state":"ready","label":"🔊 读"}
+PASS | Gg: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/g.mp3 0.04s
+PASS | Gg: 点击「听字母音」实际播放 phonemes/g.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/g.mp3"]}
+PASS | Gg: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/g.mp3"]}
+PASS | Gg: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p07.um | blend:phonics.blend.p07.gum
+PASS | Hh: 字母音映射独立音素键 phonics.phoneme.h（/h/） | {"key":"phonics.phoneme.h","kind":"letterSound","ipa":"/h/","state":"ready","label":"🔊 听字母音 /h/"}
+PASS | Hh: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.h","kind":"letterSound","ipa":"/h/","state":"ready","label":"🔊 读"}
+PASS | Hh: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/h.mp3 0.07s
+PASS | Hh: 点击「听字母音」实际播放 phonemes/h.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/h.mp3"]}
+PASS | Hh: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/h.mp3"]}
+PASS | Hh: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.p01.at | blend:phonics.blend.p08.hat
+PASS | Ii: 字母音映射独立音素键 phonics.phoneme.i-short（/ɪ/） | {"key":"phonics.phoneme.i-short","kind":"letterSound","ipa":"/ɪ/","state":"ready","label":"🔊 听字母音 /ɪ/"}
+PASS | Ii: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.i-short","kind":"letterSound","ipa":"/ɪ/","state":"ready","label":"🔊 读"}
+PASS | Ii: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/i-short.mp3 0.44s
+PASS | Ii: 点击「听字母音」实际播放 phonemes/i-short.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/i-short.mp3"]}
+PASS | Ii: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/i-short.mp3"]}
+PASS | Ii: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p09.ig | blend:phonics.blend.p09.pig
+PASS | Jj: 字母音映射独立音素键 phonics.phoneme.j-sound（/dʒ/） | {"key":"phonics.phoneme.j-sound","kind":"letterSound","ipa":"/dʒ/","state":"ready","label":"🔊 听字母音 /dʒ/"}
+PASS | Jj: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.j-sound","kind":"letterSound","ipa":"/dʒ/","state":"ready","label":"🔊 读"}
+PASS | Jj: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/j-sound.mp3 0.09s
+PASS | Jj: 点击「听字母音」实际播放 phonemes/j-sound.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/j-sound.mp3"]}
+PASS | Jj: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/j-sound.mp3"]}
+PASS | Jj: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p10.am | blend:phonics.blend.p10.jam
+PASS | Kk: 字母音映射独立音素键 phonics.phoneme.k（/k/） | {"key":"phonics.phoneme.k","kind":"letterSound","ipa":"/k/","state":"ready","label":"🔊 听字母音 /k/"}
+PASS | Kk: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.k","kind":"letterSound","ipa":"/k/","state":"ready","label":"🔊 读"}
+PASS | Kk: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/k.mp3 0.1s
+PASS | Kk: 点击「听字母音」实际播放 phonemes/k.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/k.mp3"]}
+PASS | Kk: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/k.mp3"]}
+PASS | Kk: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p11.id | blend:phonics.blend.p11.kid
+PASS | Ll: 字母音映射独立音素键 phonics.phoneme.l（/l/） | {"key":"phonics.phoneme.l","kind":"letterSound","ipa":"/l/","state":"ready","label":"🔊 听字母音 /l/"}
+PASS | Ll: 步骤5 单字母喇叭与「听字母音」是同一资源 ID | {"key":"phonics.phoneme.l","kind":"letterSound","ipa":"/l/","state":"ready","label":"🔊 读"}
+PASS | Ll: 清单存在独立音素 MP3（IPA/时长/裁切来源/人工听音状态齐全） | phonics/phonemes/l.mp3 0.09s
+PASS | Ll: 点击「听字母音」实际播放 phonemes/l.mp3，不用例词/字母名/IPA 字符 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/l.mp3"]}
+PASS | Ll: 点击步骤5 喇叭实际播放同一音素 MP3（不是字母名称/例词/音标符号） | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/l.mp3"]}
+PASS | Ll: 步骤5 组合音/整词仍为 blend 且不退化 | blend:phonics.blend.p12.ip | blend:phonics.blend.p12.lip
+PASS | ed → /ɛd/ 与 bed → /bɛd/ 组合音按键仍在且为 blend（不被单音素修复破坏） | [{"key":"phonics.p02.ed","kind":"blend","ipa":"/ɛd/","state":"ready","label":"🔊 读"},{"key":"phonics.p02.bed","kind":"blend","ipa":"/bɛd/","state":"ready","label":"🔊 读"}]
+PASS | 点击 ed 喇叭仍发起朗读/播放（组合音未失声） | {"spoken":["ed"],"audios":[]}
+PASS | Aa /æ/ 回归：仍播放已验收 letter-sound-ae.mp3 | {"spoken":[],"audios":["/assets/audio/phonics/p01/letter-sound-ae.mp3"]}
+
+--- 5. 快速连点与切页停止 ---
+PASS | 快速连点 8 次：逐次发起 8 条 MP3 播放且每次先停止上一条，无 TTS 重叠 | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/b.mp3","/assets/audio/phonics/phonemes/b.mp3","/assets/audio/phonics/letter-names/b.mp3","/assets/audio/phonics/phonemes/b.mp3","/assets/audio/phonics/letter-names/b.mp3","/assets/audio/phonics/phonemes/b.mp3","/assets/audio/phonics/letter-names/b.mp3","/assets/audio/phonics/phonemes/b.mp3"],"cancel":0}
+PASS | 快速连点朗读文本无 IPA 字符、无 capital、无例词冒充音素
+PASS | 切页后停止学习音频（不残留播放） | {"cancel":1,"audios":["/assets/audio/phonics/letter-names/b.mp3"]}
+
+--- 6. 音频资源映射与人工听音状态 ---
+PASS | 清单 50 条：原 48 条完整保留，新增 2 条 K/L 组合音（共 23 条新增待听音） | 总50 名称12 音素11 新增23
+PASS | C /k/ 与 K /k/ 共用同一音素资源且映射清晰
+PASS | 23 条新增音频人工听音全部 pending-iphone-wechat（不得标记通过） | 以上新增 21 条音频的 humanListening 均为 pending-iphone-wechat：尚未由 iPhone 微信真机人工听音确认，不得标记为通过。
+PASS | 清单无任何「已人工听音确认/通过」标记
+PASS | 清单声明音素为离线裁切生成、无付费 API | Windows SAPI Microsoft Zira Desktop (en-US), offline
+PASS | 无 JS 运行时错误 | 无
+
+==== 汇总（Aa–Ll 真机验收问题修复专项）====
+总检查 179 | 通过 179 | 失败 0

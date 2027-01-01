@@ -1,0 +1,81 @@
+
+--- 1. K 课程 p11 步骤5 拼读过程 ---
+PASS | K 步骤5 三步顺序 k /k/ → id /ɪd/ → kid /kɪd/ | k/k/ id/ɪd/ kid/kɪd/
+PASS | K 步骤5 id 在代码层映射到 phonics.blend.p11.id（kind=blend，非字母名称/音素） | {"letters":"id","sound":"/ɪd/","key":"phonics.blend.p11.id","kind":"blend","state":"ready"}
+PASS | K 步骤5 k /k/ 在代码层映射到独立音素 phonics.phoneme.k | {"letters":"k","sound":"/k/","key":"phonics.phoneme.k","kind":"letterSound","state":"ready"}
+PASS | K 步骤5 i 的短元音 /ɪ/ 与 d 的 /d/ 在代码层是正确音素映射，不是 I 字母名称 /aɪ/
+PASS | K 步骤5 k：实际播放 /k/ 独立音素 MP3 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/k.mp3"]}
+PASS | K 步骤5 id：实际播放 /ɪd/ 组合音 MP3，完全不调用 TTS 读 "id" | {"spoken":[],"audios":["/assets/audio/phonics/blends/id.mp3"]}
+PASS | K 步骤5 kid：整词仍走 word/TTS，不受组合音修复影响 | {"spoken":["kid"],"audios":[]}
+
+--- 2. K 课程 p11 步骤7 互动练习跟读 ---
+PASS | K 步骤7 在代码层复用 phonics.blend.p11.id（kind=letterSound|blend|word） | {"key":"phonics.phoneme.k|phonics.blend.p11.id|phonics.p11.kid","kind":"letterSound|blend|word","ipa":"/k/|/ɪd/|","state":"ready","label":"🔊 跟我读","aria":"字母音 /k/（独立音素录音）；拼读 /ɪd/，读作 id；朗读 kid"}
+PASS | K 步骤7 跟读：实际播放 /ɪd/ 组合音 MP3，不产生 speak("id") | {"spoken":["kid"],"audios":["/assets/audio/phonics/phonemes/k.mp3","/assets/audio/phonics/blends/id.mp3"]}
+PASS | K 步骤7 跟读：/k/ 音素 MP3 与整词 kid 仍按序列播放 | {"spoken":["kid"],"audios":["/assets/audio/phonics/phonemes/k.mp3","/assets/audio/phonics/blends/id.mp3"]}
+
+--- 3. L 课程 p12 步骤5 拼读过程 ---
+PASS | L 步骤5 三步顺序 l /l/ → ip /ɪp/ → lip /lɪp/ | l/l/ ip/ɪp/ lip/lɪp/
+PASS | L 步骤5 ip 在代码层映射到 phonics.blend.p12.ip（kind=blend，非字母名称/音素） | {"letters":"ip","sound":"/ɪp/","key":"phonics.blend.p12.ip","kind":"blend","state":"ready"}
+PASS | L 步骤5 l /l/ 在代码层映射到独立音素 phonics.phoneme.l | {"letters":"l","sound":"/l/","key":"phonics.phoneme.l","kind":"letterSound","state":"ready"}
+PASS | L 步骤5 i 的短元音 /ɪ/ 与 p 的 /p/ 在代码层归属正确，不是 I 字母名称 /aɪ/
+PASS | L 步骤5 l：实际播放 /l/ 独立音素 MP3 | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/l.mp3"]}
+PASS | L 步骤5 ip：实际播放 /ɪp/ 组合音 MP3，完全不调用 TTS 读 "ip" | {"spoken":[],"audios":["/assets/audio/phonics/blends/ip.mp3"]}
+PASS | L 步骤5 lip：整词仍走 word/TTS，不受组合音修复影响 | {"spoken":["lip"],"audios":[]}
+
+--- 4. L 课程 p12 步骤7 互动练习跟读 ---
+PASS | L 步骤7 在代码层复用 phonics.blend.p12.ip（kind=letterSound|blend|word） | {"key":"phonics.phoneme.l|phonics.blend.p12.ip|phonics.p12.lip","kind":"letterSound|blend|word","ipa":"/l/|/ɪp/|","state":"ready","label":"🔊 跟我读","aria":"字母音 /l/（独立音素录音）；拼读 /ɪp/，读作 ip；朗读 lip"}
+PASS | L 步骤7 跟读：实际播放 /ɪp/ 组合音 MP3，不产生 speak("ip") | {"spoken":["lip"],"audios":["/assets/audio/phonics/phonemes/l.mp3","/assets/audio/phonics/blends/ip.mp3"]}
+PASS | L 步骤7 跟读：/l/ 音素 MP3 与整词 lip 仍按序列播放 | {"spoken":["lip"],"audios":["/assets/audio/phonics/phonemes/l.mp3","/assets/audio/phonics/blends/ip.mp3"]}
+
+--- 5. 字母名称与字母音素代码层映射 ---
+PASS | I 课两个发音按钮在代码层使用不同 key 与不同 kind | [{"key":"phonics.letterName.i","kind":"letterName","ipa":"/aɪ/","state":"ready","label":"🔊 听字母名称 I /aɪ/","aria":"字母名称 I，读作 /aɪ/"},{"key":"phonics.phoneme.i-short","kind":"letterSound","ipa":"/ɪ/","state":"ready","label":"🔊 听字母音 /ɪ/","aria":"短元音 /ɪ/（独立音素录音）"}]
+PASS | I 字母名称 IPA 为 /aɪ/，I 字母音 IPA 为 /ɪ/（不混用） | /aɪ/ /ɪ/
+PASS | I 字母名称实际播放 letter-names/i.mp3，无 TTS | {"spoken":[],"audios":["/assets/audio/phonics/letter-names/i.mp3"]}
+PASS | I 字母音实际播放 phonemes/i-short.mp3，无 TTS | {"spoken":[],"audios":["/assets/audio/phonics/phonemes/i-short.mp3"]}
+
+--- 6. B–L 字母名称与字母音全量回归 ---
+PASS | Bb: 代码层映射 name=phonics.letterName.b / sound=phonics.phoneme.b，IPA /biː/ / /b/ | phonics.letterName.b//biː/ phonics.phoneme.b//b/
+PASS | Bb: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/b.mp3 | /assets/audio/phonics/phonemes/b.mp3
+PASS | Cc: 代码层映射 name=phonics.letterName.c / sound=phonics.phoneme.k，IPA /siː/ / /k/ | phonics.letterName.c//siː/ phonics.phoneme.k//k/
+PASS | Cc: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/c.mp3 | /assets/audio/phonics/phonemes/k.mp3
+PASS | Dd: 代码层映射 name=phonics.letterName.d / sound=phonics.phoneme.d，IPA /diː/ / /d/ | phonics.letterName.d//diː/ phonics.phoneme.d//d/
+PASS | Dd: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/d.mp3 | /assets/audio/phonics/phonemes/d.mp3
+PASS | Ee: 代码层映射 name=phonics.letterName.e / sound=phonics.phoneme.e-short，IPA /iː/ / /ɛ/ | phonics.letterName.e//iː/ phonics.phoneme.e-short//ɛ/
+PASS | Ee: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/e.mp3 | /assets/audio/phonics/phonemes/e-short.mp3
+PASS | Ff: 代码层映射 name=phonics.letterName.f / sound=phonics.phoneme.f，IPA /ɛf/ / /f/ | phonics.letterName.f//ɛf/ phonics.phoneme.f//f/
+PASS | Ff: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/f.mp3 | /assets/audio/phonics/phonemes/f.mp3
+PASS | Gg: 代码层映射 name=phonics.letterName.g / sound=phonics.phoneme.g，IPA /dʒiː/ / /ɡ/ | phonics.letterName.g//dʒiː/ phonics.phoneme.g//ɡ/
+PASS | Gg: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/g.mp3 | /assets/audio/phonics/phonemes/g.mp3
+PASS | Hh: 代码层映射 name=phonics.letterName.h / sound=phonics.phoneme.h，IPA /eɪtʃ/ / /h/ | phonics.letterName.h//eɪtʃ/ phonics.phoneme.h//h/
+PASS | Hh: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/h.mp3 | /assets/audio/phonics/phonemes/h.mp3
+PASS | Ii: 代码层映射 name=phonics.letterName.i / sound=phonics.phoneme.i-short，IPA /aɪ/ / /ɪ/ | phonics.letterName.i//aɪ/ phonics.phoneme.i-short//ɪ/
+PASS | Ii: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/i.mp3 | /assets/audio/phonics/phonemes/i-short.mp3
+PASS | Jj: 代码层映射 name=phonics.letterName.j / sound=phonics.phoneme.j-sound，IPA /dʒeɪ/ / /dʒ/ | phonics.letterName.j//dʒeɪ/ phonics.phoneme.j-sound//dʒ/
+PASS | Jj: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/j.mp3 | /assets/audio/phonics/phonemes/j-sound.mp3
+PASS | Kk: 代码层映射 name=phonics.letterName.k / sound=phonics.phoneme.k，IPA /keɪ/ / /k/ | phonics.letterName.k//keɪ/ phonics.phoneme.k//k/
+PASS | Kk: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/k.mp3 | /assets/audio/phonics/phonemes/k.mp3
+PASS | Ll: 代码层映射 name=phonics.letterName.l / sound=phonics.phoneme.l，IPA /ɛl/ / /l/ | phonics.letterName.l//ɛl/ phonics.phoneme.l//l/
+PASS | Ll: 名称与音素各实际播放独立 MP3，且无 capital/TTS 兜底 | /assets/audio/phonics/letter-names/l.mp3 | /assets/audio/phonics/phonemes/l.mp3
+
+--- 7. Aa /æ/ 与 ed、bed 组合音回归 ---
+PASS | Aa /æ/ 保持播放已验收 letter-sound-ae.mp3 | {"spoken":[],"audios":["/assets/audio/phonics/p01/letter-sound-ae.mp3"]}
+PASS | p02 ed / bed 在代码层仍是原 blend 键，未被本次修复改动 | [{"letters":"ed","sound":"/ɛd/","key":"phonics.p02.ed","kind":"blend","state":"ready"},{"letters":"bed","sound":"/bɛd/","key":"phonics.p02.bed","kind":"blend","state":"ready"}]
+PASS | ed 保持原 TTS 兜底播放路径（speak("ed")），未被改成 MP3 | {"spoken":["ed"],"audios":[]}
+PASS | bed 保持原 TTS 兜底播放路径（speak("bed")），未被改成 MP3 | {"spoken":["bed"],"audios":[]}
+
+--- 8. 清单与课程数据完整性 ---
+PASS | 清单 50 条：原 48 条 + 新增 2 条，无删除无替换
+PASS | 新增恰好 phonics.blend.p11.id 与 phonics.blend.p12.ip 两条 | phonics.blend.p11.id,phonics.blend.p12.ip
+PASS | phonics.blend.p11.id: kind=blend / IPA /ɪd/ / 独立文件 / 时长 / 离线裁切来源 / 待真机听音 | "phonics/blends/id.mp3"
+PASS | phonics.blend.p12.ip: kind=blend / IPA /ɪp/ / 独立文件 / 时长 / 离线裁切来源 / 待真机听音 | "phonics/blends/ip.mp3"
+PASS | 23 条新增音频人工听音全部 pending-iphone-wechat（不得标记通过） | 23
+PASS | 原 27 条已验收 MP3 关键条目全部保留且内容未变
+PASS | 课程 JSON 仍为 12 课 p01–p12、顺序 A→L，未被擅自更改
+PASS | 12 课每课仍含八大教学环节对应的数据字段 | objectives,terminology,pronunciationGuide,examples,blending,listening,practice,review
+
+--- 9. 快速连点与切页停止 ---
+PASS | K 步骤5 id 快速连续点击 5 次不产生 TTS "id"，只请求组合音 MP3 | {"spoken":[],"audios":["/assets/audio/phonics/blends/id.mp3","/assets/audio/phonics/blends/id.mp3","/assets/audio/phonics/blends/id.mp3","/assets/audio/phonics/blends/id.mp3","/assets/audio/phonics/blends/id.mp3"]}
+PASS | 切页后停止学习音频（不残留播放） | {"cancel":42,"audios":[]}
+PASS | 无 JS 运行时错误 | 无
+
+SUMMARY total=61 pass=61 fail=0

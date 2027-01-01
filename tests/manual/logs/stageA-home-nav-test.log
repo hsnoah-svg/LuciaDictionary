@@ -1,0 +1,75 @@
+PASS | 首页加载：#home-entry 可见
+PASS | 首页突出品牌「地道英语口语屋」 | 嗨！欢迎来到 地道英语口语屋 /  / 这里可以学发音、认单词、练口语。想学哪个，点一下就开始～
+PASS | 首页含中文欢迎语与引导
+PASS | 首屏默认激活首页 tab
+PASS | 默认显示 #pg-home
+PASS | 首页无 pageerror
+PASS | 无记录时明确显示「还没有学习记录」 | 还没有学习记录，从自然拼读 Aa 开始吧
+PASS | 进度区已由控制器渲染
+PASS | 进度区为 3 项真实指标
+PASS | 无记录时拼读显示 0 / 12 课 | 0 / 12 课 自然拼读 0 个词 生词本 1 天 连续学习
+PASS | 首页模块卡片 = 8 个 | ["自然拼读","高频词","情景口语","趣味闯关","单词测验","我的生词本","课堂用语","学习记录"]
+PASS | 卡片覆盖 8 个不同页面的入口子集 | phonics,vocab,kids-fun,quiz,wordbook,templates,settings
+PASS | 入口「自然拼读」打开对应页面 | pg=phonics visible=true selected=true
+PASS | 入口「自然拼读」返回首页正常
+PASS | 入口「高频词」打开对应页面 | pg=vocab visible=true selected=true
+PASS | 入口「高频词」返回首页正常
+PASS | 入口「单词测验」打开对应页面 | pg=quiz visible=true selected=true
+PASS | 入口「单词测验」返回首页正常
+PASS | 入口「我的生词本」打开对应页面 | pg=wordbook visible=true selected=true
+PASS | 入口「我的生词本」返回首页正常
+PASS | 入口「课堂用语」打开对应页面 | pg=templates visible=true selected=true
+PASS | 入口「课堂用语」返回首页正常
+PASS | 入口「学习记录」打开对应页面 | pg=settings visible=true selected=true
+PASS | 入口「学习记录」返回首页正常
+PASS | 继续学习入口打开自然拼读
+PASS | 品牌按钮返回首页正常
+PASS | 情景口语直达 #kf-conversation-view
+PASS | 情景口语时 #kf-game-view 隐藏
+PASS | 趣味闯关直达 #kf-game-view
+PASS | 听力训练标「建设中」且非按钮/无 data-goto | {"tag":"DIV","goto":"","text":"🎧 听力训练 建设中"}
+PASS | 底部导航仍为 8 个页签且名称顺序不变 | 首页/单词本/词库/拼读/玩中学/闯关/常用句/设置
+PASS | 导航切换到「首页」
+PASS | 导航切换到「单词本」
+PASS | 导航切换到「词库」
+PASS | 导航切换到「拼读」
+PASS | 导航切换到「玩中学」
+PASS | 导航切换到「闯关」
+PASS | 导航切换到「常用句」
+PASS | 导航切换到「设置」
+PASS | 原有「句子变单词卡」功能未失效 | wordCards=8
+PASS | 原有 #sentence-text 正常
+PASS | 自然拼读 12 课卡片仍在 | count=12
+PASS | 拼读详情 8 个教学环节齐全
+PASS | 拼读 #ph-back 返回课程列表
+PASS | 音频/发音调用链未被导航调整破坏 | {"audio":1,"spoken":0}
+PASS | 单词测验页正常渲染
+PASS | 小学词库列表正常渲染 | kvCard=100
+PASS | 生词本页正常渲染
+PASS | 课堂用语页正常渲染
+PASS | 设置/学习记录页正常渲染
+PASS | 玩中学关卡列表正常渲染
+PASS | 有真实进度时显示「继续学 · 自然拼读 Bb」 | 继续学 · 自然拼读 Bb（第 2 / 12 课）
+PASS | 进度区读取真实拼读/生词本/连续天数 | 1 / 12 课 自然拼读 2 个词 生词本 3 天 连续学习
+PASS | 有进度时继续学习入口仍指向自然拼读
+PASS | 连续快速点击后回到首页且状态一致
+PASS | 快速连点未产生 pageerror
+PASS | 390x844 无横向溢出 | {"scrollWidth":390,"clientWidth":390,"overflowCards":0,"minNavH":62,"continueH":66,"minCardH":98}
+PASS | 390x844 卡片不溢出网格 | overflow=0
+PASS | 390x844 导航触摸高度>=44px | minNavH=62
+PASS | 390x844 入口卡触摸高度>=44px | minCardH=98 continueH=66
+PASS | 375x812 无横向溢出 | {"scrollWidth":375,"clientWidth":375,"overflowCards":0,"minNavH":62,"continueH":66,"minCardH":89}
+PASS | 375x812 卡片不溢出网格 | overflow=0
+PASS | 375x812 导航触摸高度>=44px | minNavH=62
+PASS | 375x812 入口卡触摸高度>=44px | minCardH=89 continueH=66
+PASS | 320x568 无横向溢出 | {"scrollWidth":320,"clientWidth":320,"overflowCards":0,"minNavH":62,"continueH":80,"minCardH":89}
+PASS | 320x568 卡片不溢出网格 | overflow=0
+PASS | 320x568 导航触摸高度>=44px | minNavH=62
+PASS | 320x568 入口卡触摸高度>=44px | minCardH=89 continueH=80
+PASS | 414x896 无横向溢出 | {"scrollWidth":414,"clientWidth":414,"overflowCards":0,"minNavH":62,"continueH":66,"minCardH":98}
+PASS | 414x896 卡片不溢出网格 | overflow=0
+PASS | 414x896 导航触摸高度>=44px | minNavH=62
+PASS | 414x896 入口卡触摸高度>=44px | minCardH=98 continueH=66
+
+===== A 批专项测试汇总: 72/72 PASS, 0 FAIL =====
+pageerrors: 0
